@@ -1,18 +1,16 @@
 import { useState } from 'react';
+import type { FaqItem } from '../data/pages';
 import { HOME_FAQS } from '../data/pages';
 
-export default function Faq() {
+export default function Faq({ items = HOME_FAQS }: { items?: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section aria-labelledby="faq-heading" className="mt-12">
-      <h2
-        id="faq-heading"
-        className="text-2xl font-bold tracking-tight text-slate-900"
-      >
+      <h2 id="faq-heading" className="text-2xl font-bold tracking-tight">
         Frequently asked questions
       </h2>
-      <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-        {HOME_FAQS.map((item, i) => {
+      <div className="mt-4 divide-y divide-line overflow-hidden rounded-[20px] border border-line bg-white shadow-sm">
+        {items.map((item, i) => {
           const isOpen = open === i;
           return (
             <div key={item.q}>
@@ -20,20 +18,18 @@ export default function Faq() {
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-slate-900 hover:bg-slate-50"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-ink hover:bg-peri-soft/60"
               >
                 <span>{item.q}</span>
                 <span
                   aria-hidden="true"
-                  className="text-lg font-normal text-indigo-600"
+                  className="text-lg font-normal text-royal"
                 >
                   {isOpen ? '−' : '+'}
                 </span>
               </button>
               {isOpen && (
-                <p className="px-5 pb-5 leading-relaxed text-slate-600">
-                  {item.a}
-                </p>
+                <p className="px-5 pb-5 leading-relaxed text-body">{item.a}</p>
               )}
             </div>
           );

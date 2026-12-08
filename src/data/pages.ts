@@ -1,4 +1,13 @@
-export type RouteId = 'home' | 'character-counter' | 'case-converter';
+export type RouteId =
+  | 'home'
+  | 'character-counter'
+  | 'case-converter'
+  | 'about'
+  | 'privacy'
+  | 'contact'
+  | 'terms'
+  | 'guide-essay-word-count'
+  | 'guide-character-limits';
 
 export interface PageMeta {
   route: RouteId;
@@ -9,6 +18,8 @@ export interface PageMeta {
   h1: string;
   intro: string;
 }
+
+export const CONTACT_EMAIL = 'support@justwordcount.com';
 
 export const PAGES: Record<RouteId, PageMeta> = {
   home: {
@@ -40,6 +51,66 @@ export const PAGES: Record<RouteId, PageMeta> = {
     h1: 'Case Converter',
     intro:
       'Convert any text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words instantly. Paste your text, pick a case, copy the result. Free, no sign-up, nothing stored.',
+  },
+  about: {
+    route: 'about',
+    path: 'about/',
+    title: 'About JustWordCount — Free Word Counter, No Sign-Up',
+    description:
+      'JustWordCount is a free, client-side word counter, character counter and case converter. No account, no uploads — your text never leaves your browser.',
+    h1: 'About JustWordCount',
+    intro:
+      'JustWordCount is a free set of writing tools — a word counter, a character counter and a case converter — built to be fast, private and free forever. No account, no uploads, no tracking.',
+  },
+  privacy: {
+    route: 'privacy',
+    path: 'privacy-policy/',
+    title: 'Privacy Policy — JustWordCount (No Tracking, No Storage)',
+    description:
+      'JustWordCount privacy policy: your text never leaves your browser, no accounts, no cookies set by the tool, no analytics by default. Read the short, plain policy.',
+    h1: 'Privacy Policy',
+    intro:
+      'Short version: we do not collect your text. Counting happens in your browser, nothing you type is uploaded, stored or shared. The full policy is below.',
+  },
+  contact: {
+    route: 'contact',
+    path: 'contact/',
+    title: 'Contact JustWordCount — support@justwordcount.com',
+    description:
+      'Contact JustWordCount: report a bug, suggest a feature or ask a question. Email support@justwordcount.com or use the form — it opens your own email app.',
+    h1: 'Contact Us',
+    intro:
+      'Found a bug, want a feature, or just have a question? Email us at support@justwordcount.com — or fill in the form below and it will open your own email app with the message ready to send.',
+  },
+  terms: {
+    route: 'terms',
+    path: 'terms/',
+    title: 'Terms of Service — JustWordCount',
+    description:
+      'JustWordCount terms of service: a free client-side tool, provided as-is, no account required. Read the short, plain terms.',
+    h1: 'Terms of Service',
+    intro:
+      'Plain-language terms for a free tool. JustWordCount is provided as-is, with no account and no cost — the terms below say what you can expect from us and what we expect from you.',
+  },
+  'guide-essay-word-count': {
+    route: 'guide-essay-word-count',
+    path: 'essay-word-count/',
+    title: 'How to Count Words for an Essay (Word Count Guide)',
+    description:
+      'How to count words for an essay: typical word counts for short, standard and long essays, what counts as a word, IELTS minimums, and how to hit your target with a free word counter.',
+    h1: 'How to Count Words for an Essay',
+    intro:
+      'Essays live or die by their word count — too short and the argument is thin, too long and marks can be lost. This guide covers typical word counts, what actually counts as a word, the IELTS minimums, and how to check your essay with the free counter above.',
+  },
+  'guide-character-limits': {
+    route: 'guide-character-limits',
+    path: 'character-limits/',
+    title: 'Character Limits for X, LinkedIn, Instagram, YouTube & More',
+    description:
+      'Character limits for X (280), LinkedIn (3,000), Instagram bio (150) and caption (2,200), YouTube, TikTok, Facebook and meta titles/descriptions — with a free live checker.',
+    h1: 'Character Limits for X, LinkedIn, Instagram & More',
+    intro:
+      'Every platform cuts you off at a different length. This guide lists the character limits for X, LinkedIn, Instagram, Facebook, YouTube, TikTok and Google meta tags — and the live checker below tells you where your text stands, as you type.',
   },
 };
 
@@ -73,7 +144,64 @@ export const HOME_FAQS: FaqItem[] = [
     q: 'What is the difference between Title Case and Capitalized Words?',
     a: 'Title Case capitalises every word except small words such as "a", "an", "the", "and" and "of" (unless they are the first or last word). Capitalized Words capitalises the first letter of every word, with no exceptions.',
   },
+  {
+    q: 'Can I count words in a PDF or Word document?',
+    a: 'Not directly — this tool has no file upload, because uploads would mean sending your text to a server. Copy the text out of your document and paste it here; the counts appear instantly.',
+  },
+  {
+    q: 'Does the word counter work offline?',
+    a: 'Yes, once the page has loaded. All counting is done by code already in your browser, so you can keep counting with no connection.',
+  },
+  {
+    q: 'Does it count words in other languages?',
+    a: 'For languages written with spaces between words — English, Urdu written in Roman script, French, Spanish and most others — yes. For Chinese, Japanese and Korean, which do not use spaces, the word count is not meaningful; use the character count instead.',
+  },
+  {
+    q: 'What is a good word count for an essay?',
+    a: 'It depends on the assignment — always check the brief first. As a rough guide, a short essay is usually 500–1,000 words, a standard essay 1,000–2,500, and a long essay or term paper 2,500–5,000. See our essay word-count guide for the details.',
+  },
 ];
+
+/** FAQs that get FAQPage schema — one set per page that shows an FAQ. */
+export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
+  home: HOME_FAQS,
+  'guide-essay-word-count': [
+    {
+      q: 'What is the minimum word count for IELTS Writing Task 2?',
+      a: '250 words. Task 2 asks for at least 250 words; writing fewer can lower your score. Task 1 needs at least 150 words. There is no upper limit, but staying close to the minimum plus a little is usually best.',
+    },
+    {
+      q: 'Do headings and references count towards an essay word count?',
+      a: 'It depends on your institution. Many markers exclude the title, headings, reference list and appendices; some count everything. Check your assignment brief — and if it is silent, ask your teacher before you submit.',
+    },
+    {
+      q: 'Does a hyphenated word count as one word or two?',
+      a: 'Most word counters, including this one, count a hyphenated word as one word ("well-known" is 1 word). Numbers count as words too. Your marker may count differently, so treat the counter as a guide, not a legal ruling.',
+    },
+    {
+      q: 'How do I cut words from an essay that is too long?',
+      a: 'Cut filler first: remove repeated points, shorten long introductions, and replace wordy phrases ("due to the fact that" → "because"). Then check the count again — cutting 10% is usually painless, cutting 30% means rethinking the argument.',
+    },
+  ],
+  'guide-character-limits': [
+    {
+      q: 'Do spaces count towards character limits?',
+      a: 'Yes, on almost every platform. X, LinkedIn, Instagram and YouTube all count spaces as characters. That is why this checker counts characters with spaces for the limit bars.',
+    },
+    {
+      q: 'What happens if my post is over the character limit?',
+      a: 'Most platforms simply will not let you post it — X, for example, blocks the post button until you trim the text. Meta titles and descriptions are different: they are not hard limits, Google just truncates what it displays.',
+    },
+    {
+      q: 'Are meta title and description limits hard limits?',
+      a: 'No. Google displays roughly the first 60 characters of a title and 160 of a description; longer text still exists on the page, it just gets cut off with "..." in the search results.',
+    },
+    {
+      q: 'Why do limits change over time?',
+      a: 'Platforms change them. TikTok captions, for example, grew from 300 to 2,200 characters. The limits on this page were checked in December 2026; if a platform announces a change, this page is updated.',
+    },
+  ],
+};
 
 export interface PlatformLimit {
   name: string;

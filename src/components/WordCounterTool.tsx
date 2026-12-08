@@ -27,24 +27,24 @@ function StatCard({
     <div
       className={
         highlight
-          ? 'rounded-2xl border-2 border-indigo-500 bg-indigo-50 p-4'
-          : 'rounded-2xl border border-slate-200 bg-white p-4'
+          ? 'rounded-[20px] border-2 border-royal bg-peri-soft p-4'
+          : 'rounded-[20px] border border-line bg-white p-4'
       }
     >
-      <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+      <div className="text-xs font-semibold uppercase tracking-wide text-muted">
         {label}
       </div>
       <div
         className={
           highlight
-            ? 'mt-1 text-3xl font-bold tabular-nums text-indigo-700'
-            : 'mt-1 text-3xl font-bold tabular-nums text-slate-900'
+            ? 'mt-1 text-3xl font-bold tabular-nums text-royal-dark'
+            : 'mt-1 text-3xl font-bold tabular-nums text-ink'
         }
       >
         {value}
       </div>
       {sub ? (
-        <div className="mt-1 text-xs text-slate-500">{sub}</div>
+        <div className="mt-1 text-xs text-muted">{sub}</div>
       ) : null}
     </div>
   );
@@ -71,29 +71,29 @@ function PlatformLimitRow({
         ? 'bg-amber-500'
         : 'bg-red-500';
   return (
-    <li className="border-b border-slate-100 py-3 last:border-b-0">
+    <li className="border-b border-mist py-3 last:border-b-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-medium text-slate-800">
+        <span className="font-medium text-ink">
           {name}{' '}
-          <span className="text-xs font-normal text-slate-500">{note}</span>
+          <span className="text-xs font-normal text-muted">{note}</span>
         </span>
         <span
           className={
             over
               ? 'text-sm font-semibold tabular-nums text-red-600'
-              : 'text-sm font-semibold tabular-nums text-slate-700'
+              : 'text-sm font-semibold tabular-nums text-body'
           }
         >
           {over
             ? `${-remaining} over`
             : `${remaining} left`}{' '}
-          <span className="font-normal text-slate-400">
+          <span className="font-normal text-muted">
             ({chars.toLocaleString()} / {limit.toLocaleString()})
           </span>
         </span>
       </div>
       <div
-        className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
+        className="mt-2 h-2 overflow-hidden rounded-full bg-mist"
         role="progressbar"
         aria-valuenow={chars}
         aria-valuemin={0}
@@ -128,7 +128,7 @@ export default function WordCounterTool({
   return (
     <div>
       <div
-        className="flex gap-1 rounded-full bg-slate-100 p-1"
+        className="flex gap-1 rounded-full bg-mist p-1"
         role="tablist"
         aria-label="Tools"
       >
@@ -139,8 +139,8 @@ export default function WordCounterTool({
           onClick={() => setTab('counter')}
           className={
             tab === 'counter'
-              ? 'flex-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-800'
+              ? 'flex-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm'
+              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Word Counter
@@ -152,8 +152,8 @@ export default function WordCounterTool({
           onClick={() => setTab('case')}
           className={
             tab === 'case'
-              ? 'flex-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-800'
+              ? 'flex-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm'
+              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Case Converter
@@ -166,10 +166,10 @@ export default function WordCounterTool({
         </div>
       ) : (
         <>
-          <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <div className="mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6">
             <label
               htmlFor="counter-input"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-sm font-semibold text-ink"
             >
               Your text
             </label>
@@ -179,14 +179,14 @@ export default function WordCounterTool({
               onChange={(e) => setText(e.target.value)}
               placeholder="Type or paste your text here…"
               rows={8}
-              className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base leading-relaxed outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="mt-2 w-full rounded-2xl border border-line px-4 py-3 text-base leading-relaxed outline-none focus:border-royal focus:ring-2 focus:ring-peri-soft"
             />
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleCopy}
                 disabled={text === ''}
-                className="rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                className="rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line"
               >
                 {copied ? 'Copied!' : 'Copy text'}
               </button>
@@ -194,14 +194,14 @@ export default function WordCounterTool({
                 type="button"
                 onClick={() => setText('')}
                 disabled={text === ''}
-                className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:border-slate-400 disabled:cursor-not-allowed disabled:text-slate-300"
+                className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-body hover:border-muted disabled:cursor-not-allowed disabled:text-line"
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={() => setText(SAMPLE_TEXT)}
-                className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:border-slate-400"
+                className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-body hover:border-muted"
               >
                 Try sample text
               </button>
@@ -250,15 +250,15 @@ export default function WordCounterTool({
 
           <section
             aria-labelledby="limits-heading"
-            className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+            className="mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6"
           >
             <h2
               id="limits-heading"
-              className="text-lg font-bold tracking-tight text-slate-900"
+              className="text-lg font-bold tracking-tight text-ink"
             >
               Character limits
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-muted">
               How your text fits the character limits of popular platforms —
               checked live as you type.
             </p>

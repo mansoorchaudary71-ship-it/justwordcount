@@ -4,6 +4,12 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import CharacterCounterPage from './pages/CharacterCounterPage';
 import CaseConverterPage from './pages/CaseConverterPage';
+import AboutPage from './pages/AboutPage';
+import PrivacyPage from './pages/PrivacyPage';
+import ContactPage from './pages/ContactPage';
+import TermsPage from './pages/TermsPage';
+import GuideEssayPage from './pages/GuideEssayPage';
+import GuideLimitsPage from './pages/GuideLimitsPage';
 
 /** Route from a URL pathname — matches by suffix so the site works under
  *  a custom domain or a project sub-path alike. */
@@ -11,6 +17,12 @@ export function routeFromPath(pathname: string): RouteId {
   const p = pathname.replace(/\/+$/, '') || '/';
   if (p.endsWith('/case-converter')) return 'case-converter';
   if (p.endsWith('/character-counter')) return 'character-counter';
+  if (p.endsWith('/about')) return 'about';
+  if (p.endsWith('/privacy-policy')) return 'privacy';
+  if (p.endsWith('/contact')) return 'contact';
+  if (p.endsWith('/terms')) return 'terms';
+  if (p.endsWith('/essay-word-count')) return 'guide-essay-word-count';
+  if (p.endsWith('/character-limits')) return 'guide-character-limits';
   return 'home';
 }
 
@@ -22,6 +34,12 @@ export default function App({ route }: { route: RouteId }) {
         {route === 'home' && <HomePage />}
         {route === 'character-counter' && <CharacterCounterPage />}
         {route === 'case-converter' && <CaseConverterPage />}
+        {route === 'about' && <AboutPage />}
+        {route === 'privacy' && <PrivacyPage />}
+        {route === 'contact' && <ContactPage />}
+        {route === 'terms' && <TermsPage />}
+        {route === 'guide-essay-word-count' && <GuideEssayPage />}
+        {route === 'guide-character-limits' && <GuideLimitsPage />}
       </main>
       <Footer current={route} />
     </div>

@@ -1,14 +1,16 @@
 import { PAGES } from '../data/pages';
 import WordCounterTool from '../components/WordCounterTool';
+import RelatedLinks from '../components/RelatedLinks';
+import { hrefFor } from '../components/Header';
 
 export default function CharacterCounterPage() {
   const meta = PAGES['character-counter'];
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+      <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         {meta.h1}
       </h1>
-      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-slate-600">
+      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
         {meta.intro}
       </p>
 
@@ -16,30 +18,41 @@ export default function CharacterCounterPage() {
         <WordCounterTool emphasizeCharacters />
       </div>
 
+      <p className="mt-4 text-sm leading-relaxed text-body">
+        Every platform cuts you off at a different length — see the full{' '}
+        <a
+          href={hrefFor('guide-character-limits', 'character-counter')}
+          className="font-medium text-royal hover:text-navy hover:underline"
+        >
+          character limits guide
+        </a>
+        .
+      </p>
+
       <section aria-labelledby="how-chars" className="mt-12">
         <h2
           id="how-chars"
-          className="text-2xl font-bold tracking-tight text-slate-900"
+          className="text-2xl font-bold tracking-tight text-ink"
         >
           How characters are counted
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h3 className="font-semibold text-slate-900">
+          <div className="rounded-[20px] border border-line bg-white p-5">
+            <h3 className="font-semibold text-ink">
               With spaces vs without spaces
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               “Characters with spaces” counts every character, including
               spaces, tabs and line breaks. “Characters without spaces”
               counts only letters, numbers and punctuation. Social platforms
               count spaces, so use the “with spaces” number for post limits.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h3 className="font-semibold text-slate-900">
+          <div className="rounded-[20px] border border-line bg-white p-5">
+            <h3 className="font-semibold text-ink">
               Why limits matter
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               X cuts posts at 280 characters, Instagram bios at 150, and
               Google shows about 60 characters of a page title and 160 of a
               description. The live limit bars above tell you exactly where
@@ -48,6 +61,8 @@ export default function CharacterCounterPage() {
           </div>
         </div>
       </section>
+
+      <RelatedLinks current="character-counter" />
     </>
   );
 }

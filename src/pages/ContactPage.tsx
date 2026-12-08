@@ -1,0 +1,156 @@
+import { useState } from 'react';
+import { CONTACT_EMAIL, PAGES } from '../data/pages';
+import { buildMailto } from '../lib/contact';
+import RelatedLinks from '../components/RelatedLinks';
+
+const inputClass =
+  'mt-1 w-full rounded-2xl border border-line bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-royal focus:ring-2 focus:ring-peri-soft';
+
+export default function ContactPage() {
+  const meta = PAGES.contact;
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [opened, setOpened] = useState(false);
+
+  const canSend = message.trim() !== '';
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!canSend) return;
+    window.location.href = buildMailto({ name, email, subject, message });
+    setOpened(true);
+  };
+
+  return (
+    <>
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        {meta.h1}
+      </h1>
+      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
+        {meta.intro}
+      </p>
+
+      <div className="mt-6 rounded-[20px] border border-line bg-white p-5 shadow-sm sm:p-6">
+        <h2 className="font-display text-lg font-bold">
+          How contact works here
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-body">
+          This site has no backend and no contact database, so there is no
+          form that sends a message to a server. Instead, the form below
+          opens <strong>your own email app</strong> with a message addressed
+          to{' '}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            {CONTACT_EMAIL}
+          </a>{' '}
+          — nothing is sent until you press Send in your email app. Or skip
+          the form and email us directly.
+        </p>
+        <p className="mt-3">
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="inline-block rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white hover:bg-royal-dark"
+          >
+            Email {CONTACT_EMAIL}
+          </a>
+        </p>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="mt-6 rounded-[20px] border border-line bg-white p-5 shadow-sm sm:p-6"
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="contact-name"
+              className="block text-sm font-semibold text-ink"
+            >
+              Your name <span className="font-normal text-muted">(optional)</span>
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your name"
+              autoComplete="name"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="contact-email"
+              className="block text-sm font-semibold text-ink"
+            >
+              Your email <span className="font-normal text-muted">(optional, so we can reply)</span>
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              autoComplete="email"
+              className={inputClass}
+            />
+          </div>
+        </div>
+        <div className="mt-4">
+          <label
+            htmlFor="contact-subject"
+            className="block text-sm font-semibold text-ink"
+          >
+            Subject <span className="font-normal text-muted">(optional)</span>
+          </label>
+          <input
+            id="contact-subject"
+            type="text"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            placeholder="Bug report, feature idea, question…"
+            className={inputClass}
+          />
+        </div>
+        <div className="mt-4">
+          <label
+            htmlFor="contact-message"
+            className="block text-sm font-semibold text-ink"
+          >
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Tell us what happened, or what you would like the tool to do…"
+            rows={6}
+            required
+            className={inputClass}
+          />
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="submit"
+            disabled={!canSend}
+            className="rounded-full bg-royal px-6 py-2.5 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+          >
+            Open in my email app
+          </button>
+          {opened && (
+            <p role="status" className="text-sm text-body">
+              Your email app should have opened with the message ready to
+              send.
+            </p>
+          )}
+        </div>
+      </form>
+
+      <RelatedLinks current="contact" />
+    </>
+  );
+}

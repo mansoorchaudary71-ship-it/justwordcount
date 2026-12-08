@@ -1,21 +1,65 @@
 @import "tailwindcss";
 
+/**
+ * Design language: Ronin.pk (observed 2026-12-08 from the live site's
+ * served HTML + CSS — Shopify Dawn-based store).
+ * - Fonts: Inter (body), Public Sans 600/700 (headings), tight tracking.
+ * - Palette: royal blue #1E51EE (primary CTA), deep navy #021685 (dark
+ *   accents / footer), periwinkle #C5D3FF → #1E51EE gradient (brand
+ *   accent), light gray #F0F0F0 section canvas, white cards.
+ * - Cards: white, 20px radius, soft shadow. Buttons: pill, solid royal.
+ * - Text: #1C1C1C headings, #464646 body, #6D6D6D muted.
+ * Live screenshots of ronin.pk were not possible (scripted Chromium has
+ * no public-internet access here); colors/fonts/radii come from the
+ * site's own served CSS, not from a guess.
+ */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Public Sans", "Inter", ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
+
+  --color-royal: #1e51ee;
+  --color-royal-dark: #1840c4;
+  --color-navy: #021685;
+  --color-navy-soft: #283f85;
+  --color-peri: #c5d3ff;
+  --color-peri-soft: #e8ecf8;
+  --color-pale: #e1edf5;
+  --color-ink: #1c1c1c;
+  --color-body: #464646;
+  --color-muted: #6d6d6d;
+  --color-mist: #f0f0f0;
+  --color-line: #e6e6e6;
+  --color-teal: #108474;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  background-color: #f8fafc;
-  color: #0f172a;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  body {
+    background-color: var(--color-mist);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-peri);
+    color: var(--color-navy);
+  }
 }
 
 textarea {

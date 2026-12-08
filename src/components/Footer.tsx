@@ -1,37 +1,84 @@
 import type { RouteId } from '../data/pages';
 import { hrefFor } from './Header';
 
+function FooterCol({
+  heading,
+  links,
+  current,
+}: {
+  heading: string;
+  links: { route: RouteId; label: string }[];
+  current: RouteId;
+}) {
+  return (
+    <div>
+      <h3 className="font-display text-sm font-bold tracking-wide text-white uppercase">
+        {heading}
+      </h3>
+      <ul className="mt-3 space-y-2 text-sm">
+        {links.map((l) => (
+          <li key={l.route}>
+            <a
+              href={hrefFor(l.route, current)}
+              className="text-peri hover:text-white"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Footer({ current }: { current: RouteId }) {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-5xl px-4 py-8 text-sm text-slate-600">
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <a
-            href={hrefFor('home', current)}
-            className="font-medium text-slate-800 hover:text-indigo-600"
-          >
-            Word Counter
-          </a>
-          <a
-            href={hrefFor('character-counter', current)}
-            className="font-medium text-slate-800 hover:text-indigo-600"
-          >
-            Character Counter
-          </a>
-          <a
-            href={hrefFor('case-converter', current)}
-            className="font-medium text-slate-800 hover:text-indigo-600"
-          >
-            Case Converter
-          </a>
+    <footer className="bg-navy text-white">
+      <div className="mx-auto max-w-5xl px-4 py-10">
+        <div className="grid gap-8 sm:grid-cols-3">
+          <FooterCol
+            heading="Tools"
+            current={current}
+            links={[
+              { route: 'home', label: 'Word Counter' },
+              { route: 'character-counter', label: 'Character Counter' },
+              { route: 'case-converter', label: 'Case Converter' },
+            ]}
+          />
+          <FooterCol
+            heading="Guides"
+            current={current}
+            links={[
+              {
+                route: 'guide-essay-word-count',
+                label: 'How to count words for an essay',
+              },
+              {
+                route: 'guide-character-limits',
+                label: 'Character limits for X, LinkedIn & Instagram',
+              },
+            ]}
+          />
+          <FooterCol
+            heading="Company"
+            current={current}
+            links={[
+              { route: 'about', label: 'About' },
+              { route: 'contact', label: 'Contact' },
+              { route: 'privacy', label: 'Privacy Policy' },
+              { route: 'terms', label: 'Terms of Service' },
+            ]}
+          />
         </div>
-        <p className="mt-4 leading-relaxed">
-          Free tools, no sign-up. All counting happens in your browser — your
-          text is never uploaded, stored or shared.
-        </p>
-        <p className="mt-2 text-slate-400">
-          WordCounter — count words and characters online, free.
-        </p>
+        <div className="mt-8 border-t border-white/15 pt-6 text-sm leading-relaxed text-peri">
+          <p>
+            Free tools, no sign-up. All counting happens in your browser —
+            your text is never uploaded, stored or shared.
+          </p>
+          <p className="mt-2 text-white/60">
+            © 2026 JustWordCount — count words and characters online, free.
+          </p>
+        </div>
       </div>
     </footer>
   );

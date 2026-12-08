@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { PAGES, HOME_FAQS } from '../src/data/pages.ts';
+import { PAGES, PAGE_FAQS } from '../src/data/pages.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -41,11 +41,13 @@ function webAppJsonLd(meta, canonical) {
   };
 }
 
-function faqJsonLd() {
+function faqJsonLd(route) {
+  const faqs = PAGE_FAQS[route];
+  if (!faqs) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: HOME_FAQS.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -58,7 +60,8 @@ function buildHead(meta) {
   const description = escapeHtml(meta.description);
   const canonical = `${SITE_URL}/${meta.path}`;
   const schemas = [webAppJsonLd(meta, canonical)];
-  if (meta.route === 'home') schemas.push(faqJsonLd());
+  const faq = faqJsonLd(meta.route);
+  if (faq) schemas.push(faq);
   const jsonLd = schemas
     .map(
       (s) =>

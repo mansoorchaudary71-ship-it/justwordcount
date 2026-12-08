@@ -3,13 +3,25 @@
 Free, pure client-side word counter, character counter and case converter.
 No sign-up, no backend, no analytics. Your text never leaves the browser.
 
-## Pages
+## Pages (v2 — Ronin-style redesign, 2026-12-08)
 
 | Route | Targets |
 | --- | --- |
 | `/` | word counter, word counter online free |
 | `/character-counter/` | character counter |
 | `/case-converter/` | case converter |
+| `/essay-word-count/` | how to count words for an essay, essay word count, IELTS word count |
+| `/character-limits/` | character limits X / LinkedIn / Instagram / YouTube / TikTok |
+| `/about/` | about JustWordCount |
+| `/privacy-policy/` | privacy policy |
+| `/contact/` | contact (mailto form, no backend) |
+| `/terms/` | terms of service |
+
+Design: Ronin.pk language — Inter + Public Sans, royal blue #1E51EE,
+deep navy #021685, periwinkle #C5D3FF → #1E51EE gradient, white 20px-radius
+cards on a #F0F0F0 canvas. See
+`~/workspace/word-counter-v2-ronin-seo-report-2026-12-08.md` for the full
+v2 report, including the Ronin evidence and what was deliberately left out.
 
 ## Develop
 
