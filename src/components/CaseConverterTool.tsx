@@ -34,7 +34,7 @@ export default function CaseConverterTool() {
   };
 
   return (
-    <div className="rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6">
+    <div className="tool-card rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6">
       <label
         htmlFor="case-input"
         className="block text-sm font-semibold text-ink"
@@ -62,7 +62,7 @@ export default function CaseConverterTool() {
             aria-pressed={mode === m.mode}
             className={
               mode === m.mode
-                ? 'rounded-full bg-royal px-4 py-2 text-sm font-semibold text-white'
+                ? 'gradient-pill rounded-full px-4 py-2 text-sm font-semibold'
                 : 'rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-body hover:border-royal hover:text-royal-dark'
             }
           >
@@ -89,7 +89,7 @@ export default function CaseConverterTool() {
           type="button"
           onClick={handleCopy}
           disabled={output === ''}
-          className="rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line"
+          className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-line"
         >
           {copied ? 'Copied!' : 'Copy result'}
         </button>
@@ -97,7 +97,7 @@ export default function CaseConverterTool() {
           type="button"
           onClick={() => setInput('')}
           disabled={input === ''}
-          className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-body hover:border-muted disabled:cursor-not-allowed disabled:text-line"
+          className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
         >
           Clear
         </button>

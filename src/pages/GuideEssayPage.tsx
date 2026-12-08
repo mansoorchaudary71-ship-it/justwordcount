@@ -29,12 +29,14 @@ export default function GuideEssayPage() {
   const meta = PAGES['guide-essay-word-count'];
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-        {meta.h1}
-      </h1>
-      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
-        {meta.intro}
-      </p>
+      <div className="hero-panel px-5 py-7 sm:px-8 sm:py-9">
+        <h1 className="text-gradient text-4xl font-bold tracking-tight sm:text-5xl">
+          {meta.h1}
+        </h1>
+        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
+          {meta.intro}
+        </p>
+      </div>
 
       <div className="mt-6">
         <WordCounterTool />

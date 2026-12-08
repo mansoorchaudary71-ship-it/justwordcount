@@ -2,18 +2,22 @@ import { PAGES } from '../data/pages';
 import WordCounterTool from '../components/WordCounterTool';
 import Faq from '../components/Faq';
 import RelatedLinks from '../components/RelatedLinks';
+import Reveal from '../components/Reveal';
 import { hrefFor } from '../components/Header';
 
 export default function HomePage() {
   const meta = PAGES.home;
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        {meta.h1}
-      </h1>
-      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
-        {meta.intro}
-      </p>
+      <div className="hero-panel px-5 py-7 sm:px-8 sm:py-9">
+        <p className="hero-eyebrow">Free · No sign-up · Private</p>
+        <h1 className="text-gradient mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+          {meta.h1}
+        </h1>
+        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
+          {meta.intro}
+        </p>
+      </div>
 
       <div className="mt-6">
         <WordCounterTool />
@@ -30,7 +34,8 @@ export default function HomePage() {
         .
       </p>
 
-      <section aria-labelledby="how-heading" className="mt-12">
+      <Reveal className="mt-12">
+      <section aria-labelledby="how-heading">
         <h2
           id="how-heading"
           className="text-2xl font-bold tracking-tight text-ink"
@@ -38,7 +43,7 @@ export default function HomePage() {
           How the counts work
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[20px] border border-line bg-white p-5">
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
             <h3 className="font-semibold text-ink">Words</h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
               A word is a run of characters separated by spaces. Hyphenated
@@ -46,7 +51,7 @@ export default function HomePage() {
               spaces and blank lines never inflate the count.
             </p>
           </div>
-          <div className="rounded-[20px] border border-line bg-white p-5">
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
             <h3 className="font-semibold text-ink">Characters</h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
               Characters are counted with spaces (every character, including
@@ -54,7 +59,7 @@ export default function HomePage() {
               count to check social-media and meta limits.
             </p>
           </div>
-          <div className="rounded-[20px] border border-line bg-white p-5">
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
             <h3 className="font-semibold text-ink">Reading time</h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
               Reading time is your word count divided by 238 words per
@@ -62,7 +67,7 @@ export default function HomePage() {
               words per minute.
             </p>
           </div>
-          <div className="rounded-[20px] border border-line bg-white p-5">
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
             <h3 className="font-semibold text-ink">Privacy</h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
               Everything is calculated in your browser. Your text is never
@@ -72,6 +77,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       <Faq />
 

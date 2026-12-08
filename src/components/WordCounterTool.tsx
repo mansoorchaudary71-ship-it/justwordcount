@@ -27,24 +27,38 @@ function StatCard({
     <div
       className={
         highlight
-          ? 'rounded-[20px] border-2 border-royal bg-peri-soft p-4'
-          : 'rounded-[20px] border border-line bg-white p-4'
+          ? 'stat-highlight rounded-[20px] p-4'
+          : 'card-lift rounded-[20px] border border-line bg-white p-4'
       }
     >
-      <div className="text-xs font-semibold uppercase tracking-wide text-muted">
+      <div
+        className={
+          highlight
+            ? 'text-xs font-semibold uppercase tracking-wide text-white/70'
+            : 'text-xs font-semibold uppercase tracking-wide text-muted'
+        }
+      >
         {label}
       </div>
       <div
         className={
           highlight
-            ? 'mt-1 text-3xl font-bold tabular-nums text-royal-dark'
+            ? 'mt-1 text-3xl font-bold tabular-nums text-white'
             : 'mt-1 text-3xl font-bold tabular-nums text-ink'
         }
       >
-        {value}
+        <span key={value} className="stat-pop">
+          {value}
+        </span>
       </div>
       {sub ? (
-        <div className="mt-1 text-xs text-muted">{sub}</div>
+        <div
+          className={
+            highlight ? 'mt-1 text-xs text-white/70' : 'mt-1 text-xs text-muted'
+          }
+        >
+          {sub}
+        </div>
       ) : null}
     </div>
   );
@@ -66,10 +80,10 @@ function PlatformLimitRow({
   const ratio = Math.min(chars / limit, 1);
   const bar =
     ratio < 0.8
-      ? 'bg-emerald-500'
+      ? 'linear-gradient(90deg, #34d399, #059669)'
       : ratio < 1
-        ? 'bg-amber-500'
-        : 'bg-red-500';
+        ? 'linear-gradient(90deg, #fbbf24, #f59e0b)'
+        : 'linear-gradient(90deg, #f87171, #dc2626)';
   return (
     <li className="border-b border-mist py-3 last:border-b-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -100,7 +114,10 @@ function PlatformLimitRow({
         aria-valuemax={limit}
         aria-label={`${name} character usage`}
       >
-        <div className={`h-full rounded-full ${bar}`} style={{ width: `${ratio * 100}%` }} />
+        <div
+          className="h-full rounded-full transition-[width] duration-300 ease-out"
+          style={{ width: `${ratio * 100}%`, background: bar }}
+        />
       </div>
     </li>
   );
@@ -139,7 +156,7 @@ export default function WordCounterTool({
           onClick={() => setTab('counter')}
           className={
             tab === 'counter'
-              ? 'flex-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
               : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
           }
         >
@@ -152,7 +169,7 @@ export default function WordCounterTool({
           onClick={() => setTab('case')}
           className={
             tab === 'case'
-              ? 'flex-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
               : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
           }
         >
@@ -166,7 +183,7 @@ export default function WordCounterTool({
         </div>
       ) : (
         <>
-          <div className="mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6">
+          <div className="tool-card mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6">
             <label
               htmlFor="counter-input"
               className="block text-sm font-semibold text-ink"
@@ -186,7 +203,7 @@ export default function WordCounterTool({
                 type="button"
                 onClick={handleCopy}
                 disabled={text === ''}
-                className="rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line"
+                className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-line"
               >
                 {copied ? 'Copied!' : 'Copy text'}
               </button>
@@ -194,14 +211,14 @@ export default function WordCounterTool({
                 type="button"
                 onClick={() => setText('')}
                 disabled={text === ''}
-                className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-body hover:border-muted disabled:cursor-not-allowed disabled:text-line"
+                className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={() => setText(SAMPLE_TEXT)}
-                className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-body hover:border-muted"
+                className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body"
               >
                 Try sample text
               </button>
@@ -250,7 +267,7 @@ export default function WordCounterTool({
 
           <section
             aria-labelledby="limits-heading"
-            className="mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6"
+            className="card-lift mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6"
           >
             <h2
               id="limits-heading"

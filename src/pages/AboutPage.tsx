@@ -6,7 +6,7 @@ export default function AboutPage() {
   const meta = PAGES.about;
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <h1 className="text-gradient text-4xl font-bold tracking-tight sm:text-5xl">
         {meta.h1}
       </h1>
       <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">

@@ -1,5 +1,6 @@
 import type { RouteId } from '../data/pages';
 import { hrefFor } from './Header';
+import Reveal from './Reveal';
 
 /** Cross-links shown at the bottom of every page: the other tools and
  *  guides, minus the page the reader is already on. */
@@ -34,32 +35,34 @@ export default function RelatedLinks({ current }: { current: RouteId }) {
   })).filter((g) => g.links.length > 0);
   if (groups.length === 0) return null;
   return (
-    <section aria-labelledby="more-heading" className="mt-12">
-      <h2 id="more-heading" className="text-2xl font-bold tracking-tight">
-        Keep going
-      </h2>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {groups.map((g) => (
-          <div
-            key={g.heading}
-            className="rounded-[20px] border border-line bg-white p-5 shadow-sm"
-          >
-            <h3 className="font-display text-base font-bold">{g.heading}</h3>
-            <ul className="mt-2 space-y-2 text-sm">
-              {g.links.map((l) => (
-                <li key={l.route}>
-                  <a
-                    href={hrefFor(l.route, current)}
-                    className="font-medium text-royal hover:text-navy hover:underline"
-                  >
-                    {l.label} →
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+    <Reveal className="mt-12">
+      <section aria-labelledby="more-heading">
+        <h2 id="more-heading" className="text-2xl font-bold tracking-tight">
+          Keep going
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {groups.map((g) => (
+            <div
+              key={g.heading}
+              className="card-lift rounded-[20px] border border-line bg-white p-5 shadow-sm"
+            >
+              <h3 className="font-display text-base font-bold">{g.heading}</h3>
+              <ul className="mt-2 space-y-2 text-sm">
+                {g.links.map((l) => (
+                  <li key={l.route}>
+                    <a
+                      href={hrefFor(l.route, current)}
+                      className="font-medium text-royal hover:text-navy hover:underline"
+                    >
+                      {l.label} →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </Reveal>
   );
 }

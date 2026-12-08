@@ -34,6 +34,8 @@
   --color-mist: #f0f0f0;
   --color-line: #e6e6e6;
   --color-teal: #108474;
+  --color-royal-bright: #2f6bff;
+  --color-sky-glow: #8fb8ff;
 }
 
 @layer base {
@@ -42,7 +44,8 @@
   }
 
   body {
-    background-color: var(--color-mist);
+    /* v3: soft top wash so the hero glows instead of sitting on flat gray. */
+    background: linear-gradient(180deg, #edf1ff 0, #f0f0f0 360px);
     color: var(--color-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -64,4 +67,213 @@
 
 textarea {
   field-sizing: content;
+}
+
+/* ------------------------------------------------------------------ */
+/* v3 visual elevation (2026-12-08) — same Ronin palette, pushed       */
+/* further: richer gradients, glow, depth, micro-interactions.         */
+/* Pure CSS, no new dependencies, no layout shift.                     */
+/* ------------------------------------------------------------------ */
+/* v3 classes are intentionally UNLAYERED: unlayered author styles
+   beat Tailwind's layered utilities, so :hover / :focus-within rules
+   (tool-card glow, card-lift shadow) actually apply. */
+
+/* Brand gradient text (H1s, wordmark accent). */
+.text-gradient {
+  background-image: linear-gradient(
+    98deg,
+    #2f6bff 0%,
+    #1e51ee 45%,
+    #021685 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bolder hero: mesh of soft radial glows over a peri → pale gradient. */
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid #dfe6ff;
+  background:
+    radial-gradient(
+      420px 180px at 88% -10%,
+      rgba(143, 184, 255, 0.55),
+      transparent 70%
+    ),
+    radial-gradient(
+      380px 200px at 0% 0%,
+      rgba(197, 211, 255, 0.85),
+      transparent 65%
+    ),
+    linear-gradient(135deg, #ffffff 0%, #eef2ff 55%, #e1edf5 100%);
+  box-shadow: 0 24px 48px -24px rgba(2, 22, 133, 0.35);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid #cdd8ff;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-royal-dark);
+}
+
+/* Gradient pill used for active tabs, active case modes, active nav. */
+.gradient-pill {
+  background-image: linear-gradient(
+    135deg,
+    #2f6bff 0%,
+    #1e51ee 60%,
+    #1840c4 100%
+  );
+  color: #fff;
+  box-shadow: 0 8px 16px -8px rgba(30, 81, 238, 0.6);
+}
+
+/* Primary CTA: gradient + glow + lift on hover. */
+.btn-primary {
+  background-image: linear-gradient(
+    135deg,
+    #2f6bff 0%,
+    #1e51ee 55%,
+    #1840c4 100%
+  );
+  box-shadow: 0 10px 20px -8px rgba(30, 81, 238, 0.55);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 26px -10px rgba(30, 81, 238, 0.6);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+.btn-primary:disabled {
+  background-image: none;
+}
+
+.btn-ghost {
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--color-royal);
+  color: var(--color-royal-dark);
+  transform: translateY(-1px);
+}
+
+/* Tool editor card: gradient hairline on top, glow while typing. */
+.tool-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #c5d3ff, #1e51ee 55%, #021685);
+}
+.tool-card:focus-within {
+  border-color: rgba(30, 81, 238, 0.55);
+  box-shadow:
+    0 0 0 4px rgba(30, 81, 238, 0.12),
+    0 24px 44px -24px rgba(2, 22, 133, 0.4);
+}
+
+/* Primary stat card: deep brand gradient, white figures. */
+.stat-highlight {
+  border: 0;
+  background: linear-gradient(135deg, #2f6bff 0%, #1e51ee 55%, #021685 100%);
+  box-shadow: 0 16px 30px -14px rgba(2, 22, 133, 0.55);
+}
+
+/* Cards that lift a touch on hover (info cards, cross-link cards). */
+.card-lift {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  border-color: #cdd8ff;
+  box-shadow: 0 18px 34px -18px rgba(2, 22, 133, 0.28);
+}
+
+/* Count feedback: the figure pops gently each time it changes. */
+.stat-pop {
+  display: inline-block;
+  animation: stat-pop 0.25s ease;
+}
+@keyframes stat-pop {
+  0% {
+    transform: translateY(4px) scale(0.96);
+    opacity: 0.5;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Scroll reveal (JS-gated: content is fully visible without JS). */
+html.js-anim .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+html.js-anim .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Footer: deep navy → royal gradient with a gradient hairline. */
+.footer-gradient {
+  background: linear-gradient(165deg, #021685 0%, #0a2fb8 55%, #1e51ee 135%);
+}
+.footer-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(197, 211, 255, 0.7),
+    transparent
+  );
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-pop {
+    animation: none;
+  }
+  html.js-anim .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-lift:hover,
+  .btn-primary:hover:not(:disabled),
+  .btn-ghost:hover:not(:disabled) {
+    transform: none;
+  }
 }

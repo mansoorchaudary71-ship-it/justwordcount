@@ -1,18 +1,22 @@
 import { PAGES } from '../data/pages';
 import WordCounterTool from '../components/WordCounterTool';
 import RelatedLinks from '../components/RelatedLinks';
+import Reveal from '../components/Reveal';
 import { hrefFor } from '../components/Header';
 
 export default function CharacterCounterPage() {
   const meta = PAGES['character-counter'];
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        {meta.h1}
-      </h1>
-      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
-        {meta.intro}
-      </p>
+      <div className="hero-panel px-5 py-7 sm:px-8 sm:py-9">
+        <p className="hero-eyebrow">Free · No sign-up · Private</p>
+        <h1 className="text-gradient mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+          {meta.h1}
+        </h1>
+        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
+          {meta.intro}
+        </p>
+      </div>
 
       <div className="mt-6">
         <WordCounterTool emphasizeCharacters />
@@ -29,7 +33,8 @@ export default function CharacterCounterPage() {
         .
       </p>
 
-      <section aria-labelledby="how-chars" className="mt-12">
+      <Reveal className="mt-12">
+      <section aria-labelledby="how-chars">
         <h2
           id="how-chars"
           className="text-2xl font-bold tracking-tight text-ink"
@@ -37,7 +42,7 @@ export default function CharacterCounterPage() {
           How characters are counted
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[20px] border border-line bg-white p-5">
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
             <h3 className="font-semibold text-ink">
               With spaces vs without spaces
             </h3>
@@ -48,7 +53,7 @@ export default function CharacterCounterPage() {
               count spaces, so use the “with spaces” number for post limits.
             </p>
           </div>
-          <div className="rounded-[20px] border border-line bg-white p-5">
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
             <h3 className="font-semibold text-ink">
               Why limits matter
             </h3>
@@ -61,6 +66,7 @@ export default function CharacterCounterPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       <RelatedLinks current="character-counter" />
     </>
