@@ -54,12 +54,10 @@ export default function PrivacyPage() {
           first and will say so plainly.
         </p>
         <p>
-          One exception to know about: the page loads its fonts (Inter and
-          Public Sans) from Google Fonts. When the page loads, your browser
-          requests those font files from Google, as it does on most websites
-          that use web fonts. Google may see that request, including your IP
-          address, under Google&apos;s own privacy policy. No other third
-          party is loaded by the tool pages.
+          The fonts on this site (Inter and Public Sans) are hosted here
+          on justwordcount.com — your browser downloads them from this
+          site, and no request goes to Google Fonts or any other font
+          service. No other third party is loaded by the tool pages.
         </p>
       </PolicySection>
 
@@ -88,8 +86,7 @@ export default function PrivacyPage() {
         <p>
           If this policy changes, the “last updated” date above changes with
           it. Because the tool collects nothing about your text, most changes
-          would only ever concern the contact email or the font loading
-          described above.
+          would only ever concern the contact email.
         </p>
       </PolicySection>
 

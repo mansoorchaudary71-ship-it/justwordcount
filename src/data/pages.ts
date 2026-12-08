@@ -32,7 +32,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: '',
     title: 'Word Counter — Count Words & Characters Free Online',
     description:
-      'Free online word counter: count words, characters, sentences and paragraphs instantly as you type. Reading time, speaking time and character limits for X, LinkedIn and Instagram. No sign-up, nothing stored.',
+      'Free word counter: count words, characters, sentences and paragraphs as you type. Reading and speaking time, plus limits for X, LinkedIn and Instagram.',
     h1: 'Word Counter',
     intro:
       'Paste or type your text and get live word, character, sentence and paragraph counts — plus reading time, speaking time and character limits for X, LinkedIn and Instagram. Free, no sign-up, and your text never leaves your browser.',
@@ -42,7 +42,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'character-counter/',
     title: 'Character Counter — Count Characters Online Free',
     description:
-      'Free character counter: count characters with and without spaces instantly as you type. Check your text against X, LinkedIn, Instagram and meta limits. No sign-up, nothing stored.',
+      'Free character counter: count characters with and without spaces as you type. Check your text against X, LinkedIn, Instagram and meta limits.',
     h1: 'Character Counter',
     intro:
       'Count characters with and without spaces as you type — plus words, sentences and paragraphs. Check your text against the character limits for X, LinkedIn, Instagram bios and captions, and meta titles and descriptions. Free, no sign-up, nothing stored.',
@@ -72,7 +72,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'privacy-policy/',
     title: 'Privacy Policy — JustWordCount (No Tracking, No Storage)',
     description:
-      'JustWordCount privacy policy: your text never leaves your browser, no accounts, no cookies set by the tool, no analytics by default. Read the short, plain policy.',
+      'JustWordCount privacy policy: your text never leaves your browser, no accounts, no cookies, no analytics. Read the short, plain policy.',
     h1: 'Privacy Policy',
     intro:
       'Short version: we do not collect your text. Counting happens in your browser, nothing you type is uploaded, stored or shared. The full policy is below.',
@@ -102,7 +102,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'essay-word-count/',
     title: 'How to Count Words for an Essay (Word Count Guide)',
     description:
-      'How to count words for an essay: typical word counts for short, standard and long essays, what counts as a word, IELTS minimums, and how to hit your target with a free word counter.',
+      'How to count words for an essay: typical counts for short, standard and long essays, what counts as a word, IELTS minimums and how to hit your target.',
     h1: 'How to Count Words for an Essay',
     intro:
       'Essays live or die by their word count — too short and the argument is thin, too long and marks can be lost. This guide covers typical word counts, what actually counts as a word, the IELTS minimums, and how to check your essay with the free counter above.',
@@ -112,7 +112,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'character-limits/',
     title: 'Character Limits for X, LinkedIn, Instagram, YouTube & More',
     description:
-      'Character limits for X (280), LinkedIn (3,000), Instagram bio (150) and caption (2,200), YouTube, TikTok, Facebook and meta titles/descriptions — with a free live checker.',
+      'Character limits for X (280), LinkedIn (3,000), Instagram bio (150) and caption (2,200), YouTube, TikTok, Facebook and meta tags — with a free live checker.',
     h1: 'Character Limits for X, LinkedIn, Instagram & More',
     intro:
       'Every platform cuts you off at a different length. This guide lists the character limits for X, LinkedIn, Instagram, Facebook, YouTube, TikTok and Google meta tags — and the live checker below tells you where your text stands, as you type.',
@@ -122,7 +122,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'how-many-words-per-page/',
     title: 'How Many Words Per Page? Words to Pages Converter',
     description:
-      'How many words per page? About 250 words per double-spaced page and 500 per single-spaced page (12pt Times New Roman, 1-inch margins). Use the live converter to turn any word count into pages.',
+      'How many words per page? About 250 per double-spaced page and 500 per single-spaced page (12pt Times New Roman, 1-inch margins). Use the live converter.',
     h1: 'How Many Words Per Page?',
     intro:
       'The short answer: about 250 words fill one double-spaced page, and about 500 fill one single-spaced page — with 12pt Times New Roman and 1-inch margins. Use the live converter below for your exact count, then read on for the tables and what changes the number.',
@@ -132,7 +132,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'how-many-words-in-a-novel/',
     title: 'How Many Words in a Novel? Short Story & Book Counts',
     description:
-      'How many words in a novel? Most novels run 70,000–120,000 words, a novella 20,000–50,000, a short story 1,000–7,500 and a paragraph 100–200. Typical ranges by genre, with the caveats that matter.',
+      'How many words in a novel? Most novels run 70,000–120,000 words, a novella 20,000–50,000, a short story 1,000–7,500 and a paragraph 100–200.',
     h1: 'How Many Words in a Novel?',
     intro:
       'Most novels run 70,000–120,000 words, but the right length depends on the kind of book — a young-adult novel is not a fantasy epic. This guide gives the typical ranges publishers and writing guides use, for novels, novellas, short stories, paragraphs and books in general.',
@@ -142,7 +142,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'how-long-to-write-1000-words/',
     title: 'How Long Does It Take to Write 1000 Words?',
     description:
-      'How long to write 1,000 words? Roughly 30 minutes to 2 hours for most writers, depending on the task. See the time by task, what slows writers down, and a live calculator for any word count.',
+      'How long to write 1,000 words? Roughly 30 minutes to 2 hours for most writers, depending on the task. See the time by task and a live calculator.',
     h1: 'How Long Does It Take to Write 1000 Words?',
     intro:
       'For most writers, 1,000 words takes roughly 30 minutes to 2 hours — typing it out is the fast part; thinking, researching and revising are what take the time. This guide breaks it down by task, explains what slows writing down, and has a live calculator for any word count.',
@@ -152,7 +152,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'words-to-pages/',
     title: 'Words to Pages Converter — Convert Words to Pages',
     description:
-      'Free words-to-pages converter: turn any word count into pages, double-spaced or single-spaced, at the standard 250 or 500 words per page. Works the other way too — pages back into words.',
+      'Free words-to-pages converter: turn any word count into pages, double- or single-spaced, at 250 or 500 words per page — or pages back into words.',
     h1: 'Words to Pages Converter',
     intro:
       'Turn a word count into pages — or pages back into words. It uses the standard 250 words per double-spaced page and 500 per single-spaced page, and you can change the words-per-page figure if your formatting is different.',
@@ -162,7 +162,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'sentence-counter/',
     title: 'Sentence Counter — Count Sentences Online Free',
     description:
-      'Free sentence counter: paste your text and get the sentence count instantly, plus words, characters, average sentence length and the longest sentence — all in your browser, nothing stored.',
+      'Free sentence counter: paste your text and get the sentence count instantly, plus words, characters, average sentence length and the longest sentence.',
     h1: 'Sentence Counter',
     intro:
       'Paste your text and the sentence count appears instantly — plus words, characters, average sentence length and your longest sentence, so you can spot the run-ons. Everything is counted in your browser; nothing is uploaded or stored.',

@@ -1,9 +1,29 @@
 @import "tailwindcss";
 
+/* Self-hosted fonts (v6): Inter + Public Sans variable files live in
+   public/fonts/ — the site makes no request to Google Fonts (or any
+   font service). Weights in use: Inter 400/500/600/700, Public Sans
+   600/700; the variable files cover 100–900. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/public-sans-variable.woff2") format("woff2");
+}
+
 /**
  * Design language: Ronin.pk (observed 2026-12-08 from the live site's
  * served HTML + CSS — Shopify Dawn-based store).
  * - Fonts: Inter (body), Public Sans 600/700 (headings), tight tracking.
+ *   Both are self-hosted variable fonts (public/fonts/) — no Google Fonts.
  * - Palette: royal blue #1E51EE (primary CTA), deep navy #021685 (dark
  *   accents / footer), periwinkle #C5D3FF → #1E51EE gradient (brand
  *   accent), light gray #F0F0F0 section canvas, white cards.

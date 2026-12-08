@@ -69,6 +69,8 @@ function buildHead(meta) {
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
   const canonical = `${SITE_URL}/${meta.path}`;
+  const ogImage = `${SITE_URL}/og-image.png`;
+  const ogImageAlt = 'JustWordCount — free word counter, character counter and case converter';
   const schemas = [webAppJsonLd(meta, canonical)];
   if (meta.route === 'home') schemas.push(organizationJsonLd());
   const faq = faqJsonLd(meta.route);
@@ -86,6 +88,14 @@ function buildHead(meta) {
     <meta property="og:url" content="${canonical}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:width" content="2240" />
+    <meta property="og:image:height" content="1120" />
+    <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${description}" />
+    <meta name="twitter:image" content="${ogImage}" />
     ${jsonLd}`;
 }
 
@@ -102,7 +112,9 @@ for (const meta of routes) {
       .split('./assets/')
       .join('../assets/')
       .split('./favicon.svg')
-      .join('../favicon.svg');
+      .join('../favicon.svg')
+      .split('./fonts/')
+      .join('../fonts/');
   }
   const outDir = join(dist, meta.path);
   mkdirSync(outDir, { recursive: true });
