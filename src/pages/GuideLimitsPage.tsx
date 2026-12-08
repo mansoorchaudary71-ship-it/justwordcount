@@ -55,7 +55,11 @@ export default function GuideLimitsPage() {
       </div>
 
       <div className="mt-6">
-        <WordCounterTool emphasizeCharacters />
+        <WordCounterTool
+          emphasizeCharacters
+          limitsHeading="Your text against the character limits"
+          densityHeading="Keyword density of the text you check"
+        />
       </div>
 
       <GuideSection id="table-heading" heading="The limits, all in one place">
@@ -130,7 +134,10 @@ export default function GuideLimitsPage() {
         </p>
       </GuideSection>
 
-      <Faq items={PAGE_FAQS['guide-character-limits']} />
+      <Faq
+        items={PAGE_FAQS['guide-character-limits']}
+        heading="Frequently asked questions about character limits"
+      />
 
       <p className="mt-8 text-sm leading-relaxed text-body">
         Counting words instead? Use the{' '}

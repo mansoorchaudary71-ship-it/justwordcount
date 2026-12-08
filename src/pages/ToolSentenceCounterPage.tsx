@@ -32,6 +32,12 @@ export default function ToolSentenceCounterPage() {
           and the breakdown below shows your longest sentence so run-ons
           are easy to find.
         </p>
+        <p>
+          If your average is high, start with the longest sentences in the
+          breakdown — splitting one long sentence usually does more than
+          trimming words all over. Short sentences are not a goal on their
+          own, though: a mix of short and long sentences reads best.
+        </p>
       </GuideSection>
 
       <p className="mt-8 text-sm leading-relaxed text-body">

@@ -150,6 +150,25 @@ export default function ContactPage() {
         </div>
       </form>
 
+      <div className="mt-6 rounded-[20px] border border-line bg-white p-5 shadow-sm sm:p-6">
+        <h2 className="font-display text-lg font-bold">
+          What to write so we can help
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-body">
+          For a bug report, tell us what you were doing when it happened,
+          what count looked wrong, and which browser you use — a short
+          example of the text helps most. For a feature idea, tell us what
+          you want the tool to do and what you would use it for. For a
+          question, just ask it plainly.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-body">
+          Every message is read. If you leave an email address we reply
+          from {CONTACT_EMAIL}; if you don&apos;t, we can&apos;t answer
+          back, but the report still reaches us. Fixes and improvements
+          from your messages go into the next update of the site.
+        </p>
+      </div>
+
       <RelatedLinks current="contact" />
     </>
   );

@@ -50,7 +50,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
   'case-converter': {
     route: 'case-converter',
     path: 'case-converter/',
-    title: 'Case Converter — Uppercase, Lowercase & Title Case Online Free',
+    title: 'Case Converter — Uppercase, Lowercase & Title Case',
     description:
       'Free case converter: change text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words in one click. No sign-up, nothing stored.',
     h1: 'Case Converter',
@@ -112,7 +112,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'character-limits/',
     title: 'Character Limits for X, LinkedIn, Instagram, YouTube & More',
     description:
-      'Character limits for X (280), LinkedIn (3,000), Instagram bio (150) and caption (2,200), YouTube, TikTok, Facebook and meta tags — with a free live checker.',
+      'Character limits for X (280), LinkedIn (3,000), Instagram bio (150) and caption (2,200), YouTube, TikTok, Facebook and meta tags — with a live checker.',
     h1: 'Character Limits for X, LinkedIn, Instagram & More',
     intro:
       'Every platform cuts you off at a different length. This guide lists the character limits for X, LinkedIn, Instagram, Facebook, YouTube, TikTok and Google meta tags — and the live checker below tells you where your text stands, as you type.',
@@ -140,7 +140,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
   'guide-write-1000-words': {
     route: 'guide-write-1000-words',
     path: 'how-long-to-write-1000-words/',
-    title: 'How Long Does It Take to Write 1000 Words?',
+    title: 'How Long to Write 1,000 Words? Time by Task & Calculator',
     description:
       'How long to write 1,000 words? Roughly 30 minutes to 2 hours for most writers, depending on the task. See the time by task and a live calculator.',
     h1: 'How Long Does It Take to Write 1000 Words?',

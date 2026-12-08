@@ -130,8 +130,14 @@ function PlatformLimitRow({
 
 export default function WordCounterTool({
   emphasizeCharacters,
+  limitsHeading = 'Character limits',
+  densityHeading = 'Keyword density',
 }: {
   emphasizeCharacters?: boolean;
+  /** Page-specific section headings so the headings are never the same
+   *  on two pages — this tool is embedded on five pages. */
+  limitsHeading?: string;
+  densityHeading?: string;
 }) {
   const [text, setText] = useState('');
   const [tab, setTab] = useState<'counter' | 'case'>('counter');
@@ -300,7 +306,7 @@ export default function WordCounterTool({
                 id="density-heading"
                 className="text-lg font-bold tracking-tight text-ink"
               >
-                Keyword density
+                {densityHeading}
               </h2>
               <p className="mt-1 text-sm text-muted">
                 The words your text is actually about — common words like
@@ -340,7 +346,7 @@ export default function WordCounterTool({
               id="limits-heading"
               className="text-lg font-bold tracking-tight text-ink"
             >
-              Character limits
+              {limitsHeading}
             </h2>
             <p className="mt-1 text-sm text-muted">
               How your text fits the character limits of popular platforms —

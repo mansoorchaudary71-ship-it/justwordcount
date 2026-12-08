@@ -19,7 +19,10 @@ export default function HomePage() {
       </div>
 
       <div className="mt-6">
-        <WordCounterTool />
+        <WordCounterTool
+          limitsHeading="Character limits for your text"
+          densityHeading="Keyword density in your text"
+        />
       </div>
 
       <p className="mt-4 text-sm leading-relaxed text-body">
@@ -352,7 +355,7 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      <Faq />
+      <Faq heading="Frequently asked questions about the word counter" />
 
       <RelatedLinks current="home" />
     </>

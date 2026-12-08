@@ -121,7 +121,10 @@ export default function GuideWordsPerPage() {
         </p>
       </GuideSection>
 
-      <Faq items={PAGE_FAQS['guide-words-per-page']} />
+      <Faq
+        items={PAGE_FAQS['guide-words-per-page']}
+        heading="Frequently asked questions about words per page"
+      />
 
       <p className="mt-8 text-sm leading-relaxed text-body">
         Need the converter on its own? Use the{' '}

@@ -19,7 +19,10 @@ export default function GuideNovelPage() {
       </div>
 
       <div className="mt-6">
-        <WordCounterTool />
+        <WordCounterTool
+          limitsHeading="Character limits for writers"
+          densityHeading="Keyword density in your manuscript"
+        />
       </div>
 
       <GuideSection id="novel-heading" heading="Typical novel lengths by type">
@@ -128,7 +131,10 @@ export default function GuideNovelPage() {
         </p>
       </GuideSection>
 
-      <Faq items={PAGE_FAQS['guide-novel-word-count']} />
+      <Faq
+        items={PAGE_FAQS['guide-novel-word-count']}
+        heading="Frequently asked questions about novel word counts"
+      />
 
       <p className="mt-8 text-sm leading-relaxed text-body">
         Working out the length of something shorter? See{' '}

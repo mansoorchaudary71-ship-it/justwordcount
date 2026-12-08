@@ -2,6 +2,25 @@ import type { RouteId } from '../data/pages';
 import { hrefFor } from './Header';
 import Reveal from './Reveal';
 
+/** One heading per page, so the section heading is never the same
+ *  on two pages. */
+const ROUTE_HEADINGS: Record<RouteId, string> = {
+  home: 'More free tools and guides',
+  'character-counter': 'More counting tools and guides',
+  'case-converter': 'More text tools and guides',
+  about: 'Try the tools JustWordCount offers',
+  privacy: 'The free tools, still private',
+  contact: 'More tools to explore',
+  terms: 'The tools these terms cover',
+  'guide-essay-word-count': 'More essay and counting help',
+  'guide-character-limits': 'More character and word help',
+  'guide-words-per-page': 'More pages, words and guides',
+  'guide-novel-word-count': 'More writing-length guides',
+  'guide-write-1000-words': 'More writing-time help',
+  'tool-words-to-pages': 'More converters and counters',
+  'tool-sentence-counter': 'More sentence and word tools',
+};
+
 /** Cross-links shown at the bottom of every page: the other tools and
  *  guides, minus the page the reader is already on. */
 const GROUPS: { heading: string; links: { route: RouteId; label: string }[] }[] = [
@@ -52,7 +71,7 @@ export default function RelatedLinks({ current }: { current: RouteId }) {
     <Reveal className="mt-12">
       <section aria-labelledby="more-heading">
         <h2 id="more-heading" className="text-2xl font-bold tracking-tight">
-          Keep going
+          {ROUTE_HEADINGS[current]}
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {groups.map((g) => (

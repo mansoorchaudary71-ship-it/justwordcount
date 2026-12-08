@@ -18,7 +18,11 @@ export default function CharacterCounterPage() {
       </div>
 
       <div className="mt-6">
-        <WordCounterTool emphasizeCharacters />
+        <WordCounterTool
+          emphasizeCharacters
+          limitsHeading="Character limits, checked live"
+          densityHeading="Keyword density of your text"
+        />
       </div>
 
       <p className="mt-4 text-sm leading-relaxed text-body">

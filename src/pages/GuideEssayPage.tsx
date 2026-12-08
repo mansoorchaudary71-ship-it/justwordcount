@@ -39,7 +39,10 @@ export default function GuideEssayPage() {
       </div>
 
       <div className="mt-6">
-        <WordCounterTool />
+        <WordCounterTool
+          limitsHeading="Character limits for essays and social posts"
+          densityHeading="Keyword density in your essay"
+        />
       </div>
 
       <GuideSection id="typical-heading" heading="Typical essay word counts">
@@ -108,7 +111,7 @@ export default function GuideEssayPage() {
         </p>
       </GuideSection>
 
-      <GuideSection id="counts-heading" heading="What counts as a word?">
+      <GuideSection id="counts-heading" heading="What counts as a word in an essay?">
         <p>
           Conventions differ, and your marker&apos;s convention wins. The
           common ones:
@@ -149,7 +152,10 @@ export default function GuideEssayPage() {
         </p>
       </GuideSection>
 
-      <Faq items={PAGE_FAQS['guide-essay-word-count']} />
+      <Faq
+        items={PAGE_FAQS['guide-essay-word-count']}
+        heading="Frequently asked questions about essay word counts"
+      />
 
       <p className="mt-8 text-sm leading-relaxed text-body">
         Need the counts themselves? Use the{' '}

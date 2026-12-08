@@ -95,7 +95,10 @@ export default function GuideWrite1000Page() {
         </p>
       </GuideSection>
 
-      <Faq items={PAGE_FAQS['guide-write-1000-words']} />
+      <Faq
+        items={PAGE_FAQS['guide-write-1000-words']}
+        heading="Frequently asked questions about writing 1,000 words"
+      />
 
       <p className="mt-8 text-sm leading-relaxed text-body">
         Writing something longer? See{' '}

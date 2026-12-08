@@ -58,6 +58,14 @@ export default function CaseConverterPage() {
               lowercase text.
             </p>
           </div>
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
+            <h3 className="font-semibold text-ink">Capitalized Words</h3>
+            <p className="mt-1 text-sm leading-relaxed text-body">
+              For headings where every word should start with a capital —
+              unlike Title Case, small words such as “a” and “the” are
+              capitalised too.
+            </p>
+          </div>
         </div>
       </section>
       </Reveal>
