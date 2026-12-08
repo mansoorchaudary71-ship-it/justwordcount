@@ -1,0 +1,97 @@
+/**
+ * Prerender: renders every route to a static HTML file in dist/.
+ *
+ * Run as part of `npm run build` with the tsx loader so the TS page data
+ * can be imported:
+ *   node --import tsx scripts/prerender.mjs
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { PAGES, HOME_FAQS } from '../src/data/pages.ts';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
+
+const SITE_URL = 'https://justwordcount.com';
+
+const { render } = await import(
+  pathToFileURL(join(root, 'dist-server/entry-server.js')).href
+);
+
+function escapeHtml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function webAppJsonLd(meta, canonical) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: meta.h1,
+    url: canonical,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: meta.description,
+  };
+}
+
+function faqJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+function buildHead(meta) {
+  const title = escapeHtml(meta.title);
+  const description = escapeHtml(meta.description);
+  const canonical = `${SITE_URL}/${meta.path}`;
+  const schemas = [webAppJsonLd(meta, canonical)];
+  if (meta.route === 'home') schemas.push(faqJsonLd());
+  const jsonLd = schemas
+    .map(
+      (s) =>
+        `<script type="application/ld+json">${JSON.stringify(s)}</script>`,
+    )
+    .join('\n    ');
+  return `<title>${title}</title>
+    <meta name="description" content="${description}" />
+    <link rel="canonical" href="${canonical}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    ${jsonLd}`;
+}
+
+const routes = Object.values(PAGES);
+for (const meta of routes) {
+  const depth = meta.path === '' ? 0 : 1;
+  const html = render(meta.route);
+  let page = template
+    .replace('<!--head-->', buildHead(meta))
+    .replace('<!--app-html-->', html);
+  if (depth === 1) {
+    // Nested pages must reach assets one level up.
+    page = page
+      .split('./assets/')
+      .join('../assets/')
+      .split('./favicon.svg')
+      .join('../favicon.svg');
+  }
+  const outDir = join(dist, meta.path);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, 'index.html'), page);
+  console.log(`prerendered /${meta.path} (${page.length} bytes)`);
+}

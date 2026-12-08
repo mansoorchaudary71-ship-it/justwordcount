@@ -1,0 +1,29 @@
+{
+  "name": "word-counter-site",
+  "version": "1.0.0",
+  "description": "Free online word counter, character counter and case converter. Pure client-side, no sign-up, nothing stored.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node --import tsx scripts/prerender.mjs",
+    "dev": "vite --port=5173 --host=0.0.0.0",
+    "lint": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "node --import tsx --test src/lib/*.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
