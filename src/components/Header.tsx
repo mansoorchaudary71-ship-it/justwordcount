@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PAGES, type RouteId } from '../data/pages';
+import Logo from './Logo';
 
 export function rootFor(route: RouteId): string {
   // Relative link prefix back to the site root, for prerendered pages.
@@ -76,15 +77,7 @@ export default function Header({ current }: { current: RouteId }) {
           className="flex shrink-0 items-center gap-2"
           aria-label="JustWordCount — home"
         >
-          <span
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-lg font-bold text-white shadow-lg shadow-royal/40 ring-1 ring-white/40"
-            style={{
-              background: 'linear-gradient(135deg, #c5d3ff 0%, #1e51ee 55%, #021685 100%)',
-            }}
-            aria-hidden="true"
-          >
-            J
-          </span>
+          <Logo className="h-9 w-9 shrink-0 rounded-xl shadow-lg shadow-royal/40 ring-1 ring-white/40" />
           <span className="font-display text-lg font-bold tracking-tight text-ink">
             Just<span className="text-gradient">WordCount</span>
           </span>

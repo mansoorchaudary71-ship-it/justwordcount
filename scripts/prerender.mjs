@@ -55,11 +55,22 @@ function faqJsonLd(route) {
   };
 }
 
+function organizationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'JustWordCount',
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/favicon.svg`,
+  };
+}
+
 function buildHead(meta) {
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
   const canonical = `${SITE_URL}/${meta.path}`;
   const schemas = [webAppJsonLd(meta, canonical)];
+  if (meta.route === 'home') schemas.push(organizationJsonLd());
   const faq = faqJsonLd(meta.route);
   if (faq) schemas.push(faq);
   const jsonLd = schemas
