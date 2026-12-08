@@ -44,6 +44,8 @@ export default function Footer({ current }: { current: RouteId }) {
               { route: 'home', label: 'Word Counter' },
               { route: 'character-counter', label: 'Character Counter' },
               { route: 'case-converter', label: 'Case Converter' },
+              { route: 'tool-words-to-pages', label: 'Words to Pages Converter' },
+              { route: 'tool-sentence-counter', label: 'Sentence Counter' },
             ]}
           />
           <FooterCol
@@ -57,6 +59,18 @@ export default function Footer({ current }: { current: RouteId }) {
               {
                 route: 'guide-character-limits',
                 label: 'Character limits for X, LinkedIn & Instagram',
+              },
+              {
+                route: 'guide-words-per-page',
+                label: 'How many words per page?',
+              },
+              {
+                route: 'guide-novel-word-count',
+                label: 'How many words in a novel?',
+              },
+              {
+                route: 'guide-write-1000-words',
+                label: 'How long to write 1,000 words?',
               },
             ]}
           />

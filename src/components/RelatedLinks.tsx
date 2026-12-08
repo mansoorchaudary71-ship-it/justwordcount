@@ -11,6 +11,8 @@ const GROUPS: { heading: string; links: { route: RouteId; label: string }[] }[] 
       { route: 'home', label: 'Word Counter' },
       { route: 'character-counter', label: 'Character Counter' },
       { route: 'case-converter', label: 'Case Converter' },
+      { route: 'tool-words-to-pages', label: 'Words to Pages Converter' },
+      { route: 'tool-sentence-counter', label: 'Sentence Counter' },
     ],
   },
   {
@@ -23,6 +25,18 @@ const GROUPS: { heading: string; links: { route: RouteId; label: string }[] }[] 
       {
         route: 'guide-character-limits',
         label: 'Character limits for X, LinkedIn, Instagram & more',
+      },
+      {
+        route: 'guide-words-per-page',
+        label: 'How many words per page?',
+      },
+      {
+        route: 'guide-novel-word-count',
+        label: 'How many words in a novel?',
+      },
+      {
+        route: 'guide-write-1000-words',
+        label: 'How long to write 1,000 words?',
       },
     ],
   },

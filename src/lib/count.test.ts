@@ -6,6 +6,7 @@ import {
   countCharactersWithoutSpaces,
   countSentences,
   countParagraphs,
+  splitSentences,
   getStats,
   formatDuration,
   toTitleCase,
@@ -100,4 +101,20 @@ test('case conversion', () => {
     'Hello world. How are you? Fine!',
   );
   assert.equal(convertCase('', 'title'), '');
+});
+
+test('splitSentences splits and keeps terminators', () => {
+  assert.deepEqual(splitSentences('Hello world. How are you? Fine'), [
+    'Hello world.',
+    'How are you?',
+    'Fine',
+  ]);
+  assert.deepEqual(splitSentences('One sentence'), ['One sentence']);
+  assert.deepEqual(splitSentences(''), []);
+  assert.deepEqual(splitSentences('   '), []);
+  assert.deepEqual(splitSentences('First. Second! Third?'), [
+    'First.',
+    'Second!',
+    'Third?',
+  ]);
 });

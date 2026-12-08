@@ -1,5 +1,10 @@
 import { useMemo, useState } from 'react';
 import { formatDuration, getStats } from '../lib/count';
+import {
+  fleschLabel,
+  fleschReadingEase,
+  keywordDensity,
+} from '../lib/analysis';
 import { PLATFORM_LIMITS, SAMPLE_TEXT } from '../data/pages';
 import CaseConverterTool from './CaseConverterTool';
 
@@ -133,6 +138,9 @@ export default function WordCounterTool({
   const [copied, setCopied] = useState(false);
 
   const stats = useMemo(() => getStats(text), [text]);
+  const flesch = useMemo(() => fleschReadingEase(text), [text]);
+  const keywords = useMemo(() => keywordDensity(text), [text]);
+  const topKeyword = keywords[0];
 
   const handleCopy = async () => {
     if (text === '') return;
@@ -263,7 +271,66 @@ export default function WordCounterTool({
               value={formatDuration(stats.speakingSeconds)}
               sub="at 150 words/min"
             />
+            <StatCard
+              label="Reading ease"
+              value={flesch === null ? '—' : String(flesch)}
+              sub={
+                flesch === null
+                  ? 'needs 10+ words'
+                  : `${fleschLabel(flesch)} (Flesch)`
+              }
+            />
+            <StatCard
+              label="Top keyword"
+              value={topKeyword ? topKeyword.word : '—'}
+              sub={
+                topKeyword
+                  ? `${topKeyword.count}× · ${topKeyword.density}% of words`
+                  : 'type some text'
+              }
+            />
           </div>
+
+          {keywords.length > 0 && (
+            <section
+              aria-labelledby="density-heading"
+              className="card-lift mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6"
+            >
+              <h2
+                id="density-heading"
+                className="text-lg font-bold tracking-tight text-ink"
+              >
+                Keyword density
+              </h2>
+              <p className="mt-1 text-sm text-muted">
+                The words your text is actually about — common words like
+                “the” and “and” are left out. Density is each word&apos;s
+                share of all words.
+              </p>
+              <ul className="mt-3 space-y-2">
+                {keywords.map((k) => (
+                  <li key={k.word} className="flex items-center gap-3 text-sm">
+                    <span className="w-28 shrink-0 truncate font-medium text-ink">
+                      {k.word}
+                    </span>
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-mist">
+                      <span
+                        className="block h-full rounded-full"
+                        style={{
+                          width: `${Math.min((k.density / 20) * 100, 100)}%`,
+                          background:
+                            'linear-gradient(90deg, #2f6bff, #1E51EE)',
+                        }}
+                      />
+                    </span>
+                    <span className="w-24 shrink-0 text-right font-semibold tabular-nums text-body">
+                      {k.count}× · {k.density}%
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section
             aria-labelledby="limits-heading"

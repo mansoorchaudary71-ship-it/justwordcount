@@ -62,6 +62,24 @@ export function countParagraphs(text: string): number {
   return text.split('\n').filter((line) => line.trim() !== '').length;
 }
 
+/**
+ * Split text into its sentences, keeping each sentence's terminator.
+ * Text with no terminator but with words is one sentence. Empty input
+ * gives an empty list. Abbreviations ("Mr.") are NOT special-cased —
+ * the same rule as countSentences.
+ */
+export function splitSentences(text: string): string[] {
+  const trimmed = text.trim();
+  if (trimmed === '') return [];
+  const parts = trimmed.match(/[^.!?]+[.!?]+["')\]]*/g);
+  if (!parts) return [trimmed];
+  const sentences = parts.map((s) => s.trim()).filter((s) => s !== '');
+  const consumed = parts.join('').length;
+  const rest = trimmed.slice(consumed).trim();
+  if (rest !== '') sentences.push(rest);
+  return sentences;
+}
+
 export function getStats(text: string): TextStats {
   const words = countWords(text);
   return {

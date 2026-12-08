@@ -7,7 +7,12 @@ export type RouteId =
   | 'contact'
   | 'terms'
   | 'guide-essay-word-count'
-  | 'guide-character-limits';
+  | 'guide-character-limits'
+  | 'guide-words-per-page'
+  | 'guide-novel-word-count'
+  | 'guide-write-1000-words'
+  | 'tool-words-to-pages'
+  | 'tool-sentence-counter';
 
 export interface PageMeta {
   route: RouteId;
@@ -112,6 +117,56 @@ export const PAGES: Record<RouteId, PageMeta> = {
     intro:
       'Every platform cuts you off at a different length. This guide lists the character limits for X, LinkedIn, Instagram, Facebook, YouTube, TikTok and Google meta tags — and the live checker below tells you where your text stands, as you type.',
   },
+  'guide-words-per-page': {
+    route: 'guide-words-per-page',
+    path: 'how-many-words-per-page/',
+    title: 'How Many Words Per Page? Words to Pages Converter',
+    description:
+      'How many words per page? About 250 words per double-spaced page and 500 per single-spaced page (12pt Times New Roman, 1-inch margins). Use the live converter to turn any word count into pages.',
+    h1: 'How Many Words Per Page?',
+    intro:
+      'The short answer: about 250 words fill one double-spaced page, and about 500 fill one single-spaced page — with 12pt Times New Roman and 1-inch margins. Use the live converter below for your exact count, then read on for the tables and what changes the number.',
+  },
+  'guide-novel-word-count': {
+    route: 'guide-novel-word-count',
+    path: 'how-many-words-in-a-novel/',
+    title: 'How Many Words in a Novel? Short Story & Book Counts',
+    description:
+      'How many words in a novel? Most novels run 70,000–120,000 words, a novella 20,000–50,000, a short story 1,000–7,500 and a paragraph 100–200. Typical ranges by genre, with the caveats that matter.',
+    h1: 'How Many Words in a Novel?',
+    intro:
+      'Most novels run 70,000–120,000 words, but the right length depends on the kind of book — a young-adult novel is not a fantasy epic. This guide gives the typical ranges publishers and writing guides use, for novels, novellas, short stories, paragraphs and books in general.',
+  },
+  'guide-write-1000-words': {
+    route: 'guide-write-1000-words',
+    path: 'how-long-to-write-1000-words/',
+    title: 'How Long Does It Take to Write 1000 Words?',
+    description:
+      'How long to write 1,000 words? Roughly 30 minutes to 2 hours for most writers, depending on the task. See the time by task, what slows writers down, and a live calculator for any word count.',
+    h1: 'How Long Does It Take to Write 1000 Words?',
+    intro:
+      'For most writers, 1,000 words takes roughly 30 minutes to 2 hours — typing it out is the fast part; thinking, researching and revising are what take the time. This guide breaks it down by task, explains what slows writing down, and has a live calculator for any word count.',
+  },
+  'tool-words-to-pages': {
+    route: 'tool-words-to-pages',
+    path: 'words-to-pages/',
+    title: 'Words to Pages Converter — Convert Words to Pages',
+    description:
+      'Free words-to-pages converter: turn any word count into pages, double-spaced or single-spaced, at the standard 250 or 500 words per page. Works the other way too — pages back into words.',
+    h1: 'Words to Pages Converter',
+    intro:
+      'Turn a word count into pages — or pages back into words. It uses the standard 250 words per double-spaced page and 500 per single-spaced page, and you can change the words-per-page figure if your formatting is different.',
+  },
+  'tool-sentence-counter': {
+    route: 'tool-sentence-counter',
+    path: 'sentence-counter/',
+    title: 'Sentence Counter — Count Sentences Online Free',
+    description:
+      'Free sentence counter: paste your text and get the sentence count instantly, plus words, characters, average sentence length and the longest sentence — all in your browser, nothing stored.',
+    h1: 'Sentence Counter',
+    intro:
+      'Paste your text and the sentence count appears instantly — plus words, characters, average sentence length and your longest sentence, so you can spot the run-ons. Everything is counted in your browser; nothing is uploaded or stored.',
+  },
 };
 
 export interface FaqItem {
@@ -199,6 +254,60 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     {
       q: 'Why do limits change over time?',
       a: 'Platforms change them. TikTok captions, for example, grew from 300 to 2,200 characters. The limits on this page were checked in December 2026; if a platform announces a change, this page is updated.',
+    },
+  ],
+  'guide-words-per-page': [
+    {
+      q: 'How many pages is 1000 words?',
+      a: 'About 4 pages double-spaced or 2 pages single-spaced, with 12pt Times New Roman and 1-inch margins. Change the font, font size or margins and the number moves — use the converter above for your exact count.',
+    },
+    {
+      q: 'How many words is 5 pages?',
+      a: 'About 1,250 words double-spaced or 2,500 words single-spaced, at the standard 250/500 words per page. That is the figure most writing guides use for 12pt Times New Roman with 1-inch margins.',
+    },
+    {
+      q: 'Does font size change how many words fit on a page?',
+      a: 'Yes — a lot. A larger font fits fewer words per page, and a smaller font fits more. The 250/500 figures assume 12pt; at 11pt a page holds roughly 10% more words, at 14pt roughly 15% fewer. Margins and line spacing move the number the same way.',
+    },
+    {
+      q: 'Is it 250 or 500 words per page?',
+      a: 'Both — it depends on spacing. A double-spaced page holds about 250 words and a single-spaced page about 500, with the same font and margins. If your teacher asks for a page count without saying which spacing, ask — the answer doubles either way.',
+    },
+  ],
+  'guide-novel-word-count': [
+    {
+      q: 'How many words should my first novel be?',
+      a: 'Aim for 70,000–100,000 words for a first novel in most genres. That is the range publishers are most comfortable with for a debut; very long first novels are a harder sell because they cost more to print and edit.',
+    },
+    {
+      q: 'Is 50,000 words a novel?',
+      a: 'Yes — 50,000 words is a short novel, and it is exactly the NaNoWriMo target. Most commercial novels are longer, but 50,000 is past the usual 40,000-word line where a novella becomes a novel.',
+    },
+    {
+      q: 'How many words are in a short story?',
+      a: 'Usually 1,000–7,500 words. Under 1,000 words is flash fiction, and 7,500–17,500 words is a novelette. Most literary magazines want short stories under 5,000 words — always check the magazine before you submit.',
+    },
+    {
+      q: 'How many words should a paragraph be?',
+      a: 'Typically 100–200 words, or about 3–8 sentences. There is no rule — a paragraph is one idea, so it ends when the idea ends. Online writing tends to run shorter paragraphs than print, because short blocks are easier to read on a screen.',
+    },
+  ],
+  'guide-write-1000-words': [
+    {
+      q: 'How long does it take to write 1000 words?',
+      a: 'Roughly 30 minutes to 2 hours for most writers. Typing 1,000 words at 40 words per minute takes about 25 minutes on its own — the rest of the time goes to thinking, choosing words and revising. Research-heavy writing takes longer.',
+    },
+    {
+      q: 'Can I write 1000 words in 30 minutes?',
+      a: 'Yes, if you know the topic well and you are drafting, not polishing. At 40 words per minute of typing, 1,000 words is about 25 minutes of keystrokes. Most people slow down because they stop to think — an outline first makes 30 minutes realistic.',
+    },
+    {
+      q: 'How many words can I write in an hour?',
+      a: 'A steady writer produces roughly 500–1,000 words of first draft per hour; a fast writer on a familiar topic can reach 1,500. Those are drafting speeds — editing, researching or writing about an unfamiliar topic all cut the number.',
+    },
+    {
+      q: 'What slows writing down the most?',
+      a: 'Research and indecision, not typing. Writers who stop mid-sentence to check a fact or reword a sentence lose more time than slow typists do. Outlining first and drafting without editing as you go are the two fixes that help most people.',
     },
   ],
 };
