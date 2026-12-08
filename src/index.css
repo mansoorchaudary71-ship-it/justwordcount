@@ -112,20 +112,6 @@ textarea {
   box-shadow: 0 24px 48px -24px rgba(2, 22, 133, 0.35);
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: 999px;
-  border: 1px solid #cdd8ff;
-  background: rgba(255, 255, 255, 0.75);
-  padding: 0.3rem 0.8rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-royal-dark);
-}
-
 /* Gradient pill used for active tabs, active case modes, active nav. */
 .gradient-pill {
   background-image: linear-gradient(

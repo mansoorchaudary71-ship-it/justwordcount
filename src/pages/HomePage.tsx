@@ -10,8 +10,7 @@ export default function HomePage() {
   return (
     <>
       <div className="hero-panel px-5 py-7 sm:px-8 sm:py-9">
-        <p className="hero-eyebrow">Free · No sign-up · Private</p>
-        <h1 className="text-gradient mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="text-gradient text-4xl font-bold tracking-tight sm:text-5xl">
           {meta.h1}
         </h1>
         <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
