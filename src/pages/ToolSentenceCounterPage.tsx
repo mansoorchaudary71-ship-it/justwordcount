@@ -92,8 +92,14 @@ export default function ToolSentenceCounterPage() {
           Sentences, words and paragraphs are three different ways of
           measuring the same text, and each one catches something the
           others miss. The word count tells you the length; the sentence
-          count tells you the shape; the paragraph count tells you the
-          structure. A 1,000-word essay with 50 sentences averages 20
+          count tells you the shape; the{' '}
+          <a
+            href={hrefFor('tool-paragraph-counter', 'tool-sentence-counter')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            paragraph count
+          </a>{' '}
+          tells you the structure. A 1,000-word essay with 50 sentences averages 20
           words per sentence, and the same 1,000 words in 10 paragraphs
           reads very differently from the same words in 3 long ones.
         </p>

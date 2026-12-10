@@ -75,6 +75,60 @@ const STOPWORDS = new Set([
   'them', 'their', 'this', 'that', 'these', 'those', 'as', 'of',
 ]);
 
+export interface FrequencyEntry {
+  word: string;
+  count: number;
+  /** Share of all words, in percent (one decimal). */
+  share: number;
+}
+
+export interface WordFrequencyResult {
+  entries: FrequencyEntry[];
+  totalWords: number;
+  uniqueWords: number;
+}
+
+/**
+ * Full word-frequency list: every distinct word ranked by how often it
+ * appears, most common first. Unlike keywordDensity (top 10 content
+ * words only), this counts every word — including short words — and
+ * returns the whole ranked list, so it answers "how often does this
+ * word appear?" rather than "what is this text about?".
+ * Stopwords are excluded by default; pass includeStopwords to count
+ * them too. Tokenisation matches keywordDensity (lowercase, punctuation
+ * stripped, apostrophes trimmed).
+ */
+export function wordFrequency(
+  text: string,
+  options?: { includeStopwords?: boolean; limit?: number },
+): WordFrequencyResult {
+  const totalWords = countWords(text);
+  if (totalWords === 0) return { entries: [], totalWords: 0, uniqueWords: 0 };
+  const includeStopwords = options?.includeStopwords ?? false;
+  const tokens = text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s']/g, ' ')
+    .split(/\s+/)
+    .filter((t) => t !== '');
+  const counts = new Map<string, number>();
+  for (const token of tokens) {
+    const word = token.replace(/^'+|'+$/g, '');
+    if (word === '') continue;
+    if (!includeStopwords && STOPWORDS.has(word)) continue;
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  const entries = [...counts.entries()]
+    .map(([word, count]) => ({
+      word,
+      count,
+      share: Math.round((count / totalWords) * 1000) / 10,
+    }))
+    .sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
+  const uniqueWords = entries.length;
+  const limit = options?.limit ?? 25;
+  return { entries: entries.slice(0, limit), totalWords, uniqueWords };
+}
+
 export interface KeywordEntry {
   word: string;
   count: number;

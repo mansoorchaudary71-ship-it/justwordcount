@@ -46,6 +46,9 @@ export default function Footer({ current }: { current: RouteId }) {
               { route: 'case-converter', label: 'Case Converter' },
               { route: 'tool-words-to-pages', label: 'Words to Pages Converter' },
               { route: 'tool-sentence-counter', label: 'Sentence Counter' },
+              { route: 'tool-paragraph-counter', label: 'Paragraph Counter' },
+              { route: 'tool-reading-time', label: 'Reading Time Calculator' },
+              { route: 'tool-word-frequency', label: 'Word Frequency Counter' },
             ]}
           />
           <FooterCol
@@ -71,6 +74,10 @@ export default function Footer({ current }: { current: RouteId }) {
               {
                 route: 'guide-write-1000-words',
                 label: 'How long to write 1,000 words?',
+              },
+              {
+                route: 'guide-resume-word-count',
+                label: 'How many words in a resume & cover letter?',
               },
             ]}
           />

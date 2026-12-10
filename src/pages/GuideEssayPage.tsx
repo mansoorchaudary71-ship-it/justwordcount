@@ -148,7 +148,14 @@ export default function GuideEssayPage() {
           Too short? Do not pad with filler — markers notice. Add an
           example, a counter-argument, or a paragraph that answers an
           objection. Then paste the essay into the counter above and check
-          again.
+          again. Watch for repetition too — the{' '}
+          <a
+            href={hrefFor('tool-word-frequency', 'guide-essay-word-count')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            word frequency counter
+          </a>{' '}
+          shows which words you lean on.
         </p>
       </GuideSection>
 

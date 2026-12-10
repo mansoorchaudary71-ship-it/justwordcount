@@ -66,7 +66,14 @@ export default function HomePage() {
             <p className="mt-1 text-sm leading-relaxed text-body">
               Reading time is your word count divided by 238 words per
               minute, the average adult reading speed. Speaking time uses 150
-              words per minute.
+              words per minute. Work out the time for any text with the{' '}
+              <a
+                href={hrefFor('tool-reading-time', 'home')}
+                className="font-medium text-royal hover:text-navy hover:underline"
+              >
+                reading-time calculator
+              </a>
+              .
             </p>
           </div>
           <div className="card-lift rounded-[20px] border border-line bg-white p-5">

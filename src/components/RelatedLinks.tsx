@@ -17,8 +17,12 @@ const ROUTE_HEADINGS: Record<RouteId, string> = {
   'guide-words-per-page': 'More pages, words and guides',
   'guide-novel-word-count': 'More writing-length guides',
   'guide-write-1000-words': 'More writing-time help',
+  'guide-resume-word-count': 'More resume and cover-letter help',
   'tool-words-to-pages': 'More converters and counters',
   'tool-sentence-counter': 'More sentence and word tools',
+  'tool-paragraph-counter': 'More paragraph and word tools',
+  'tool-reading-time': 'More reading-time help',
+  'tool-word-frequency': 'More word tools and guides',
 };
 
 /** Cross-links shown at the bottom of every page: the other tools and
@@ -32,6 +36,9 @@ const GROUPS: { heading: string; links: { route: RouteId; label: string }[] }[] 
       { route: 'case-converter', label: 'Case Converter' },
       { route: 'tool-words-to-pages', label: 'Words to Pages Converter' },
       { route: 'tool-sentence-counter', label: 'Sentence Counter' },
+      { route: 'tool-paragraph-counter', label: 'Paragraph Counter' },
+      { route: 'tool-reading-time', label: 'Reading Time Calculator' },
+      { route: 'tool-word-frequency', label: 'Word Frequency Counter' },
     ],
   },
   {
@@ -56,6 +63,10 @@ const GROUPS: { heading: string; links: { route: RouteId; label: string }[] }[] 
       {
         route: 'guide-write-1000-words',
         label: 'How long to write 1,000 words?',
+      },
+      {
+        route: 'guide-resume-word-count',
+        label: 'How many words in a resume & cover letter?',
       },
     ],
   },

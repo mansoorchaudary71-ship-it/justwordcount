@@ -9,6 +9,7 @@ import {
   splitSentences,
   getStats,
   formatDuration,
+  readingTimeSeconds,
   toTitleCase,
   toCapitalizedWords,
   toSentenceCase,
@@ -101,6 +102,15 @@ test('case conversion', () => {
     'Hello world. How are you? Fine!',
   );
   assert.equal(convertCase('', 'title'), '');
+});
+
+test('reading time at any speed', () => {
+  assert.equal(readingTimeSeconds(238, 238), 60);
+  assert.equal(readingTimeSeconds(150, 150), 60);
+  assert.equal(readingTimeSeconds(1000, 238), 252);
+  assert.equal(readingTimeSeconds(0, 238), 0);
+  assert.equal(readingTimeSeconds(100, 0), 0);
+  assert.equal(readingTimeSeconds(100, -5), 0);
 });
 
 test('splitSentences splits and keeps terminators', () => {

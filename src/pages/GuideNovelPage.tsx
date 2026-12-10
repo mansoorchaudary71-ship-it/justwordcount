@@ -108,12 +108,19 @@ export default function GuideNovelPage() {
       <GuideSection id="paragraph-heading" heading="How many words in a paragraph?">
         <p>
           Typically 100–200 words, or about 3–8 sentences. There is no
-          rule — a paragraph is one idea, so it ends when the idea ends.
+          rule: a paragraph is one idea, and it ends when the idea ends.
           A single-sentence paragraph is fine for emphasis, and a
           300-word paragraph is fine when the idea needs it. Online
-          writing runs shorter than print: short blocks are easier to
-          read on a screen, so blog posts and web articles often use
-          paragraphs of 50–100 words.
+          writing runs shorter: short blocks read better on a screen, so
+          blog posts often use paragraphs of 50–100 words. Count the
+          paragraphs in your draft with the{' '}
+          <a
+            href={hrefFor('tool-paragraph-counter', 'guide-novel-word-count')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            paragraph counter
+          </a>
+          .
         </p>
       </GuideSection>
 

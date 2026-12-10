@@ -103,6 +103,17 @@ export function formatDuration(totalSeconds: number): string {
   return `${minutes} min ${seconds} sec`;
 }
 
+/**
+ * Reading time in whole seconds for a word count at a given speed
+ * (words per minute). Guards against zero/negative inputs — returns 0.
+ * The site's standard average speed is READING_WPM (238).
+ */
+export function readingTimeSeconds(words: number, wpm: number): number {
+  if (!Number.isFinite(words) || !Number.isFinite(wpm)) return 0;
+  if (words <= 0 || wpm <= 0) return 0;
+  return Math.round((words / wpm) * 60);
+}
+
 /* ------------------------------------------------------------------ */
 /* Case conversion                                                     */
 /* ------------------------------------------------------------------ */

@@ -5,6 +5,7 @@ import {
   fleschReadingEase,
   fleschLabel,
   keywordDensity,
+  wordFrequency,
 } from './analysis.ts';
 
 test('syllable counting on plain words', () => {
@@ -55,4 +56,43 @@ test('keyword density excludes stopwords and ranks by count', () => {
 test('keyword density is empty for empty text', () => {
   assert.deepEqual(keywordDensity(''), []);
   assert.deepEqual(keywordDensity('the and of'), []);
+});
+
+test('word frequency ranks every word, stopwords excluded by default', () => {
+  const r = wordFrequency('The cat sat on the mat. The cat slept.');
+  assert.equal(r.totalWords, 9);
+  assert.equal(r.uniqueWords, 4);
+  assert.equal(r.entries[0].word, 'cat');
+  assert.equal(r.entries[0].count, 2);
+  assert.equal(r.entries[0].share, 22.2);
+  assert.ok(!r.entries.some((e) => e.word === 'the'));
+  // Tied counts fall back to alphabetical order.
+  assert.deepEqual(
+    r.entries.map((e) => e.word),
+    ['cat', 'mat', 'sat', 'slept'],
+  );
+});
+
+test('word frequency includes stopwords on request and respects limit', () => {
+  const r = wordFrequency('The cat sat on the mat. The cat slept.', {
+    includeStopwords: true,
+  });
+  assert.equal(r.uniqueWords, 6);
+  assert.equal(r.entries[0].word, 'the');
+  assert.equal(r.entries[0].count, 3);
+  assert.equal(r.entries[0].share, 33.3);
+  const limited = wordFrequency('The cat sat on the mat. The cat slept.', {
+    includeStopwords: true,
+    limit: 2,
+  });
+  assert.equal(limited.entries.length, 2);
+  assert.equal(limited.uniqueWords, 6);
+});
+
+test('word frequency is empty for empty text', () => {
+  assert.deepEqual(wordFrequency(''), {
+    entries: [],
+    totalWords: 0,
+    uniqueWords: 0,
+  });
 });

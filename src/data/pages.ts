@@ -11,8 +11,12 @@ export type RouteId =
   | 'guide-words-per-page'
   | 'guide-novel-word-count'
   | 'guide-write-1000-words'
+  | 'guide-resume-word-count'
   | 'tool-words-to-pages'
-  | 'tool-sentence-counter';
+  | 'tool-sentence-counter'
+  | 'tool-paragraph-counter'
+  | 'tool-reading-time'
+  | 'tool-word-frequency';
 
 export interface PageMeta {
   route: RouteId;
@@ -166,6 +170,46 @@ export const PAGES: Record<RouteId, PageMeta> = {
     h1: 'Sentence Counter',
     intro:
       'Paste your text into the sentence counter and the sentence count appears instantly — plus words, characters, average sentence length and your longest sentence, so you can spot the run-ons. Everything is counted in your browser; nothing is uploaded or stored.',
+  },
+  'tool-paragraph-counter': {
+    route: 'tool-paragraph-counter',
+    path: 'paragraph-counter/',
+    title: 'Paragraph Counter — Count Paragraphs Online Free',
+    description:
+      'Free paragraph counter: paste your text and count paragraphs instantly, plus words, characters and average words per paragraph. No sign-up, nothing stored.',
+    h1: 'Paragraph Counter',
+    intro:
+      'This free paragraph counter counts the paragraphs in your text instantly — plus words, characters and average words per paragraph. Paste an essay, a blog post or a cover letter and see its shape at a glance. Free, no sign-up, nothing stored.',
+  },
+  'tool-reading-time': {
+    route: 'tool-reading-time',
+    path: 'reading-time-calculator/',
+    title: 'Reading Time Calculator — How Long to Read?',
+    description:
+      'Reading time calculator: work out how long any text takes to read at your speed — paste text or enter a word count, pick a reading speed, get the time.',
+    h1: 'Reading Time Calculator',
+    intro:
+      'This reading time calculator works out how long any text takes to read — paste your text or enter a word count, pick a reading speed, and get the time. Reading time is shown for your speed, with the speaking time alongside it. Free, no sign-up, nothing stored.',
+  },
+  'tool-word-frequency': {
+    route: 'tool-word-frequency',
+    path: 'word-frequency-counter/',
+    title: 'Word Frequency Counter — Most Common Words',
+    description:
+      'Free word frequency counter: paste your text and see every word ranked by how often it appears, with counts and shares. No sign-up, nothing stored.',
+    h1: 'Word Frequency Counter',
+    intro:
+      'This free word frequency counter ranks every word in your text by how often it appears — with counts and shares, most common first. Paste an essay, an article or a story and spot the words you overuse. Free, no sign-up, nothing stored.',
+  },
+  'guide-resume-word-count': {
+    route: 'guide-resume-word-count',
+    path: 'resume-word-count/',
+    title: 'Resume Word Count — How Many Words in a Resume?',
+    description:
+      'Resume word count: how many words in a resume and a cover letter, the one-page rule, and how to check your resume with a free word counter.',
+    h1: 'How Many Words in a Resume & Cover Letter?',
+    intro:
+      'How many words in a resume? Most one-page resumes run 400–600 words, and most cover letters 250–400 — but no employer counts your words, the page is the real limit. This guide gives the typical ranges, the one-page rule, and how to check your resume with the free counter above.',
   },
 };
 
@@ -438,6 +482,94 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       a: 'Yes. Below the counts, the breakdown lists every sentence with its word count, and the longest one is marked — so the run-ons are the first thing you see.',
     },
   ],
+  'tool-paragraph-counter': [
+    {
+      q: 'How are paragraphs counted?',
+      a: 'A paragraph is a non-empty line: every line with words counts as one paragraph, and blank lines separate them. A line with only spaces does not count. That is the rule most free counters use, and it matches how the word counter on this site counts paragraphs too.',
+    },
+    {
+      q: 'How many words should a paragraph be?',
+      a: 'Typically 100–200 words, or about 3–8 sentences. There is no rule — a paragraph is one idea, so it ends when the idea ends. Online writing runs shorter: blog posts and web articles often use paragraphs of 50–100 words because short blocks are easier to read on a screen.',
+    },
+    {
+      q: 'Does a blank line between paragraphs matter?',
+      a: 'Yes — the blank line is what marks the break. Two blocks of text with no blank line between them count as one paragraph, even if they look like two. If your count looks low, check for missing blank lines first.',
+    },
+    {
+      q: 'Can a paragraph be one sentence long?',
+      a: 'Yes. A single-sentence paragraph is fine for emphasis, and it is common online. What matters is that the paragraph holds one idea — a one-sentence paragraph that does that reads fine, and a 300-word paragraph that does that reads fine too.',
+    },
+    {
+      q: 'Why does another tool show a different paragraph count?',
+      a: 'Mostly because of blank lines and indentation. Some tools count indented first lines as paragraph breaks; this counter counts non-empty lines only. A document with single line breaks and no blank lines can also split differently between tools — add a blank line between paragraphs for a consistent count.',
+    },
+  ],
+  'tool-reading-time': [
+    {
+      q: 'How is reading time calculated?',
+      a: 'Reading time is your word count divided by your reading speed in words per minute. At the average speed of 238 words per minute, 1,000 words takes about 4 minutes 12 seconds. Pick a different speed and the time changes with it.',
+    },
+    {
+      q: 'What is the average reading speed?',
+      a: 'About 238 words per minute for an average adult — the figure this site uses everywhere for reading time. Slow readers run about 150 words per minute and fast readers about 300, but the difficulty of the text moves the real number more than the preset does.',
+    },
+    {
+      q: 'How long does it take to read 10,000 words?',
+      a: 'About 42 minutes at the average speed of 238 words per minute. At a slow 150 words per minute it is about 1 hour 7 minutes, and at a fast 300 it is about 33 minutes. Type the number into the calculator above for the exact time at your speed.',
+    },
+    {
+      q: 'Is reading time the same as speaking time?',
+      a: 'No — speaking is slower. The average speaking speed is about 150 words per minute, so speaking 1,000 words takes about 6 minutes 40 seconds while reading them takes about 4 minutes 12 seconds. The calculator shows both numbers for the same text.',
+    },
+    {
+      q: 'Does the calculator count the words in my text?',
+      a: "Yes, if you use the 'Paste text' tab — it counts the words in what you paste and works out the time from that. If you already know the word count, use the 'Enter word count' tab and type the number in instead.",
+    },
+  ],
+  'tool-word-frequency': [
+    {
+      q: 'What is the difference between word frequency and keyword density?',
+      a: 'Frequency ranks every word by how often it appears, with counts first. Keyword density shows only the top 10 content words and each word’s share of all words, to say what the text is about. Use frequency to find repetition; use density to check what a page is really about.',
+    },
+    {
+      q: "Why are words like 'the' and 'and' missing?",
+      a: "Common words are left out by default because they appear in every text and say nothing about yours. Tick 'Include common words' and they appear in the list, ranked like any other word.",
+    },
+    {
+      q: 'How is the share percentage worked out?',
+      a: "A word's share is its count divided by the total word count. If 'fox' appears 5 times in 100 words, its share is 5%. The share is always of all words in the text, including the common words that are hidden from the list.",
+    },
+    {
+      q: "Does the counter treat 'Word' and 'word' as the same word?",
+      a: "Yes — words are lowercased before counting, so 'Word', 'word' and 'WORD' all count as 'word'. Punctuation is stripped too, so 'fox.' and 'fox' are the same word. Numbers count as words.",
+    },
+    {
+      q: 'How many times should a word appear in an essay?',
+      a: 'There is no right number — it depends on the word. A key term repeated through an essay is normal; the same ordinary word in every sentence is not. If one word tops the list by a wide margin, read those sentences back and see whether a synonym or a cut would help.',
+    },
+  ],
+  'guide-resume-word-count': [
+    {
+      q: 'How many words should a resume be?',
+      a: 'Most one-page resumes run 400–600 words. The page matters more than the count: one page is the standard for most job seekers, and two pages is fine once you have roughly ten years of experience or a long list of relevant roles. No employer counts your words — they skim the page.',
+    },
+    {
+      q: 'How many words in a cover letter?',
+      a: 'Usually 250–400 words — about half a page to a full page, in three or four paragraphs. Shorter than 200 words can look thin; longer than 400 starts to repeat the resume. One page is the hard limit for a cover letter.',
+    },
+    {
+      q: 'Is a two-page resume OK?',
+      a: 'Yes, once you have the experience to fill it — roughly ten years, or a senior role with a long record. For a first job or a career change, one page is still the expectation. Two pages of padding hurt more than one tight page helps.',
+    },
+    {
+      q: 'Do bullet points count towards resume word count?',
+      a: 'Yes, if you paste the whole resume into a counter — bullets, headings and all. That is fine for checking length, because the page is what matters, not a strict number. If a job post gives a word limit for a cover letter, count the letter text only, not the address block.',
+    },
+    {
+      q: 'Should a resume be one page?',
+      a: 'For most job seekers, yes — one page is the standard, and hiring managers expect it. The exceptions are senior candidates, academics and anyone whose relevant experience genuinely needs the second page. When in doubt, one tight page beats two loose ones.',
+    },
+  ],
 };
 
 export interface HowToStep {
@@ -493,6 +625,62 @@ export const HOWTO_STEPS: Partial<Record<RouteId, HowToStep[]>> = {
       text: 'Compare the count with your target. If you are over, cut filler first; if you are under, add an example or a counter-argument.',
     },
   ],
+  'tool-paragraph-counter': [
+    {
+      name: 'Paste your text',
+      text: 'Paste or type the text you want to check into the box at the top of the page.',
+    },
+    {
+      name: 'Read the counts',
+      text: 'The paragraph, word and character counts appear at once, with the average words per paragraph.',
+    },
+    {
+      name: 'Split the long ones',
+      text: 'Open the paragraph breakdown, find the longest paragraph, and split it where the idea changes.',
+    },
+  ],
+  'tool-reading-time': [
+    {
+      name: 'Give the length',
+      text: "Paste your text, or switch to 'Enter word count' and type the number of words.",
+    },
+    {
+      name: 'Pick your speed',
+      text: 'Choose Slow (150 words per minute), Average (238) or Fast (300), or type your own speed.',
+    },
+    {
+      name: 'Read the time',
+      text: 'The reading time appears at once, with the speaking time for the same words alongside it.',
+    },
+  ],
+  'tool-word-frequency': [
+    {
+      name: 'Paste your text',
+      text: 'Paste or type the text you want to check into the box at the top of the page.',
+    },
+    {
+      name: 'Choose what to count',
+      text: 'Leave common words out to see what the text is about, or tick the box to count every word.',
+    },
+    {
+      name: 'Read the list',
+      text: 'The words are ranked most common first, with counts and shares — the words at the top are the ones to check for repetition.',
+    },
+  ],
+  'guide-resume-word-count': [
+    {
+      name: 'Paste your resume',
+      text: 'Paste the full resume, bullets and headings included, into the word counter at the top of the page.',
+    },
+    {
+      name: 'Compare with the target',
+      text: 'A one-page resume is usually 400–600 words; a cover letter is usually 250–400.',
+    },
+    {
+      name: 'Trim to the page',
+      text: 'If you are over, cut filler and repeated points first — the page is the limit, not the number.',
+    },
+  ],
 };
 
 /** Display names for the HowTo schema — the visible <ol> heading on
@@ -501,6 +689,10 @@ export const HOWTO_NAME: Partial<Record<RouteId, string>> = {
   'case-converter': 'How to use the case converter',
   'tool-words-to-pages': 'How to use the words-to-pages converter',
   'guide-essay-word-count': "How to check your essay's word count",
+  'tool-paragraph-counter': 'How to use the paragraph counter',
+  'tool-reading-time': 'How to use the reading-time calculator',
+  'tool-word-frequency': 'How to use the word frequency counter',
+  'guide-resume-word-count': "How to check your resume's word count",
 };
 
 export interface PlatformLimit {
