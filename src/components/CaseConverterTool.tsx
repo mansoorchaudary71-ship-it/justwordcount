@@ -62,8 +62,8 @@ export default function CaseConverterTool() {
             aria-pressed={mode === m.mode}
             className={
               mode === m.mode
-                ? 'gradient-pill rounded-full px-4 py-2 text-sm font-semibold'
-                : 'rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-body hover:border-royal hover:text-royal-dark'
+                ? 'gradient-pill rounded-full px-4 py-3 text-sm font-semibold'
+                : 'rounded-full border border-line bg-white px-4 py-3 text-sm font-medium text-body hover:border-royal hover:text-royal-dark'
             }
           >
             {m.label}
@@ -89,7 +89,7 @@ export default function CaseConverterTool() {
           type="button"
           onClick={handleCopy}
           disabled={output === ''}
-          className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-line"
+          className="btn-primary rounded-full px-5 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-line"
         >
           {copied ? 'Copied!' : 'Copy result'}
         </button>
@@ -97,7 +97,7 @@ export default function CaseConverterTool() {
           type="button"
           onClick={() => setInput('')}
           disabled={input === ''}
-          className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
+          className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
         >
           Clear
         </button>

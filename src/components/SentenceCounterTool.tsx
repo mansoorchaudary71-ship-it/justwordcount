@@ -54,7 +54,7 @@ export default function SentenceCounterTool() {
             type="button"
             onClick={() => setText('')}
             disabled={text === ''}
-            className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
+            className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
           >
             Clear
           </button>
@@ -65,7 +65,7 @@ export default function SentenceCounterTool() {
                 'The quick brown fox jumps over the lazy dog. This sample text shows how the sentence counter works: paste anything and the counts update instantly. Short sentences are easy to read. Very long sentences, on the other hand, ask the reader to hold a lot of information in their head at once, which is why spotting them matters.',
               )
             }
-            className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body"
+            className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body"
           >
             Try sample text
           </button>

@@ -170,8 +170,8 @@ export default function WordCounterTool({
           onClick={() => setTab('counter')}
           className={
             tab === 'counter'
-              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-3 text-sm font-semibold'
+              : 'flex-1 rounded-full px-4 py-3 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Word Counter
@@ -183,8 +183,8 @@ export default function WordCounterTool({
           onClick={() => setTab('case')}
           className={
             tab === 'case'
-              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-3 text-sm font-semibold'
+              : 'flex-1 rounded-full px-4 py-3 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Case Converter
@@ -217,7 +217,7 @@ export default function WordCounterTool({
                 type="button"
                 onClick={handleCopy}
                 disabled={text === ''}
-                className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-line"
+                className="btn-primary rounded-full px-5 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-line"
               >
                 {copied ? 'Copied!' : 'Copy text'}
               </button>
@@ -225,14 +225,14 @@ export default function WordCounterTool({
                 type="button"
                 onClick={() => setText('')}
                 disabled={text === ''}
-                className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
+                className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={() => setText(SAMPLE_TEXT)}
-                className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body"
+                className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body"
               >
                 Try sample text
               </button>

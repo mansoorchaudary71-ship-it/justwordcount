@@ -45,7 +45,7 @@ export default function WordFrequencyTool() {
             type="button"
             onClick={() => setText('')}
             disabled={text === ''}
-            className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
+            className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
           >
             Clear
           </button>
@@ -56,7 +56,7 @@ export default function WordFrequencyTool() {
                 'The quick brown fox jumps over the lazy dog. The dog was not quick to move, but the fox was quick, and the brown fox jumped again and again while the lazy dog watched the quick brown fox.',
               )
             }
-            className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body"
+            className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body"
           >
             Try sample text
           </button>
@@ -75,7 +75,7 @@ export default function WordFrequencyTool() {
               value={limit}
               onChange={(e) => setLimit(Number(e.target.value))}
               aria-label="How many words to show"
-              className="rounded-full border border-line bg-white px-3 py-1.5 text-sm outline-none focus:border-royal"
+              className="rounded-full border border-line bg-white px-3 py-3 text-sm outline-none focus:border-royal"
             >
               <option value={10}>Top 10</option>
               <option value={25}>Top 25</option>

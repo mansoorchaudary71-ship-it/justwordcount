@@ -56,7 +56,7 @@ export default function ParagraphCounterTool() {
             type="button"
             onClick={() => setText('')}
             disabled={text === ''}
-            className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
+            className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
           >
             Clear
           </button>
@@ -67,7 +67,7 @@ export default function ParagraphCounterTool() {
                 'The quick brown fox jumps over the lazy dog. This sample text shows how the paragraph counter works: paste anything and the counts update instantly.\n\nA paragraph is one idea. Short paragraphs are easier to read on a screen, which is why online writing runs shorter than print — and the breakdown below shows how long each of yours actually is.\n\nTry it: paste an essay, a blog post or a cover letter and see the shape of it at a glance.',
               )
             }
-            className="btn-ghost rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-body"
+            className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body"
           >
             Try sample text
           </button>

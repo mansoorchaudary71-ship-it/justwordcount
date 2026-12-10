@@ -19,9 +19,6 @@ const NAV: { route: RouteId; label: string }[] = [
   { route: 'home', label: 'Word Counter' },
   { route: 'character-counter', label: 'Character Counter' },
   { route: 'case-converter', label: 'Case Converter' },
-  { route: 'tool-paragraph-counter', label: 'Paragraph Counter' },
-  { route: 'tool-reading-time', label: 'Reading Time' },
-  { route: 'tool-word-frequency', label: 'Word Frequency' },
   { route: 'guide-resume-word-count', label: 'Resume Guide' },
   { route: 'guide-essay-word-count', label: 'Guides' },
   { route: 'about', label: 'About' },
@@ -51,6 +48,9 @@ function NavLinks({
           item.route === current ||
           (item.route === 'guide-essay-word-count' &&
             current === 'guide-character-limits');
+        // Touch target: 44px on the mobile (vertical) menu; the desktop
+        // pills stay compact (mouse targets, 32px > WCAG 2.2 AA 24px min).
+        const pad = vertical ? 'px-4 py-3' : 'px-3 py-1.5';
         return (
           <a
             key={item.route}
@@ -59,8 +59,8 @@ function NavLinks({
             aria-current={isActive ? 'page' : undefined}
             className={
               isActive
-                ? 'gradient-pill rounded-full px-3 py-1.5 font-semibold'
-                : 'rounded-full px-3 py-1.5 font-medium text-body hover:bg-peri-soft hover:text-navy'
+                ? `gradient-pill rounded-full ${pad} font-semibold`
+                : `rounded-full ${pad} font-medium text-body hover:bg-sand hover:text-navy`
             }
           >
             {item.label}
@@ -81,7 +81,7 @@ export default function Header({ current }: { current: RouteId }) {
           className="flex shrink-0 items-center gap-2"
           aria-label="JustWordCount — home"
         >
-          <Logo className="h-9 w-9 shrink-0 rounded-xl shadow-lg shadow-royal/40 ring-1 ring-white/40" />
+          <Logo className="h-9 w-9 shrink-0 rounded-xl shadow-lg shadow-ronin-navy/40 ring-1 ring-white/40" />
           <span className="font-display text-lg font-bold tracking-tight text-ink">
             Just<span className="text-gradient">WordCount</span>
           </span>
@@ -93,7 +93,7 @@ export default function Header({ current }: { current: RouteId }) {
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-ink md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink md:hidden"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           onClick={() => setMenuOpen(!menuOpen)}

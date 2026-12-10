@@ -54,8 +54,8 @@ export default function WordsToPagesTool() {
           }}
           className={
             mode === 'words'
-              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-3 text-sm font-semibold'
+              : 'flex-1 rounded-full px-4 py-3 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Words → Pages
@@ -70,8 +70,8 @@ export default function WordsToPagesTool() {
           }}
           className={
             mode === 'pages'
-              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-3 text-sm font-semibold'
+              : 'flex-1 rounded-full px-4 py-3 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Pages → Words

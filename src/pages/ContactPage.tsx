@@ -53,7 +53,7 @@ export default function ContactPage() {
         <p className="mt-3">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-block rounded-full bg-royal px-5 py-2.5 text-sm font-semibold text-white hover:bg-royal-dark"
+            className="inline-block rounded-full bg-royal px-5 py-3 text-sm font-semibold text-white hover:bg-royal-dark"
           >
             Email {CONTACT_EMAIL}
           </a>
@@ -137,7 +137,7 @@ export default function ContactPage() {
           <button
             type="submit"
             disabled={!canSend}
-            className="rounded-full bg-royal px-6 py-2.5 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+            className="rounded-full bg-royal px-6 py-3 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
           >
             Open in my email app
           </button>

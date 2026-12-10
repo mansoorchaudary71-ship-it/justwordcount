@@ -58,8 +58,8 @@ export default function ReadingTimeTool() {
           onClick={() => setMode('count')}
           className={
             mode === 'count'
-              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-3 text-sm font-semibold'
+              : 'flex-1 rounded-full px-4 py-3 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Enter word count
@@ -71,8 +71,8 @@ export default function ReadingTimeTool() {
           onClick={() => setMode('text')}
           className={
             mode === 'text'
-              ? 'gradient-pill flex-1 rounded-full px-4 py-2 text-sm font-semibold'
-              : 'flex-1 rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink'
+              ? 'gradient-pill flex-1 rounded-full px-4 py-3 text-sm font-semibold'
+              : 'flex-1 rounded-full px-4 py-3 text-sm font-medium text-muted hover:text-ink'
           }
         >
           Paste text
