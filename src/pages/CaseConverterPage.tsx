@@ -1,5 +1,7 @@
-import { PAGES } from '../data/pages';
+import { HOWTO_STEPS, PAGE_FAQS, PAGES } from '../data/pages';
 import CaseConverterTool from '../components/CaseConverterTool';
+import Faq from '../components/Faq';
+import { hrefFor } from '../components/Header';
 import RelatedLinks from '../components/RelatedLinks';
 import Reveal from '../components/Reveal';
 
@@ -69,6 +71,134 @@ export default function CaseConverterPage() {
         </div>
       </section>
       </Reveal>
+
+      <Reveal className="mt-12">
+      <section aria-labelledby="how-to-use">
+        <h2
+          id="how-to-use"
+          className="text-2xl font-bold tracking-tight text-ink"
+        >
+          How to use the case converter
+        </h2>
+        <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+          <ol className="list-decimal space-y-2 pl-5">
+            {HOWTO_STEPS['case-converter']!.map((step) => (
+              <li key={step.name}>
+                <strong>{step.name}:</strong> {step.text}
+              </li>
+            ))}
+          </ol>
+          <p>
+            If the result is not quite right, pick a different case:
+            converting again from the same pasted text is free, and the
+            original is never changed unless you replace it. The converter
+            works on any length of text, from a single heading to a whole
+            document — and because the conversion happens in your browser,
+            nothing you paste is uploaded or stored.
+          </p>
+        </div>
+      </section>
+      </Reveal>
+
+      <Reveal className="mt-12">
+      <section aria-labelledby="title-vs-capitalized">
+        <h2
+          id="title-vs-capitalized"
+          className="text-2xl font-bold tracking-tight text-ink"
+        >
+          Title Case or Capitalized Words — which one do you need?
+        </h2>
+        <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+          <p>
+            The two look almost the same, and the difference is the small
+            words. Title Case leaves words such as “a”, “an”, “the”,
+            “and”, “or”, “of” and “in” lowercase — unless they open or
+            close the title. So “the lord of the rings” becomes “The Lord
+            of the Rings”. Capitalized Words capitalises every word with no
+            exceptions, so the same text becomes “The Lord Of The Rings”.
+          </p>
+          <p>
+            Use Title Case for book titles, article headlines and headings
+            that follow publishing style — it is what readers expect. Use
+            Capitalized Words for labels, buttons and headings where every
+            word should look the same weight, or where a style guide asks
+            for it. If you are writing for a publication, check its style
+            guide: some house styles capitalise “and” and “the” where
+            others do not. And if the title is for a social post, check its
+            length first with the{' '}
+            <a
+              href={hrefFor('character-counter', 'case-converter')}
+              className="font-medium text-royal hover:text-navy hover:underline"
+            >
+              character counter
+            </a>{' '}
+            — X cuts posts at 280 characters.
+          </p>
+        </div>
+      </section>
+      </Reveal>
+
+      <Reveal className="mt-12">
+      <section aria-labelledby="when-not-upper">
+        <h2
+          id="when-not-upper"
+          className="text-2xl font-bold tracking-tight text-ink"
+        >
+          When not to use UPPERCASE
+        </h2>
+        <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+          <p>
+            All-caps is the loudest case, and it reads the slowest. It
+            works for a short warning, a label or a heading of a few words
+            — “SALE ENDS FRIDAY” is fine. A whole paragraph in capitals is
+            harder to read, because the eye uses the shape of lowercase
+            letters to recognise words, and it reads as shouting in emails
+            and messages. Screen readers can also read all-caps text
+            letter by letter, which makes it harder to listen to.
+          </p>
+          <p>
+            If you have pasted text that arrived in all-caps — from a PDF,
+            a form or a colleague — Sentence case is usually the fix: it
+            restores normal capitalisation in one click, and you can then
+            check the length with the{' '}
+            <a
+              href={hrefFor('home', 'case-converter')}
+              className="font-medium text-royal hover:text-navy hover:underline"
+            >
+              word counter
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+      </Reveal>
+
+      <Reveal className="mt-12">
+      <section aria-labelledby="leaves-alone">
+        <h2
+          id="leaves-alone"
+          className="text-2xl font-bold tracking-tight text-ink"
+        >
+          What the converter leaves alone
+        </h2>
+        <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+          <p>
+            Numbers, punctuation and spacing are never changed — only the
+            case of letters moves. Your line breaks stay where they were,
+            and double spaces are kept as they are. The one thing to watch
+            is acronyms: Title Case, Sentence case and Capitalized Words
+            all lowercase the text first, so “NASA” becomes “Nasa”. If a
+            word must stay in capitals, fix it after converting, or convert
+            that word on its own with UPPERCASE.
+          </p>
+        </div>
+      </section>
+      </Reveal>
+
+      <Faq
+        items={PAGE_FAQS['case-converter']}
+        heading="Frequently asked questions about the case converter"
+      />
 
       <RelatedLinks current="case-converter" />
     </>

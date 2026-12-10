@@ -121,6 +121,58 @@ export default function GuideWordsPerPage() {
         </p>
       </GuideSection>
 
+      <GuideSection id="own-formatting-heading" heading="How to work out words per page for your own formatting">
+        <p>
+          The 250/500 figures assume one specific setup. If yours is
+          different, measure it instead of guessing: take one full page of
+          your document — a page of solid prose, not a page of headings
+          and lists — paste it into the{' '}
+          <a
+            href={hrefFor('home', 'guide-words-per-page')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            free word counter
+          </a>
+          , and read the word count. That is your words per page. Type
+          that number into the{' '}
+          <a
+            href={hrefFor('tool-words-to-pages', 'guide-words-per-page')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            words-to-pages converter
+          </a>{' '}
+          and every conversion from then on uses your formatting, not the
+          standard figures.
+        </p>
+        <p>
+          The number will move a little from page to page — dialogue,
+          lists and short paragraphs all hold fewer words than solid
+          prose — so measure two or three pages and take the middle
+          figure. For a manuscript, the honest answer is always a range,
+          not a single number.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="double-spacing-heading" heading="Why teachers ask for double spacing">
+        <p>
+          Double spacing is not about the words — it is about the marking.
+          A double-spaced page leaves a blank line between every line of
+          text, which is where a teacher writes comments and corrections.
+          That is why school and college essays are almost always
+          double-spaced, and why a page count without a spacing is
+          meaningless: the same essay is twice as many pages
+          double-spaced as single-spaced.
+        </p>
+        <p>
+          It also makes long text easier to read on paper, because the eye
+          finds the next line faster when the lines are further apart.
+          Manuscripts sent to publishers are double-spaced for the same
+          reason — an editor needs room to mark the page. If a brief asks
+          for double spacing, do not single-space it to save paper: the
+          marker will notice, and the page count will be wrong.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['guide-words-per-page']}
         heading="Frequently asked questions about words per page"

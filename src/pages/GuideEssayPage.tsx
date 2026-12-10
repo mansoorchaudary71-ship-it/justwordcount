@@ -1,4 +1,4 @@
-import { PAGE_FAQS, PAGES } from '../data/pages';
+import { HOWTO_STEPS, PAGE_FAQS, PAGES } from '../data/pages';
 import Faq from '../components/Faq';
 import RelatedLinks from '../components/RelatedLinks';
 import WordCounterTool from '../components/WordCounterTool';
@@ -149,6 +149,48 @@ export default function GuideEssayPage() {
           example, a counter-argument, or a paragraph that answers an
           objection. Then paste the essay into the counter above and check
           again.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="assignments-heading" heading="Common assignments and their word counts">
+        <p>
+          Beyond the generic “short” and “long” essay, some assignments
+          come with their own well-known counts. The Common Application
+          personal essay — the main college application essay in the US —
+          is 250–650 words. Many scholarship essays ask for 500–1,000
+          words, though the prompt always wins: some ask for 250, some for
+          1,500. A school short response is usually 500–1,000 words, and
+          a university term paper usually 2,500–5,000.
+        </p>
+        <p>
+          The pattern is the same everywhere: the count tells you how much
+          room the marker is giving the argument, not how good it is. A
+          250-word limit means one idea, well made; a 5,000-word limit
+          means room for evidence, counter-arguments and a real
+          conclusion. If your essay is measured in pages instead of
+          words, the{' '}
+          <a
+            href={hrefFor('guide-words-per-page', 'guide-essay-word-count')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            words-per-page guide
+          </a>{' '}
+          converts it — about 250 words per double-spaced page.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="check-heading" heading="How to check your essay's word count">
+        <ol className="list-decimal space-y-2 pl-5">
+          {HOWTO_STEPS['guide-essay-word-count']!.map((step) => (
+            <li key={step.name}>
+              <strong>{step.name}:</strong> {step.text}
+            </li>
+          ))}
+        </ol>
+        <p>
+          The counter at the top of this page does the counting — paste
+          the essay in and the number appears at once, with characters,
+          sentences and paragraphs alongside.
         </p>
       </GuideSection>
 

@@ -1,5 +1,6 @@
 import type { RouteId } from './data/pages';
 import Header from './components/Header';
+import Breadcrumbs from './components/Breadcrumbs';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import CharacterCounterPage from './pages/CharacterCounterPage';
@@ -42,6 +43,7 @@ export default function App({ route }: { route: RouteId }) {
     <div className="flex min-h-screen flex-col">
       <Header current={route} />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-10">
+        <Breadcrumbs current={route} />
         {route === 'home' && <HomePage />}
         {route === 'character-counter' && <CharacterCounterPage />}
         {route === 'case-converter' && <CaseConverterPage />}

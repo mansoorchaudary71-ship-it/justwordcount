@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { PAGES, PAGE_FAQS } from '../src/data/pages.ts';
+import { PAGES, PAGE_FAQS, HOWTO_STEPS, HOWTO_NAME } from '../src/data/pages.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -65,6 +65,43 @@ function organizationJsonLd() {
   };
 }
 
+function breadcrumbJsonLd(meta) {
+  if (meta.route === 'home') return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: meta.h1,
+        item: `${SITE_URL}/${meta.path}`,
+      },
+    ],
+  };
+}
+
+function howToJsonLd(route) {
+  const steps = HOWTO_STEPS[route];
+  if (!steps) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: HOWTO_NAME[route],
+    step: steps.map((s) => ({
+      '@type': 'HowToStep',
+      name: s.name,
+      text: s.text,
+    })),
+  };
+}
+
 function buildHead(meta) {
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
@@ -73,6 +110,10 @@ function buildHead(meta) {
   const ogImageAlt = 'JustWordCount — free word counter, character counter and case converter';
   const schemas = [webAppJsonLd(meta, canonical)];
   if (meta.route === 'home') schemas.push(organizationJsonLd());
+  const breadcrumb = breadcrumbJsonLd(meta);
+  if (breadcrumb) schemas.push(breadcrumb);
+  const howTo = howToJsonLd(meta.route);
+  if (howTo) schemas.push(howTo);
   const faq = faqJsonLd(meta.route);
   if (faq) schemas.push(faq);
   const jsonLd = schemas

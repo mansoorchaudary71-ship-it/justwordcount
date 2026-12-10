@@ -35,7 +35,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'Free word counter: count words, characters, sentences and paragraphs as you type. Reading and speaking time, plus limits for X, LinkedIn and Instagram.',
     h1: 'Word Counter',
     intro:
-      'Paste or type your text and get live word, character, sentence and paragraph counts — plus reading time, speaking time and character limits for X, LinkedIn and Instagram. Free, no sign-up, and your text never leaves your browser.',
+      'Paste or type your text into this free word counter and get live word, character, sentence and paragraph counts — plus reading time, speaking time and character limits for X, LinkedIn and Instagram. Free, no sign-up, and your text never leaves your browser.',
   },
   'character-counter': {
     route: 'character-counter',
@@ -45,7 +45,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'Free character counter: count characters with and without spaces as you type. Check your text against X, LinkedIn, Instagram and meta limits.',
     h1: 'Character Counter',
     intro:
-      'Count characters with and without spaces as you type — plus words, sentences and paragraphs. Check your text against the character limits for X, LinkedIn, Instagram bios and captions, and meta titles and descriptions. Free, no sign-up, nothing stored.',
+      'This free character counter counts characters with and without spaces as you type — plus words, sentences and paragraphs. Check your text against the character limits for X, LinkedIn, Instagram bios and captions, and meta titles and descriptions. Free, no sign-up, nothing stored.',
   },
   'case-converter': {
     route: 'case-converter',
@@ -55,7 +55,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'Free case converter: change text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words in one click. No sign-up, nothing stored.',
     h1: 'Case Converter',
     intro:
-      'Convert any text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words instantly. Paste your text, pick a case, copy the result. Free, no sign-up, nothing stored.',
+      'This free case converter changes any text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words instantly. Paste your text, pick a case, copy the result. Free, no sign-up, nothing stored.',
   },
   about: {
     route: 'about',
@@ -105,7 +105,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'How to count words for an essay: typical counts for short, standard and long essays, what counts as a word, IELTS minimums and how to hit your target.',
     h1: 'How to Count Words for an Essay',
     intro:
-      'Essays live or die by their word count — too short and the argument is thin, too long and marks can be lost. This guide covers typical word counts, what actually counts as a word, the IELTS minimums, and how to check your essay with the free counter above.',
+      'Essays live or die by their word count — too short and the argument is thin, too long and marks can be lost. This guide explains how to count words for an essay: the typical counts, what actually counts as a word, the IELTS minimums, and how to check your essay with the free counter above.',
   },
   'guide-character-limits': {
     route: 'guide-character-limits',
@@ -125,7 +125,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'How many words per page? About 250 per double-spaced page and 500 per single-spaced page (12pt Times New Roman, 1-inch margins). Use the live converter.',
     h1: 'How Many Words Per Page?',
     intro:
-      'The short answer: about 250 words fill one double-spaced page, and about 500 fill one single-spaced page — with 12pt Times New Roman and 1-inch margins. Use the live converter below for your exact count, then read on for the tables and what changes the number.',
+      'The short answer to how many words per page: about 250 words fill one double-spaced page, and about 500 fill one single-spaced page — with 12pt Times New Roman and 1-inch margins. Use the live converter below for your exact count, then read on for the tables and what changes the number.',
   },
   'guide-novel-word-count': {
     route: 'guide-novel-word-count',
@@ -135,7 +135,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'How many words in a novel? Most novels run 70,000–120,000 words, a novella 20,000–50,000, a short story 1,000–7,500 and a paragraph 100–200.',
     h1: 'How Many Words in a Novel?',
     intro:
-      'Most novels run 70,000–120,000 words, but the right length depends on the kind of book — a young-adult novel is not a fantasy epic. This guide gives the typical ranges publishers and writing guides use, for novels, novellas, short stories, paragraphs and books in general.',
+      'How many words in a novel? Most novels run 70,000–120,000 words, but the right length depends on the kind of book — a young-adult novel is not a fantasy epic. This guide gives the typical ranges publishers and writing guides use, for novels, novellas, short stories, paragraphs and books in general.',
   },
   'guide-write-1000-words': {
     route: 'guide-write-1000-words',
@@ -145,7 +145,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'How long to write 1,000 words? Roughly 30 minutes to 2 hours for most writers, depending on the task. See the time by task and a live calculator.',
     h1: 'How Long Does It Take to Write 1000 Words?',
     intro:
-      'For most writers, 1,000 words takes roughly 30 minutes to 2 hours — typing it out is the fast part; thinking, researching and revising are what take the time. This guide breaks it down by task, explains what slows writing down, and has a live calculator for any word count.',
+      'How long does it take to write 1,000 words? For most writers, roughly 30 minutes to 2 hours — typing it out is the fast part; thinking, researching and revising are what take the time. This guide breaks it down by task, explains what slows writing down, and has a live calculator for any word count.',
   },
   'tool-words-to-pages': {
     route: 'tool-words-to-pages',
@@ -155,7 +155,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'Free words-to-pages converter: turn any word count into pages, double- or single-spaced, at 250 or 500 words per page — or pages back into words.',
     h1: 'Words to Pages Converter',
     intro:
-      'Turn a word count into pages — or pages back into words. It uses the standard 250 words per double-spaced page and 500 per single-spaced page, and you can change the words-per-page figure if your formatting is different.',
+      'This words-to-pages converter turns a word count into pages — or pages back into words. It uses the standard 250 words per double-spaced page and 500 per single-spaced page, and you can change the words-per-page figure if your formatting is different.',
   },
   'tool-sentence-counter': {
     route: 'tool-sentence-counter',
@@ -165,7 +165,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'Free sentence counter: paste your text and get the sentence count instantly, plus words, characters, average sentence length and the longest sentence.',
     h1: 'Sentence Counter',
     intro:
-      'Paste your text and the sentence count appears instantly — plus words, characters, average sentence length and your longest sentence, so you can spot the run-ons. Everything is counted in your browser; nothing is uploaded or stored.',
+      'Paste your text into the sentence counter and the sentence count appears instantly — plus words, characters, average sentence length and your longest sentence, so you can spot the run-ons. Everything is counted in your browser; nothing is uploaded or stored.',
   },
 };
 
@@ -237,6 +237,14 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'How do I cut words from an essay that is too long?',
       a: 'Cut filler first: remove repeated points, shorten long introductions, and replace wordy phrases ("due to the fact that" → "because"). Then check the count again — cutting 10% is usually painless, cutting 30% means rethinking the argument.',
     },
+    {
+      q: 'How many words is a 5-paragraph essay?',
+      a: 'Usually 500–1,000 words: an introduction of about 100 words, three body paragraphs of 100–200 words each, and a short conclusion. Your assignment brief wins — if it gives a number, use that.',
+    },
+    {
+      q: 'Do quotes count in an essay word count?',
+      a: 'Almost always yes, including long block quotes. Paste the full essay, quotes included, into the counter — and check whether your marker excludes the reference list and headings, because those rules vary.',
+    },
   ],
   'guide-character-limits': [
     {
@@ -254,6 +262,14 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     {
       q: 'Why do limits change over time?',
       a: 'Platforms change them. TikTok captions, for example, grew from 300 to 2,200 characters. The limits on this page were checked in December 2026; if a platform announces a change, this page is updated.',
+    },
+    {
+      q: 'What is the character limit for a YouTube title?',
+      a: '100 characters. YouTube cuts longer titles off in search results and on the video page, so the important words should come first. Video descriptions allow 5,000 characters.',
+    },
+    {
+      q: 'How many characters can a Facebook post be?',
+      a: '63,206 characters — far more than any other social platform. In practice Facebook shortens very long posts behind a "See more" link, so the first few lines still do the work.',
     },
   ],
   'guide-words-per-page': [
@@ -273,6 +289,14 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'Is it 250 or 500 words per page?',
       a: 'Both — it depends on spacing. A double-spaced page holds about 250 words and a single-spaced page about 500, with the same font and margins. If your teacher asks for a page count without saying which spacing, ask — the answer doubles either way.',
     },
+    {
+      q: 'How many pages is 3,000 words double-spaced?',
+      a: 'About 12 pages double-spaced, or 6 pages single-spaced, at the standard 250/500 words per page. Use the converter above if your font or margins are different.',
+    },
+    {
+      q: 'How many words is 20 pages double-spaced?',
+      a: 'About 5,000 words, at 250 words per double-spaced page — or 10,000 words single-spaced. That is the figure most writing guides use for 12pt Times New Roman with 1-inch margins.',
+    },
   ],
   'guide-novel-word-count': [
     {
@@ -290,6 +314,14 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     {
       q: 'How many words should a paragraph be?',
       a: 'Typically 100–200 words, or about 3–8 sentences. There is no rule — a paragraph is one idea, so it ends when the idea ends. Online writing tends to run shorter paragraphs than print, because short blocks are easier to read on a screen.',
+    },
+    {
+      q: 'How many words is a typical chapter?',
+      a: 'There is no rule, but most chapters in commercial fiction run about 1,500–5,000 words. Short chapters under 1,000 words are common in thrillers; long ones over 5,000 are common in literary fiction and fantasy.',
+    },
+    {
+      q: 'How many pages is a 100,000-word novel?',
+      a: 'Roughly 330–400 printed pages, at about 250–300 words per printed page. The exact number depends on the book\u2019s trim size, font and margins — a large-print edition runs longer, a small paperback shorter.',
     },
   ],
   'guide-write-1000-words': [
@@ -309,7 +341,166 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'What slows writing down the most?',
       a: 'Research and indecision, not typing. Writers who stop mid-sentence to check a fact or reword a sentence lose more time than slow typists do. Outlining first and drafting without editing as you go are the two fixes that help most people.',
     },
+    {
+      q: 'How long does it take to write 2,000 words?',
+      a: 'Typing alone takes about 50 minutes at 40 words per minute. A first draft takes longer — roughly 2–4 hours for a blog post or essay, and more for research-heavy writing. The calculator above gives the time for any word count and pace.',
+    },
+    {
+      q: 'How many words can I write in a day?',
+      a: 'It depends on the task and the day. A steady pace is 1,000–2,000 words of first draft; a focused day on a familiar topic can reach 3,000–5,000. NaNoWriMo writers aim for about 1,667 words a day to reach 50,000 in a month.',
+    },
   ],
+  'character-counter': [
+    {
+      q: 'Does the character counter count spaces?',
+      a: 'Yes — the "with spaces" number counts every character including spaces, tabs and line breaks, because that is the number social platforms use for their limits. The "without spaces" number is shown next to it for cases where spaces do not count.',
+    },
+    {
+      q: 'How many characters can an X post be?',
+      a: '280 characters per post. X counts spaces, and it weights emoji and Chinese, Japanese and Korean characters as 2, and every link as 23 — so a post with an emoji can run out sooner than the plain count suggests.',
+    },
+    {
+      q: 'Do emojis count as one character or two?',
+      a: 'In this counter, an emoji counts as 2 characters, because the counter counts JavaScript string length and most emoji take two units. X counts emoji as 2 as well, so the number here matches what X will count.',
+    },
+    {
+      q: 'Can I check an Instagram bio with this counter?',
+      a: 'Yes. Paste your bio text and watch the "with spaces" count — Instagram bios allow 150 characters. Captions allow 2,200. The character limits guide lists every platform\u2019s limits.',
+    },
+    {
+      q: 'Why does another tool show a different character count?',
+      a: 'Mostly because of spaces and emoji. Some tools count without spaces, some count each emoji as 1, and X weights emoji and CJK characters as 2. This counter shows both with-spaces and without-spaces counts, and counts emoji as 2, so compare the same number.',
+    },
+  ],
+  'case-converter': [
+    {
+      q: 'What is the difference between Title Case and Capitalized Words?',
+      a: 'Title Case leaves small words lowercase — a, an, the, and, but, or, for, nor, on, at, to, by, in, of, with, from, as — unless they open or close the title. Capitalized Words capitalises the first letter of every word, with no exceptions.',
+    },
+    {
+      q: 'Does the case converter keep acronyms like NASA in capitals?',
+      a: 'No — Title Case, Sentence case and Capitalized Words all lowercase the text first, so "NASA" becomes "Nasa". If a word must stay in capitals, fix it after converting, or use UPPERCASE for that word on its own.',
+    },
+    {
+      q: 'Can I convert a whole document at once?',
+      a: 'Yes — paste the whole text in and pick a case. The tool has no word limit, and the conversion happens in your browser, so nothing is uploaded.',
+    },
+    {
+      q: 'What is Sentence case used for?',
+      a: 'Normal writing: only the first word of each sentence is capitalised, which is the standard for body text, emails and essays. It is the case to pick when you want text to read normally after converting from all-caps.',
+    },
+    {
+      q: 'Does the case converter work with other languages?',
+      a: 'For languages that use upper and lowercase letters — English, French, German, Spanish and others — yes. Scripts without letter case, such as Chinese or Arabic, have nothing to convert, so the text comes back unchanged.',
+    },
+  ],
+  'tool-words-to-pages': [
+    {
+      q: 'How many pages is 1,000 words?',
+      a: 'About 4 pages double-spaced or 2 pages single-spaced, with 12pt Times New Roman and 1-inch margins. Change the font, size or margins and the number moves — the converter above lets you set your own words-per-page figure.',
+    },
+    {
+      q: 'How do I convert pages to words?',
+      a: 'Switch the converter to the "Pages → Words" tab, enter the page count and pick the spacing. It uses the same 250 words per double-spaced page and 500 per single-spaced page, so 5 double-spaced pages is about 1,250 words.',
+    },
+    {
+      q: 'What words-per-page figure should I use?',
+      a: '250 for double-spaced and 500 for single-spaced, at 12pt Times New Roman with 1-inch margins — the figures most writing guides publish. If your formatting is different, change the figure in the converter and the answer follows.',
+    },
+    {
+      q: 'Does this converter count the words in my text?',
+      a: 'No — it converts numbers, not text. It turns a word count into pages (or pages into words). To count the words in a piece of writing, paste it into the free word counter.',
+    },
+    {
+      q: 'Why do two converters give different page counts?',
+      a: 'Because they assume different words per page. Some use 250 per double-spaced page and some use 275 or 300. The figure depends on font, font size and margins — this converter shows the figure it uses, and lets you change it, so you can match your own formatting.',
+    },
+  ],
+  'tool-sentence-counter': [
+    {
+      q: 'How are sentences counted?',
+      a: 'A sentence ends at a full stop, exclamation mark or question mark. Text with no terminator but with words counts as one sentence. The counter also shows your average sentence length and your longest sentence.',
+    },
+    {
+      q: 'Does "Mr." count as the end of a sentence?',
+      a: 'Yes — abbreviations like "Mr." are not special-cased, so the counter treats the full stop as a sentence end. That is how most free counters behave; if your text has many abbreviations, the sentence count will read a little high.',
+    },
+    {
+      q: 'What is a good average sentence length?',
+      a: 'Most plain-English guides suggest keeping the average under 20 words. That is a guide, not a rule — a mix of short and long sentences reads best, and the breakdown below shows your longest sentences so you can spot the run-ons.',
+    },
+    {
+      q: 'Can I count sentences in other languages?',
+      a: 'For languages that end sentences with . ! or ?, yes — the counter splits on those marks whatever the language. Languages that use different sentence punctuation will not split the same way.',
+    },
+    {
+      q: 'Does the sentence counter show my longest sentence?',
+      a: 'Yes. Below the counts, the breakdown lists every sentence with its word count, and the longest one is marked — so the run-ons are the first thing you see.',
+    },
+  ],
+};
+
+export interface HowToStep {
+  name: string;
+  text: string;
+}
+
+/**
+ * Genuine step lists shown as <ol> on the page AND emitted as HowTo
+ * JSON-LD by the prerenderer — one source, so schema and visible
+ * steps can never drift apart. Only pages with real steps are listed.
+ */
+export const HOWTO_STEPS: Partial<Record<RouteId, HowToStep[]>> = {
+  'case-converter': [
+    {
+      name: 'Paste your text',
+      text: 'Paste or type the text you want to change into the box at the top of the page.',
+    },
+    {
+      name: 'Pick a case',
+      text: 'Choose UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words — the converted text appears at once.',
+    },
+    {
+      name: 'Copy the result',
+      text: 'Use the "Copy result" button to copy the converted text, then paste it into your document, email or post.',
+    },
+  ],
+  'tool-words-to-pages': [
+    {
+      name: 'Enter your word count',
+      text: 'Type the number of words into the converter — 1,000 is already filled in as an example.',
+    },
+    {
+      name: 'Pick your line spacing',
+      text: 'Choose Double-spaced or Single-spaced. The converter uses 250 words per double-spaced page and 500 per single-spaced page.',
+    },
+    {
+      name: 'Read the result — or convert back',
+      text: 'The page count appears at once. Switch to the "Pages → Words" tab to turn a page count back into words, or change the words-per-page figure to match your formatting.',
+    },
+  ],
+  'guide-essay-word-count': [
+    {
+      name: 'Check the brief',
+      text: 'Read your assignment brief first: it sets the target and the rules for what counts as a word.',
+    },
+    {
+      name: 'Paste your essay',
+      text: 'Paste the full essay, quotes included, into the word counter at the top of the page.',
+    },
+    {
+      name: 'Compare and adjust',
+      text: 'Compare the count with your target. If you are over, cut filler first; if you are under, add an example or a counter-argument.',
+    },
+  ],
+};
+
+/** Display names for the HowTo schema — the visible <ol> heading on
+ *  each page uses the same words. */
+export const HOWTO_NAME: Partial<Record<RouteId, string>> = {
+  'case-converter': 'How to use the case converter',
+  'tool-words-to-pages': 'How to use the words-to-pages converter',
+  'guide-essay-word-count': "How to check your essay's word count",
 };
 
 export interface PlatformLimit {

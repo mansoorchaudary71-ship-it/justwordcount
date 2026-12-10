@@ -95,6 +95,79 @@ export default function GuideWrite1000Page() {
         </p>
       </GuideSection>
 
+      <GuideSection id="other-counts-heading" heading="How long to write 500, 2,000 or 5,000 words?">
+        <p>
+          The time scales roughly with the count — but drafting time
+          grows faster than typing time, because longer pieces need more
+          thinking. These are rough figures for a writer who knows the
+          topic:
+        </p>
+        <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-line bg-peri-soft/60">
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
+                  Words
+                </th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
+                  Typing only (40 words/min)
+                </th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
+                  First draft (rough)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {[
+                ['500', 'About 13 minutes', '30–60 minutes'],
+                ['2,000', 'About 50 minutes', '2–4 hours'],
+                ['5,000', 'About 2 hours', '5–10 hours'],
+              ].map(([words, typing, draft]) => (
+                <tr key={words}>
+                  <td className="px-4 py-3 font-semibold text-ink">{words}</td>
+                  <td className="px-4 py-3">{typing}</td>
+                  <td className="px-4 py-3">{draft}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The first-draft figures scale from the table above: a 1,000-word
+          blog post takes 1–2 hours to draft, so 2,000 words takes roughly
+          twice that. Research-heavy writing breaks the scale — a 5,000-word
+          piece that needs sources can take days, whatever the typing speed.
+          Use the calculator above for the typing time of any count, then
+          add the thinking time on top.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="session-heading" heading="Planning a writing session by word count">
+        <p>
+          A session works better with a word target than with a time
+          target. Pick a number before you start — 500 words for a short
+          session, 1,000 for a long one — and stop when you hit it. The
+          calculator above tells you how long the typing will take at
+          your pace, so a 1,000-word session at a steady 25 words per
+          minute is about 40 minutes of typing, plus the thinking around
+          it.
+        </p>
+        <p>
+          Two habits make the target easier to hit. First, outline for
+          five minutes before you start: a note on what each paragraph
+          should say removes most of the mid-draft stopping. Second,
+          draft without editing — write the whole target, then revise.
+          When the session is done, paste the draft into the{' '}
+          <a
+            href={hrefFor('home', 'guide-write-1000-words')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            free word counter
+          </a>{' '}
+          to see whether you hit the count.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['guide-write-1000-words']}
         heading="Frequently asked questions about writing 1,000 words"

@@ -131,6 +131,49 @@ export default function GuideNovelPage() {
         </p>
       </GuideSection>
 
+      <GuideSection id="how-long-heading" heading="How long does it take to write a novel?">
+        <p>
+          A novel is written in days, not in one sitting. At 1,000 words
+          a day, an 80,000-word novel takes about 80 days of drafting;
+          at 500 words a day, about 160 days. Those are drafting days —
+          revision, editing and the days when nothing gets written are on
+          top. A first draft written in three to six months is a normal
+          pace, and a year is not slow.
+        </p>
+        <p>
+          The arithmetic is simple, but the habit is the hard part: the
+          same 1,000 words a day that finishes a novel in under three
+          months is also easy to skip for a week. The{' '}
+          <a
+            href={hrefFor('guide-write-1000-words', 'guide-novel-word-count')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            how long to write 1,000 words guide
+          </a>{' '}
+          breaks down where the time actually goes — typing is the fast
+          part; thinking and revising are what take the hours.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="daily-heading" heading="How many words a day? Daily targets that work">
+        <p>
+          The most useful target is one you can hit on a bad day as well
+          as a good one. NaNoWriMo writers aim for about 1,667 words a
+          day to reach 50,000 in a month — a hard pace, and most writers
+          outside November aim lower. At 500 words a day, an 80,000-word
+          novel takes about 160 days; at 250 words a day, about 320 days.
+          Both are real novels, finished by writers who showed up.
+        </p>
+        <p>
+          A daily target works best when it is counted, not guessed:
+          paste the day&apos;s writing into the counter above and the
+          number is exact. And a missed day is not a failed target — the
+          count that matters is the total, and a writer who writes 500
+          words on four days a week finishes the same novel as one who
+          writes 1,000 on two.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['guide-novel-word-count']}
         heading="Frequently asked questions about novel word counts"

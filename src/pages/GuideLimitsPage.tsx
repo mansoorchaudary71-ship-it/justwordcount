@@ -134,6 +134,45 @@ export default function GuideLimitsPage() {
         </p>
       </GuideSection>
 
+      <GuideSection id="bios-heading" heading="Character limits for bios and profiles">
+        <p>
+          Bios are where limits bite hardest, because there is no “see
+          more” — a bio that is too long gets cut off, usually
+          mid-sentence. X bios allow 160 characters, Instagram bios 150,
+          and TikTok bios only 80, so the same bio rarely fits all three
+          as written. LinkedIn is the exception: the headline allows 220
+          characters, and the “About” section is long enough that the
+          limit almost never matters.
+        </p>
+        <p>
+          Write the bio for the tightest limit first — TikTok&apos;s 80
+          characters — and it will fit everywhere. Put the most important
+          words first: a name, what you do, and one link or call to
+          action. Paste the bio into the checker above to see exactly
+          where it stands on each platform.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="video-heading" heading="Character limits for video titles and descriptions">
+        <p>
+          YouTube video titles allow 100 characters, but only about the
+          first 60 show in search results — the rest is cut off, just
+          like a meta title. Put the important words first: the topic, and
+          then the detail. Video descriptions allow 5,000 characters, and
+          only the first two or three lines show before the “...more”
+          link, so the opening should say what the video is and why to
+          watch it.
+        </p>
+        <p>
+          TikTok captions allow 2,200 characters, the same as Instagram
+          captions — long enough for a full sentence or two, and for
+          hashtags. Hashtags count towards the limit on both platforms, so
+          a caption with ten long hashtags can run out of room before the
+          sentence ends. Count the whole caption, hashtags included, in
+          the checker above.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['guide-character-limits']}
         heading="Frequently asked questions about character limits"
