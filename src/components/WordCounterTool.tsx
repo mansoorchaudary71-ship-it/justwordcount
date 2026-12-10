@@ -1,10 +1,27 @@
-import { useMemo, useState } from 'react';
-import { formatDuration, getStats } from '../lib/count';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { countWords, formatDuration, getStats } from '../lib/count';
 import {
   fleschLabel,
-  fleschReadingEase,
   keywordDensity,
 } from '../lib/analysis';
+import {
+  gradeLabel,
+  readabilityScores,
+} from '../lib/readability';
+import {
+  clearSavedText,
+  goalProgress,
+  loadSavedGoal,
+  loadSavedText,
+  parseGoalInput,
+  saveGoal,
+  saveText,
+} from '../lib/goals';
+import {
+  MAX_UPLOAD_BYTES,
+  extractTextFromFile,
+  supportedExtensionsLabel,
+} from '../lib/upload';
 import { PLATFORM_LIMITS, SAMPLE_TEXT } from '../data/pages';
 import CaseConverterTool from './CaseConverterTool';
 
@@ -15,6 +32,11 @@ async function copyText(text: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** localStorage when it exists (never during prerender), else null. */
+function storage(): Storage | null {
+  return typeof localStorage === 'undefined' ? null : localStorage;
 }
 
 function StatCard({
@@ -128,6 +150,33 @@ function PlatformLimitRow({
   );
 }
 
+function ReadabilityRow({
+  name,
+  what,
+  score,
+  label,
+}: {
+  name: string;
+  what: string;
+  score: string;
+  label: string;
+}) {
+  return (
+    <li className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-mist py-3 last:border-b-0">
+      <div className="min-w-0">
+        <span className="font-medium text-ink">{name}</span>
+        <span className="mt-0.5 block text-sm text-muted">{what}</span>
+      </div>
+      <div className="shrink-0 text-right">
+        <span className="block text-lg font-bold tabular-nums text-ink">
+          {score}
+        </span>
+        <span className="block text-xs text-muted">{label}</span>
+      </div>
+    </li>
+  );
+}
+
 export default function WordCounterTool({
   emphasizeCharacters,
   limitsHeading = 'Character limits',
@@ -142,17 +191,99 @@ export default function WordCounterTool({
   const [text, setText] = useState('');
   const [tab, setTab] = useState<'counter' | 'case'>('counter');
   const [copied, setCopied] = useState(false);
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>(
+    'idle',
+  );
+  const [goal, setGoal] = useState<number | null>(null);
+  const [goalInput, setGoalInput] = useState('');
+  const [uploadMsg, setUploadMsg] = useState<{
+    kind: 'ok' | 'error';
+    text: string;
+  } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const skipFirstSave = useRef(true);
+  const skipFirstGoalSave = useRef(true);
 
   const stats = useMemo(() => getStats(text), [text]);
-  const flesch = useMemo(() => fleschReadingEase(text), [text]);
+  const readability = useMemo(() => readabilityScores(text), [text]);
   const keywords = useMemo(() => keywordDensity(text), [text]);
   const topKeyword = keywords[0];
+  const progress = goal === null ? null : goalProgress(stats.words, goal);
+  const parsedGoal = parseGoalInput(goalInput);
+
+  // Restore the auto-saved draft and goal after hydration. (Done in an
+  // effect, not in the initial state, so the first client render matches
+  // the prerendered HTML and hydration does not warn.)
+  useEffect(() => {
+    const saved = loadSavedText(storage());
+    if (saved !== '') setText(saved);
+    const savedGoal = loadSavedGoal(storage());
+    if (savedGoal !== null) {
+      setGoal(savedGoal);
+      setGoalInput(String(savedGoal));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Auto-save the text (debounced 500 ms). Skips the first run so mounting
+  // with an empty box does not write anything.
+  useEffect(() => {
+    if (skipFirstSave.current) {
+      skipFirstSave.current = false;
+      return;
+    }
+    setSaveState('saving');
+    const timer = window.setTimeout(() => {
+      saveText(storage(), text);
+      setSaveState(text === '' ? 'idle' : 'saved');
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [text]);
+
+  // Persist the goal. Skips the first run (mount / restore).
+  useEffect(() => {
+    if (skipFirstGoalSave.current) {
+      skipFirstGoalSave.current = false;
+      return;
+    }
+    saveGoal(storage(), goal);
+  }, [goal]);
 
   const handleCopy = async () => {
     if (text === '') return;
     if (await copyText(text)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const handleClear = () => {
+    setText('');
+    clearSavedText(storage());
+    setSaveState('idle');
+    setUploadMsg(null);
+  };
+
+  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    // Reset so the same file can be picked again.
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const loaded = await extractTextFromFile(file);
+      setText(loaded);
+      setUploadMsg({
+        kind: 'ok',
+        text: `Loaded ${file.name} — ${countWords(loaded).toLocaleString()} words. This replaced the text above.`,
+      });
+    } catch (err) {
+      setUploadMsg({
+        kind: 'error',
+        text:
+          err instanceof Error
+            ? err.message
+            : 'Could not read that file.',
+      });
     }
   };
 
@@ -223,7 +354,7 @@ export default function WordCounterTool({
               </button>
               <button
                 type="button"
-                onClick={() => setText('')}
+                onClick={handleClear}
                 disabled={text === ''}
                 className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
               >
@@ -236,8 +367,141 @@ export default function WordCounterTool({
               >
                 Try sample text
               </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body"
+              >
+                Upload file
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".txt,.docx"
+                className="hidden"
+                aria-label="Upload a text file"
+                onChange={handleFile}
+              />
             </div>
+            <p className="mt-3 text-xs leading-relaxed text-muted">
+              Upload reads {supportedExtensionsLabel()} files up to{' '}
+              {Math.round(MAX_UPLOAD_BYTES / 1024 / 1024)} MB entirely in your
+              browser — nothing is sent to a server. Uploading a file replaces
+              the text above. PDFs are not supported yet.
+            </p>
+            {uploadMsg && (
+              <p
+                role="status"
+                className={
+                  uploadMsg.kind === 'ok'
+                    ? 'mt-2 text-sm font-medium text-emerald-700'
+                    : 'mt-2 text-sm font-medium text-red-600'
+                }
+              >
+                {uploadMsg.text}
+              </p>
+            )}
+            {text !== '' && saveState !== 'idle' && (
+              <p className="mt-2 text-xs text-muted" role="status">
+                {saveState === 'saving'
+                  ? 'Saving…'
+                  : 'Auto-saved in this browser — reloading the page keeps your text. Clear deletes the saved copy.'}
+              </p>
+            )}
           </div>
+
+          <section
+            aria-label="Word goal"
+            className="card-lift mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6"
+          >
+            <div className="flex flex-wrap items-end gap-3">
+              <div>
+                <label
+                  htmlFor="word-goal-input"
+                  className="block text-sm font-semibold text-ink"
+                >
+                  Word goal
+                </label>
+                <input
+                  id="word-goal-input"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={goalInput}
+                  onChange={(e) => setGoalInput(e.target.value)}
+                  placeholder="e.g. 500"
+                  className="mt-2 w-32 rounded-2xl border border-line px-4 py-3 text-base tabular-nums outline-none focus:border-royal focus:ring-2 focus:ring-peri-soft"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (parsedGoal !== null) setGoal(parsedGoal);
+                }}
+                disabled={parsedGoal === null}
+                className="btn-primary rounded-full px-5 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-line"
+              >
+                Set goal
+              </button>
+              {goal !== null && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGoal(null);
+                    setGoalInput('');
+                  }}
+                  className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body"
+                >
+                  Clear goal
+                </button>
+              )}
+            </div>
+            {progress === null ? (
+              <p className="mt-3 text-sm text-muted">
+                Set a word goal — for an essay, a blog post or a writing
+                session — and watch your progress here. The goal is saved in
+                this browser with your text.
+              </p>
+            ) : (
+              <>
+                <div
+                  className="mt-4 h-2 overflow-hidden rounded-full bg-mist"
+                  role="progressbar"
+                  aria-valuenow={progress.words}
+                  aria-valuemin={0}
+                  aria-valuemax={progress.goal}
+                  aria-label="Word goal progress"
+                >
+                  <div
+                    className="h-full rounded-full transition-[width] duration-300 ease-out"
+                    style={{
+                      width: `${progress.percent}%`,
+                      background: progress.reached
+                        ? 'linear-gradient(90deg, #34d399, #059669)'
+                        : 'linear-gradient(90deg, #2f6bff, #1E51EE)',
+                    }}
+                  />
+                </div>
+                <p className="mt-2 text-sm text-body" role="status">
+                  {progress.reached ? (
+                    <span className="font-semibold text-emerald-700">
+                      Goal reached — {progress.words.toLocaleString()} of{' '}
+                      {progress.goal.toLocaleString()} words!
+                    </span>
+                  ) : (
+                    <>
+                      <span className="font-semibold tabular-nums">
+                        {progress.words.toLocaleString()} of{' '}
+                        {progress.goal.toLocaleString()} words
+                      </span>{' '}
+                      · {progress.percent}% ·{' '}
+                      {progress.remaining.toLocaleString()} words to go
+                    </>
+                  )}
+                </p>
+              </>
+            )}
+          </section>
 
           <div
             className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
@@ -279,11 +543,15 @@ export default function WordCounterTool({
             />
             <StatCard
               label="Reading ease"
-              value={flesch === null ? '—' : String(flesch)}
+              value={
+                readability.flesch === null
+                  ? '—'
+                  : readability.flesch.toFixed(1)
+              }
               sub={
-                flesch === null
+                readability.flesch === null
                   ? 'needs 10+ words'
-                  : `${fleschLabel(flesch)} (Flesch)`
+                  : `${fleschLabel(readability.flesch)} (Flesch)`
               }
             />
             <StatCard
@@ -296,6 +564,76 @@ export default function WordCounterTool({
               }
             />
           </div>
+
+          <section
+            aria-labelledby="readability-heading"
+            className="card-lift mt-4 rounded-[20px] border border-line bg-white p-4 shadow-sm sm:p-6"
+          >
+            <h2
+              id="readability-heading"
+              className="text-lg font-bold tracking-tight text-ink"
+            >
+              Readability scores
+            </h2>
+            {readability.fleschKincaid === null ? (
+              <p className="mt-1 text-sm text-muted">
+                Type at least 10 words to see readability scores — five
+                published formulas that estimate how hard your text is to
+                read.
+              </p>
+            ) : (
+              <>
+                <p className="mt-1 text-sm text-muted">
+                  Five published formulas, each estimating the US school grade
+                  a reader needs — except Flesch Reading Ease, which scores
+                  0–100 (higher is easier).
+                </p>
+                <ul className="mt-2">
+                  <ReadabilityRow
+                    name="Flesch Reading Ease"
+                    what="How easy the text is to read, 0–100. Higher is easier."
+                    score={(readability.flesch as number).toFixed(1)}
+                    label={fleschLabel(readability.flesch as number)}
+                  />
+                  <ReadabilityRow
+                    name="Flesch–Kincaid Grade Level"
+                    what="The US school grade a reader needs to understand the text."
+                    score={`Grade ${(readability.fleschKincaid as number).toFixed(1)}`}
+                    label={gradeLabel(readability.fleschKincaid)}
+                  />
+                  <ReadabilityRow
+                    name="Gunning Fog Index"
+                    what="Years of schooling needed to read it on first reading. 8–12 is plain English."
+                    score={`Grade ${(readability.fog as number).toFixed(1)}`}
+                    label={gradeLabel(readability.fog as number)}
+                  />
+                  <ReadabilityRow
+                    name="SMOG Index"
+                    what="The grade needed to fully understand the text, not just get the gist."
+                    score={`Grade ${(readability.smog as number).toFixed(1)}`}
+                    label={
+                      gradeLabel(readability.smog as number) +
+                      (readability.smogEstimated
+                        ? ' · estimated — fewer than 30 sentences'
+                        : '')
+                    }
+                  />
+                  <ReadabilityRow
+                    name="Coleman–Liau Index"
+                    what="A grade level from letters and sentence length — no syllable guessing."
+                    score={`Grade ${(readability.colemanLiau as number).toFixed(1)}`}
+                    label={gradeLabel(readability.colemanLiau as number)}
+                  />
+                </ul>
+                <p className="mt-3 text-xs leading-relaxed text-muted">
+                  Scores are estimated. Syllables are counted with a rule of
+                  thumb, so unusual words can shift a score by a grade or two,
+                  and compound words such as “bookkeeper” count as hard words.
+                  SMOG is most reliable on texts of 30 sentences or more.
+                </p>
+              </>
+            )}
+          </section>
 
           {keywords.length > 0 && (
             <section

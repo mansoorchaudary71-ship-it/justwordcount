@@ -71,15 +71,112 @@ export default function HomePage() {
             </p>
           </div>
           <div className="card-lift rounded-[20px] border border-line bg-white p-5">
+            <h3 className="font-semibold text-ink">Readability</h3>
+            <p className="mt-1 text-sm leading-relaxed text-body">
+              Five scores — Flesch Reading Ease plus Flesch–Kincaid, Gunning
+              Fog, SMOG and Coleman–Liau grade levels — estimate how hard
+              your text is to read. They are estimates: syllables are counted
+              with a rule of thumb, so unusual words can shift a score by a
+              grade or two.
+            </p>
+          </div>
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
+            <h3 className="font-semibold text-ink">Auto-save &amp; word goals</h3>
+            <p className="mt-1 text-sm leading-relaxed text-body">
+              Your text is saved automatically in this browser, so closing
+              the tab or reloading the page never loses a draft. Nothing is
+              uploaded — the saved copy lives only on your device, and Clear
+              deletes it. Set a word goal to track your progress towards a
+              target.
+            </p>
+          </div>
+          <div className="card-lift rounded-[20px] border border-line bg-white p-5">
             <h3 className="font-semibold text-ink">Privacy</h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
               Everything is calculated in your browser. Your text is never
-              uploaded, stored or shared with anyone — you can even use this
-              page offline once it has loaded.
+              uploaded or shared with anyone — you can even use this page
+              offline once it has loaded. The counter saves a copy only in
+              your browser (auto-save), and Clear deletes it.
             </p>
           </div>
         </div>
       </section>
+      </Reveal>
+
+      <Reveal className="mt-12">
+        <section aria-labelledby="readability-explained-heading">
+          <h2
+            id="readability-explained-heading"
+            className="text-2xl font-bold tracking-tight text-ink"
+          >
+            Readability scores, explained
+          </h2>
+          <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+            <p>
+              Paste a draft into the counter and it shows five readability
+              scores. They all estimate how hard a text is to read, from the
+              length of its sentences and words — not from what it means.
+              Each one is a published formula: Flesch Reading Ease (Rudolf
+              Flesch, 1948), Flesch–Kincaid Grade Level (Kincaid and
+              colleagues, 1975), Gunning Fog Index (Robert Gunning, 1952),
+              SMOG (G. Harry McLaughlin, 1969) and Coleman–Liau (Meri Coleman
+              and T. L. Liau, 1975).
+            </p>
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="card-lift rounded-[20px] border border-line bg-white p-5">
+              <h3 className="font-semibold text-ink">
+                Flesch–Kincaid Grade Level
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-body">
+                A grade of 8 means a typical eighth-grader — about 13–14
+                years old — can read the text. Plain English for a general
+                audience usually aims for grade 8 or below. For example, the
+                sentence “The quick brown fox jumps over the lazy dog near the
+                river.” scores grade 3.8 — very easy reading.
+              </p>
+            </div>
+            <div className="card-lift rounded-[20px] border border-line bg-white p-5">
+              <h3 className="font-semibold text-ink">Gunning Fog Index</h3>
+              <p className="mt-1 text-sm leading-relaxed text-body">
+                A Fog index of 12 means a high-school senior can read the
+                passage on first reading. Below 8 is very easy, 8–12 is plain
+                English, and above 17 is graduate level. The same fox
+                sentence scores 4.8.
+              </p>
+            </div>
+            <div className="card-lift rounded-[20px] border border-line bg-white p-5">
+              <h3 className="font-semibold text-ink">SMOG Index</h3>
+              <p className="mt-1 text-sm leading-relaxed text-body">
+                SMOG estimates the grade needed to fully understand a text —
+                not just get the gist — so it usually runs a grade or two
+                higher than the others. It is often used for health and safety
+                information, where full understanding matters. It was designed
+                for texts of 30 sentences or more, so on short texts the
+                counter marks it as estimated. The fox sentence scores 3.1.
+              </p>
+            </div>
+            <div className="card-lift rounded-[20px] border border-line bg-white p-5">
+              <h3 className="font-semibold text-ink">Coleman–Liau Index</h3>
+              <p className="mt-1 text-sm leading-relaxed text-body">
+                Coleman–Liau counts letters instead of syllables, so it never
+                has to guess how a word is pronounced — handy for text full of
+                names, abbreviations or technical terms. The fox sentence
+                scores 4.8.
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+            <p>
+              All four grade scores agree on the fox sentence — very easy.
+              When they disagree on your text, that is useful too: a high Fog
+              with a low Coleman–Liau usually means long sentences rather
+              than long words. And remember the scores are estimates — they
+              count length, not meaning, and the syllable counter is a rule of
+              thumb, so unusual words can shift a score by a grade or two.
+            </p>
+          </div>
+        </section>
       </Reveal>
 
       <Reveal className="mt-12">
@@ -104,10 +201,12 @@ export default function HomePage() {
               articles and blog posts before publishing. Anyone posting
               online checks a caption or bio against the platform&apos;s
               limit. Alongside the word count, this counter also shows your
-              character count, reading time and speaking time, so one paste
-              answers every version of the question &ldquo;how long is
-              this?&rdquo; If the limit you are checking is in characters
-              rather than words — an X bio, for example — the{' '}
+              character count, reading time, speaking time and readability
+              scores, and you can upload a .txt or .docx file or set a word
+              goal — so one paste answers every version of the question
+              &ldquo;how long is this?&rdquo; If the limit you are checking
+              is in characters rather than words — an X bio, for example —
+              the{' '}
               <a
                 href={hrefFor('character-counter', 'home')}
                 className="font-medium text-royal hover:text-navy hover:underline"

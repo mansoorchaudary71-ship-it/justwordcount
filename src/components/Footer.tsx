@@ -95,7 +95,8 @@ export default function Footer({ current }: { current: RouteId }) {
         <div className="mt-8 border-t border-white/15 pt-6 text-sm leading-relaxed text-peri">
           <p>
             Free tools, no sign-up. All counting happens in your browser —
-            your text is never uploaded, stored or shared.
+            your text is never uploaded or shared; the counter saves a copy
+            only in your browser.
           </p>
           <p className="mt-2 text-white/60">
             © 2026 JustWordCount — count words and characters online, free.

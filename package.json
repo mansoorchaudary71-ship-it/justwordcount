@@ -1,7 +1,7 @@
 {
   "name": "word-counter-site",
   "version": "1.0.0",
-  "description": "Free online word counter, character counter and case converter. Pure client-side, no sign-up, nothing stored.",
+  "description": "Free online word counter, character counter and case converter. Pure client-side, no sign-up, nothing uploaded.",
   "private": true,
   "type": "module",
   "scripts": {

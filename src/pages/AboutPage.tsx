@@ -94,11 +94,11 @@ export default function AboutPage() {
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
           Every count is calculated by code already in your browser. Your
-          text is never uploaded, stored or shared — there is no server
-          receiving it and no account to leak it from. That is also why there
-          is no file upload: accepting files would mean sending your text
-          somewhere, so instead you copy text out of a document and paste it
-          here.
+          text is never uploaded or shared — there is no server receiving
+          it and no account to leak it from. You can also upload a .txt or
+          .docx file: it is read in your browser, never sent anywhere, and
+          the counter saves a copy of your text only in your own browser,
+          so a reload never loses a draft.
         </p>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
           The counting rules are written on the site: a word is a run of

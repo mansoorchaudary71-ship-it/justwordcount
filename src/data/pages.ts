@@ -49,7 +49,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'Free character counter: count characters with and without spaces as you type. Check your text against X, LinkedIn, Instagram and meta limits.',
     h1: 'Character Counter',
     intro:
-      'This free character counter counts characters with and without spaces as you type — plus words, sentences and paragraphs. Check your text against the character limits for X, LinkedIn, Instagram bios and captions, and meta titles and descriptions. Free, no sign-up, nothing stored.',
+      'This free character counter counts characters with and without spaces as you type — plus words, sentences and paragraphs. Check your text against the character limits for X, LinkedIn, Instagram bios and captions, and meta titles and descriptions. Free, no sign-up, nothing uploaded.',
   },
   'case-converter': {
     route: 'case-converter',
@@ -74,12 +74,12 @@ export const PAGES: Record<RouteId, PageMeta> = {
   privacy: {
     route: 'privacy',
     path: 'privacy-policy/',
-    title: 'Privacy Policy — JustWordCount (No Tracking, No Storage)',
+    title: 'Privacy Policy — JustWordCount (Nothing Uploaded)',
     description:
       'JustWordCount privacy policy: your text never leaves your browser, no accounts, no cookies, no analytics. Read the short, plain policy.',
     h1: 'Privacy Policy',
     intro:
-      'Short version: we do not collect your text. Counting happens in your browser, nothing you type is uploaded, stored or shared. The full policy is below.',
+      'Short version: we do not collect your text. Counting happens in your browser, nothing you type is uploaded or shared. The counter saves a copy only in your own browser, and Clear deletes it. The full policy is below.',
   },
   contact: {
     route: 'contact',
@@ -225,7 +225,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: 'Is my text stored or sent anywhere?',
-    a: 'No. Your text never leaves your device — all counting happens locally in your browser. Nothing is uploaded, saved or shared.',
+    a: 'No — your text never leaves your device. All counting happens locally in your browser, and nothing is uploaded or shared. The counter does save a copy in your own browser (auto-save), so reloading the page keeps your draft; pressing Clear deletes that saved copy.',
   },
   {
     q: 'How are words counted?',
@@ -245,7 +245,11 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: 'Can I count words in a PDF or Word document?',
-    a: 'Not directly — this tool has no file upload, because uploads would mean sending your text to a server. Copy the text out of your document and paste it here; the counts appear instantly.',
+    a: 'Yes, for Word documents: use the Upload file button above the counter. It reads .txt and .docx files entirely in your browser — nothing is sent to a server. PDFs are not supported yet, so copy the text out of a PDF and paste it here; the counts appear instantly.',
+  },
+  {
+    q: 'What is a good readability score?',
+    a: 'For a general audience, aim for a Flesch–Kincaid grade of 8 or below and a Gunning Fog index under 12 — that is plain English most adults can read on first pass. The scores are estimates: they count sentence and word length, not meaning, so use them as a guide and trust your own reading too.',
   },
   {
     q: 'Does the word counter work offline?',

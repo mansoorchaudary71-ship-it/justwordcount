@@ -34,16 +34,24 @@ export default function PrivacyPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 8 December 2026.
+        Last updated: 10 December 2026.
       </p>
 
       <PolicySection id="collect-heading" heading="What we collect">
         <p>
           Nothing about your text. The word counter, character counter and
           case converter run entirely in your browser — the text you type or
-          paste never leaves your device, is never uploaded to a server, and
-          is never stored or shared by us. There is no account, so there is
-          no name, email or password on file for tool users.
+          paste never leaves your device and is never uploaded to a server or
+          shared by us. The word counter does save a copy of your text in
+          your own browser (auto-save), so reloading the page keeps your
+          draft; pressing Clear deletes that saved copy. No copy is ever
+          sent to us. There is no account, so there is no name, email or
+          password on file for tool users.
+        </p>
+        <p>
+          Files you upload (.txt or .docx) are read entirely in your browser
+          too — the file is never sent anywhere. The counter keeps only the
+          text it read, in your browser, as above.
         </p>
       </PolicySection>
 
