@@ -2,7 +2,8 @@ import { PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
 import WordCounterTool from '../components/WordCounterTool';
 import Faq from '../components/Faq';
-import RelatedLinks from '../components/RelatedLinks';
+import Sources from '../components/Sources';
+import GuideSection from '../components/GuideSection';
 import Reveal from '../components/Reveal';
 import { hrefFor } from '../components/Header';
 
@@ -243,12 +244,89 @@ export default function CharacterCounterPage() {
       </section>
       </Reveal>
 
+      
+      <GuideSection id="tested-heading" heading="Test your text the way platforms count it">
+        <p>
+          Paste a line with emoji and watch both character numbers move.
+          “Great job” followed by two party emoji, “you did it”, a
+          thumbs-up with a skin tone and “well done!” reads as 41
+          characters with spaces and 33 without. Each party emoji adds two
+          characters and the thumbs-up with its skin tone adds four,
+          because this counter measures the text units your browser stores.
+          X also weights emoji as two, so the with-spaces figure is the one
+          to compare against its 280 limit — but a skin-tone or joined
+          emoji can cost more here than a single symbol suggests, so leave
+          yourself a small margin when you post at the edge.
+        </p>
+        <p>
+          Curly quotes and dashes count too. A short exchange with curly
+          quotation marks, an apostrophe and an ellipsis — “Hello,” she
+          said, and so on — comes to 45 characters with spaces and 38
+          without. Word processors swap straight quotes for curly ones as
+          you type, yet the count barely changes, because each mark still
+          takes one character. What does change the count is invisible
+          padding: double spaces after full stops, trailing spaces at line
+          ends, and blank lines all add characters with spaces while adding
+          no words at all.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="which-number-heading" heading="Choose with spaces or without spaces">
+        <p>
+          Reach for characters with spaces whenever a platform, a form or a
+          search result sets the ceiling. X, LinkedIn, Instagram, YouTube
+          and TikTok all count the spaces between your words, so a bio that
+          fits without spaces can still overflow with them. The limit bars
+          above use the with-spaces number for exactly that reason, and the{' '}
+          <a href={hrefFor('guide-character-limits', 'character-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            character limits guide
+          </a>{' '}
+          lists each ceiling beside the field it belongs to.
+        </p>
+        <p>
+          Use characters without spaces when a brief asks for it by name —
+          some translation, abstract and application forms do — or when you
+          compare two drafts and want the padding stripped out of the
+          comparison. If a form gives you a limit and says nothing about
+          spaces, assume spaces count and draft to the stricter number.
+          You can always spend spare characters at the end; you cannot
+          publish the ones a platform refuses. When words matter more than
+          characters, switch back to the{' '}
+          <a href={hrefFor('home', 'character-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            word counter
+          </a>{' '}
+          and watch both counts together.
+        </p>
+        <p>
+          Meta titles and descriptions sit outside both rules. Google sets
+          no fixed character limit for either; it trims what it shows to
+          fit the screen, so roughly 60 characters of title and 160 of
+          description is a display guide, not a wall. Draft to those
+          figures, put the words that matter first, and accept that a
+          longer title still exists on your page even when search results
+          cut it short. Fix the capitalisation of that title in the{' '}
+          <a href={hrefFor('case-converter', 'character-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            case converter
+          </a>{' '}
+          before you measure it a second time.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['character-counter']}
         heading="Frequently asked questions about the character counter"
       />
 
-      <RelatedLinks current="character-counter" />
+      <Sources
+        verified={true}
+        items={[
+          { label: "X developer docs — counting characters, 280 weighted, emoji/CJK count 2, links count 23", href: "https://developer.x.com/en/docs/counting-characters" },
+          { label: "Instagram Help — bio of up to 150 characters", href: "https://help.instagram.com/728994388226960" },
+          { label: "LinkedIn Help — posts up to 3,000 characters", href: "https://www.linkedin.com/help/linkedin/answer/a525301/sharing-articles-or-links?lang=en" },
+          { label: "Character examples — tested against this site's counter on 14 December 2026" },
+        ]}
+      />
+
     </>
   );
 }

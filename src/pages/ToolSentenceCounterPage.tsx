@@ -1,7 +1,7 @@
 import { PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
-import RelatedLinks from '../components/RelatedLinks';
 import Faq from '../components/Faq';
+import Sources from '../components/Sources';
 import GuideSection from '../components/GuideSection';
 import SentenceCounterTool from '../components/SentenceCounterTool';
 import { hrefFor } from '../components/Header';
@@ -113,6 +113,62 @@ export default function ToolSentenceCounterPage() {
         </p>
       </GuideSection>
 
+      
+      <GuideSection id="false-ends-heading" heading="Spot the full stops that are not sentence ends">
+        <p>
+          This counter splits on every full stop, exclamation mark and
+          question mark, so punctuation inside a sentence can inflate your
+          count. “Mr. Smith and Dr. Jones met at 3.30 p.m. in Washington,
+          D.C.” is one sentence to a reader and seven to the counter,
+          because each abbreviation and the decimal point look like an
+          ending. A price does the same work: one sentence about a rise of
+          3.5 percent counts as two. Web and email addresses add their own
+          dots, so a line asking you to visit a site or email an address
+          can count as three sentences before you write a second thought.
+        </p>
+        <p>
+          You still get a useful edit from a count like that, as long as
+          you read it as a ceiling. If your text carries many titles,
+          decimals or links, your true sentence count sits below the
+          number shown and your true average sentence length sits above
+          it. Compare drafts with the same habits and the trend stays
+          honest: split a long sentence and the average falls, join two
+          short ones and it rises. For a clean check, paste a passage
+          without abbreviations and read the breakdown line by line.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="rhythm-heading" heading="Shape the rhythm, not just the average">
+        <p>
+          Read your breakdown from longest to shortest and ask what each
+          long sentence carries. A long sentence that stacks conditions,
+          exceptions and a conclusion asks your reader to hold too much at
+          once; split it where the subject changes. A long sentence that
+          lists three parallel items often reads fine, because the pattern
+          carries the reader. Length alone never convicts a sentence —
+          the breakdown simply shows you where to look first.
+        </p>
+        <p>
+          Then check the short end. A run of five-word sentences can feel
+          clipped in an essay and perfect in instructions, where each step
+          deserves its own line. Dialogue, headings and captions pull the
+          average down without telling you anything about your prose, so
+          paste body text on its own when you judge an essay or article.
+          Pair the sentence view with the{' '}
+          <a href={hrefFor('tool-paragraph-counter', 'tool-sentence-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            paragraph counter
+          </a>{' '}
+          to see whether short sentences also mean short paragraphs, and
+          with the{' '}
+          <a href={hrefFor('home', 'tool-sentence-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            word counter
+          </a>{' '}
+          for the readability scores those sentence lengths produce. Text
+          with no ending mark at all still counts as one sentence here, so
+          a heading pasted alone never reads as zero.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['tool-sentence-counter']}
         heading="Frequently asked questions about the sentence counter"
@@ -136,7 +192,13 @@ export default function ToolSentenceCounterPage() {
         explains what counts as a word.
       </p>
 
-      <RelatedLinks current="tool-sentence-counter" />
+      <Sources
+        verified={true}
+        items={[
+          { label: "Sentence-splitting examples — tested against this site's counter on 14 December 2026" },
+        ]}
+      />
+
     </>
   );
 }

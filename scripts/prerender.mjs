@@ -28,6 +28,28 @@ function escapeHtml(value) {
     .replaceAll('"', '&quot;');
 }
 
+const TOOL_ROUTES = new Set([
+  'home',
+  'character-counter',
+  'case-converter',
+  'tool-words-to-pages',
+  'tool-sentence-counter',
+  'tool-paragraph-counter',
+  'tool-reading-time',
+  'tool-word-frequency',
+]);
+
+function webPageJsonLd(meta, canonical) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: meta.title,
+    url: canonical,
+    description: meta.description,
+    isPartOf: { '@type': 'WebSite', name: 'JustWordCount', url: `${SITE_URL}/` },
+  };
+}
+
 function webAppJsonLd(meta, canonical) {
   return {
     '@context': 'https://schema.org',
@@ -108,7 +130,8 @@ function buildHead(meta) {
   const canonical = `${SITE_URL}/${meta.path}`;
   const ogImage = `${SITE_URL}/og-image.png`;
   const ogImageAlt = 'JustWordCount — free word counter, character counter and case converter';
-  const schemas = [webAppJsonLd(meta, canonical)];
+  const schemas = [webPageJsonLd(meta, canonical)];
+  if (TOOL_ROUTES.has(meta.route)) schemas.push(webAppJsonLd(meta, canonical));
   if (meta.route === 'home') schemas.push(organizationJsonLd());
   const breadcrumb = breadcrumbJsonLd(meta);
   if (breadcrumb) schemas.push(breadcrumb);
@@ -130,8 +153,8 @@ function buildHead(meta) {
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:image" content="${ogImage}" />
-    <meta property="og:image:width" content="2240" />
-    <meta property="og:image:height" content="1120" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />

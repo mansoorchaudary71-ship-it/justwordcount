@@ -1,10 +1,13 @@
 import { PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
 import Faq from '../components/Faq';
-import RelatedLinks from '../components/RelatedLinks';
 import GuideSection from '../components/GuideSection';
+import Sources from '../components/Sources';
 import WordCounterTool from '../components/WordCounterTool';
 import { hrefFor } from '../components/Header';
+
+const linkClass =
+  'font-medium text-royal hover:text-navy hover:underline';
 
 export default function GuideNovelPage() {
   const meta = PAGES['guide-novel-word-count'];
@@ -14,191 +17,200 @@ export default function GuideNovelPage() {
 
       <div className="mt-6">
         <WordCounterTool
-          limitsHeading="Character limits for writers"
-          densityHeading="Keyword density in your manuscript"
+          limitsHeading="Character limits for a book blurb"
+          densityHeading="Repeated words in your manuscript"
         />
       </div>
 
-      <GuideSection id="novel-heading" heading="Typical novel lengths by type">
+      <GuideSection id="definition-heading" heading="The formal line: a novel starts at 40,000 words">
         <p>
-          These are the ranges publishers and writing guides most often
-          publish. They are conventions, not rules — a great book can be
-          shorter or longer — but if you are aiming at a publisher, landing
-          inside the range for your type makes the book an easier sell:
+          You need two different answers, and mixing them causes most
+          confusion. The Hugo Award categories draw formal lines:
+          short story under 7,500 words, novelette from 7,500, novella
+          from 17,500, and novel from 40,000. A publisher, contest or
+          course can set a different submission range, so you follow the
+          rules of the place you send the work.
         </p>
         <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-line bg-peri-soft/60">
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Type
-                </th>
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Typical words
-                </th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Form</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Hugo category</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {[
-                ['Picture book', '500–1,000'],
-                ['Middle grade', '20,000–55,000'],
-                ['Young adult', '50,000–80,000'],
-                ['Novella', '20,000–50,000'],
-                ['General / literary fiction', '70,000–100,000'],
-                ['Mystery / thriller', '70,000–90,000'],
-                ['Romance', '70,000–100,000'],
-                ['Science fiction & fantasy', '90,000–120,000'],
-                ['Epic / saga', '120,000+'],
-              ].map(([type, words]) => (
-                <tr key={type}>
-                  <td className="px-4 py-3">{type}</td>
-                  <td className="px-4 py-3 font-semibold text-ink">{words}</td>
+                ['Short story', 'Under 7,500 words'],
+                ['Novelette', '7,500 to under 17,500 words'],
+                ['Novella', '17,500 to under 40,000 words'],
+                ['Novel', '40,000 words or more'],
+              ].map(([form, range]) => (
+                <tr key={form}>
+                  <td className="px-4 py-3 font-semibold text-ink">{form}</td>
+                  <td className="px-4 py-3">{range}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </GuideSection>
+
+      <GuideSection id="genre-heading" heading="Planning ranges by genre and age group">
+        <p>
+          Boston Public Library publishes manuscript estimates and tells
+          you to double-check them with each publisher. Use its ranges
+          to choose a drafting target, not to declare a finished book
+          invalid. A complete 62,000-word mystery can work even though
+          the table places mystery near 80,000; you simply know that
+          some editors may ask for more depth.
+        </p>
+        <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-line bg-peri-soft/60">
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Kind of book</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Planning range</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {[
+                ['Picture book', '500–700 words'],
+                ['Middle grade', '30,000–50,000 words'],
+                ['Young adult', '50,000–80,000 words'],
+                ['General novel', '50,000–110,000 words'],
+                ['Romance', '65,000–80,000 words'],
+                ['Literary fiction', '80,000–100,000 words'],
+                ['Fantasy', '90,000–100,000 words'],
+                ['Science fiction', '90,000–125,000 words'],
+                ['Historical fiction', '100,000–150,000 words'],
+              ].map(([kind, range]) => (
+                <tr key={kind}>
+                  <td className="px-4 py-3">{kind}</td>
+                  <td className="px-4 py-3 font-semibold text-ink">{range}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p>
-          First novels do best at 70,000–100,000 words in most genres.
-          Very long debuts are a harder sell: they cost more to print and
-          edit, and they ask a new reader to commit more time to an unknown
-          author. The 50,000-word NaNoWriMo target is a short novel — a
-          fine first draft, usually grown in revision.
+          Count a chapter or a whole draft in the{' '}
+          <a href={hrefFor('home', 'guide-novel-word-count')} className={linkClass}>
+            word counter
+          </a>{' '}
+          before you judge it. Paste text in sections when your file runs
+          long, add the section totals, and keep a running record by
+          chapter so revision cuts show up immediately.
         </p>
       </GuideSection>
 
-      <GuideSection id="short-heading" heading="Short stories, novelettes and flash fiction">
+      <GuideSection id="worked-example-heading" heading="Worked example: plan an 80,000-word draft">
         <p>
-          Shorter forms have their own ranges, and the lines between them
-          are the ones magazines and contests actually use:
+          Pick 80,000 words as a test target. Twenty chapters give you a
+          4,000-word chapter average. A 1,000-word daily habit gives you
+          80 writing days, while 500 words a day stretches drafting to
+          160 writing days. At 250 words per double-spaced manuscript
+          page, the finished draft runs about 320 manuscript pages.
         </p>
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
-            <strong>Flash fiction:</strong> under 1,000 words — one scene,
-            one idea.
-          </li>
-          <li>
-            <strong>Short story:</strong> 1,000–7,500 words. Most literary
-            magazines want stories under 5,000 words, so check the
-            magazine&apos;s limit before you submit.
-          </li>
-          <li>
-            <strong>Novelette:</strong> 7,500–17,500 words — too long for
-            most magazines, too short to sell on its own.
-          </li>
-          <li>
-            <strong>Novella:</strong> 20,000–50,000 words — a short novel
-            with one main thread and few subplots.
-          </li>
-        </ul>
         <p>
-          The gap between 17,500 and 20,000 words is the awkward middle:
-          too long for a short-story market, too short for a novella
-          market. If your story lands there, it usually wants either
-          cutting or growing.
+          Now test a shortfall. Your outline holds 14 chapters at the
+          same 4,000-word average, so you project 56,000 words. You need
+          six more average chapters, a deeper subplot, or a lower target
+          that still fits your genre. The{' '}
+          <a href={hrefFor('guide-write-1000-words', 'guide-novel-word-count')} className={linkClass}>
+            guide to writing 1,000 words
+          </a>{' '}
+          turns that daily habit into session time, and the{' '}
+          <a href={hrefFor('guide-words-per-page', 'guide-novel-word-count')} className={linkClass}>
+            words-per-page guide
+          </a>{' '}
+          explains the manuscript-page sum.
         </p>
       </GuideSection>
 
-      <GuideSection id="paragraph-heading" heading="How many words in a paragraph?">
+      <GuideSection id="paragraph-chapter-heading" heading="Paragraphs and chapters inside the total">
         <p>
-          Typically 100–200 words, or about 3–8 sentences. There is no
-          rule: a paragraph is one idea, and it ends when the idea ends.
-          A single-sentence paragraph is fine for emphasis, and a
-          300-word paragraph is fine when the idea needs it. Online
-          writing runs shorter: short blocks read better on a screen, so
-          blog posts often use paragraphs of 50–100 words. Count the
-          paragraphs in your draft with the{' '}
-          <a
-            href={hrefFor('tool-paragraph-counter', 'guide-novel-word-count')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
+          Treat paragraph length as a pacing choice. Short paragraphs
+          speed a scene and suit dialogue; longer paragraphs slow the
+          reader and hold reflection or description. Check the shape of
+          a chapter with the{' '}
+          <a href={hrefFor('tool-paragraph-counter', 'guide-novel-word-count')} className={linkClass}>
             paragraph counter
           </a>
-          .
+          , then read the pages aloud before you force every block to
+          one size.
+        </p>
+        <p>
+          Chapter averages work the same way. A thriller can use brief
+          chapters to raise pace, while a historical novel can sustain
+          longer chapters around a journey or a battle. You judge the
+          pattern across the book, not one chapter in isolation.
         </p>
       </GuideSection>
 
-      <GuideSection id="book-heading" heading="How many words in a book?">
-        <p>
-          It depends on the book. A novel is 70,000–120,000 words, but a
-          non-fiction book can be anything from 30,000 words for a short
-          practical guide to 150,000 for a history or biography. A
-          children&apos;s picture book is 500–1,000 words; a poetry
-          collection is counted in pages, not words. “How many words in a
-          book” has no single answer — the type of book is the answer.
-          Paste your draft into the counter above to see where yours
-          stands, and check the table for the range your type usually
-          lands in.
-        </p>
+      <GuideSection id="mistakes-heading" heading="Length mistakes to avoid">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>You pad a complete novella.</strong> A tight
+            32,000-word story gains nothing from 10,000 words of repeated
+            travel or backstory; sell or submit it as the form it is.
+          </li>
+          <li>
+            <strong>You copy an epic target for a debut.</strong> A long
+            target raises your drafting and revision load, so justify
+            every subplot before you aim beyond your genre range.
+          </li>
+          <li>
+            <strong>You count only polished chapters.</strong> Notes,
+            deleted scenes and duplicate drafts inflate your sense of
+            progress. Count the manuscript file you would actually send.
+          </li>
+          <li>
+            <strong>You ignore the submission page.</strong> A publisher
+            range beats a general table every time, so check it before
+            you restructure a finished draft.
+          </li>
+        </ul>
       </GuideSection>
 
-      <GuideSection id="how-long-heading" heading="How long does it take to write a novel?">
+      <GuideSection id="over-under-heading" heading="Bring an overlong or short draft into range">
         <p>
-          A novel is written in days, not in one sitting. At 1,000 words
-          a day, an 80,000-word novel takes about 80 days of drafting;
-          at 500 words a day, about 160 days. Those are drafting days —
-          revision, editing and the days when nothing gets written are on
-          top. A first draft written in three to six months is a normal
-          pace, and a year is not slow.
+          Cut structure first when you run over. Merge two characters
+          who perform one job, remove a subplot that leaves the ending
+          unchanged, and start scenes later. Recount after each removal;
+          deleting one average 4,000-word chapter from an 88,000-word
+          draft brings you to 84,000 without touching your voice.
         </p>
         <p>
-          The arithmetic is simple, but the habit is the hard part: the
-          same 1,000 words a day that finishes a novel in under three
-          months is also easy to skip for a week. The{' '}
-          <a
-            href={hrefFor('guide-write-1000-words', 'guide-novel-word-count')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
-            how long to write 1,000 words guide
-          </a>{' '}
-          breaks down where the time actually goes — typing is the fast
-          part; thinking and revising are what take the hours.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="daily-heading" heading="How many words a day? Daily targets that work">
-        <p>
-          The most useful target is one you can hit on a bad day as well
-          as a good one. NaNoWriMo writers aim for about 1,667 words a
-          day to reach 50,000 in a month — a hard pace, and most writers
-          outside November aim lower. At 500 words a day, an 80,000-word
-          novel takes about 160 days; at 250 words a day, about 320 days.
-          Both are real novels, finished by writers who showed up.
-        </p>
-        <p>
-          A daily target works best when it is counted, not guessed:
-          paste the day&apos;s writing into the counter above and the
-          number is exact. And a missed day is not a failed target — the
-          count that matters is the total, and a writer who writes 500
-          words on four days a week finishes the same novel as one who
-          writes 1,000 on two.
+          Expand causes and consequences when you run under. Give your
+          protagonist a harder choice, let an early decision damage a
+          later plan, or add a subplot that collides with the main
+          goal. Avoid long explanations that pause the story. If the
+          book still completes below range, rename the target and polish
+          it as a novella rather than stretching thin material.
         </p>
       </GuideSection>
 
       <Faq
         items={PAGE_FAQS['guide-novel-word-count']}
-        heading="Frequently asked questions about novel word counts"
+        heading="Questions about fiction length"
       />
 
-      <p className="mt-8 text-sm leading-relaxed text-body">
-        Working out the length of something shorter? See{' '}
-        <a
-          href={hrefFor('guide-words-per-page', 'guide-novel-word-count')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          how many words fit on a page
-        </a>{' '}
-        or{' '}
-        <a
-          href={hrefFor('guide-essay-word-count', 'guide-novel-word-count')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          how to count words for an essay
-        </a>
-        .
-      </p>
-
-      <RelatedLinks current="guide-novel-word-count" />
+      <Sources
+        verified
+        items={[
+          {
+            label:
+              'Hugo Award categories — novel 40,000+, novella 17,500–40,000, novelette 7,500–17,500, short story under 7,500 words',
+            href: 'https://www.thehugoawards.org/hugo-categories/',
+          },
+          {
+            label:
+              'Boston Public Library manuscript word-count guide — genre and age-group planning estimates; check each publisher',
+            href: 'https://guides.bpl.org/WritingFiction/publishing',
+          },
+        ]}
+      />
     </>
   );
 }

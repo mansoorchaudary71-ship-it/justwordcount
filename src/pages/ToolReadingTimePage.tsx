@@ -1,7 +1,7 @@
 import { HOWTO_STEPS, PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
-import RelatedLinks from '../components/RelatedLinks';
 import Faq from '../components/Faq';
+import Sources from '../components/Sources';
 import GuideSection from '../components/GuideSection';
 import ReadingTimeTool from '../components/ReadingTimeTool';
 import Reveal from '../components/Reveal';
@@ -143,6 +143,64 @@ export default function ToolReadingTimePage() {
         </p>
       </GuideSection>
 
+      
+      <GuideSection id="worked-numbers-heading" heading="Work the numbers before you commit">
+        <p>
+          The arithmetic stays simple enough to check in your head: divide
+          your words by your speed. At the average 238 words per minute,
+          238 words take one minute and 476 words take two. A 1,000-word
+          article takes about 4 minutes 12 seconds to read silently and
+          about 6 minutes 40 seconds to speak at 150 words per minute. A
+          10,000-word report takes about 42 minutes to read and about
+          1 hour 7 minutes to present aloud — a gap that decides whether
+          you send the report ahead or walk through it live. A 750-word
+          speech script runs about five minutes at speaking pace, which is
+          why five-minute slots and 750-word scripts travel together.
+        </p>
+        <p>
+          Plan with the slower number whenever other people set the clock.
+          A slot that must end on time needs your speaking time plus
+          pauses, slide changes and questions, none of which a word count
+          sees. A reading list that must finish before a class needs the
+          silent figure plus note-taking. Give yourself the margin in
+          advance and the estimate serves you; treat it as a promise and
+          the first interruption breaks it.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="speed-source-heading" heading="Know where 238 and 150 come from">
+        <p>
+          The 238 figure comes from research, not habit. Marc Brysbaert
+          pooled 190 studies of adult silent reading in English and found
+          an average of 238 words per minute for non-fiction and 260 for
+          fiction, with most adults between 175 and 300. Reading aloud in
+          the same review averaged 183 words per minute. Those readers
+          read for understanding, so dense technical text, a second
+          language or careful study will pull your own rate below the
+          average — pick the slow preset or type your measured speed when
+          that describes your text.
+        </p>
+        <p>
+          Speaking uses 150 words per minute as a planning figure.
+          Toastmasters guidance treats 150 as the typical number of words
+          spoken in a minute and puts a clear presentation pace in the
+          120 to 160 range, so this calculator sits at the brisk end of
+          comfortable. Rehearse once with a timer, divide your words by
+          your minutes, and enter that speed as a custom rate for every
+          later draft. Count the script first in the{' '}
+          <a href={hrefFor('home', 'tool-reading-time')} className="font-medium text-royal hover:text-navy hover:underline">
+            word counter
+          </a>
+          , then bring the number here, or paste the text and let this
+          page count it. Shorter sentences are easier to deliver without
+          running out of breath, so run a long script through the{' '}
+          <a href={hrefFor('tool-sentence-counter', 'tool-reading-time')} className="font-medium text-royal hover:text-navy hover:underline">
+            sentence counter
+          </a>{' '}
+          before you rehearse it.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['tool-reading-time']}
         heading="Frequently asked questions about the reading-time calculator"
@@ -166,7 +224,14 @@ export default function ToolReadingTimePage() {
         turns word counts into pages.
       </p>
 
-      <RelatedLinks current="tool-reading-time" />
+      <Sources
+        verified={true}
+        items={[
+          { label: "Brysbaert (2019), reading rate meta-analysis — 238 wpm non-fiction, 260 fiction, 183 aloud", href: "https://www.sciencedirect.com/science/article/abs/pii/S0749596X19300786" },
+          { label: "Toastmasters — 150 typical words spoken per minute", href: "https://www.toastmasters.org/magazine/magazine-issues/2023/june/time-to-toast" },
+        ]}
+      />
+
     </>
   );
 }

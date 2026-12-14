@@ -1,10 +1,13 @@
 import { PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
 import Faq from '../components/Faq';
-import RelatedLinks from '../components/RelatedLinks';
 import GuideSection from '../components/GuideSection';
+import Sources from '../components/Sources';
 import WordsToPagesTool from '../components/WordsToPagesTool';
 import { hrefFor } from '../components/Header';
+
+const linkClass =
+  'font-medium text-royal hover:text-navy hover:underline';
 
 export default function GuideWordsPerPage() {
   const meta = PAGES['guide-words-per-page'];
@@ -16,34 +19,68 @@ export default function GuideWordsPerPage() {
         <WordsToPagesTool />
       </div>
 
-      <GuideSection id="common-heading" heading="Common word counts in pages">
+      <GuideSection id="spacing-table-heading" heading="Words per page by line spacing">
         <p>
-          With the standard figures — 250 words per double-spaced page,
-          500 per single-spaced page — the counts people ask for most work
-          out like this:
+          Start with spacing, because spacing decides which estimate you
+          use. Double spacing leaves a blank line between text lines, so
+          you plan at 250 words per page. Single spacing packs roughly
+          twice as many lines onto the sheet, so you plan at 500. At
+          1.5 spacing, divide 500 by 1.5 and plan at about 333 words.
         </p>
         <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-line bg-peri-soft/60">
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Words
-                </th>
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Double-spaced
-                </th>
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Single-spaced
-                </th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Spacing</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Planning figure</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">1,000 words</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {[
-                ['250', '1 page', '½ page'],
+                ['Double-spaced', 'About 250 words', 'About 4 pages'],
+                ['1.5-spaced', 'About 333 words', 'About 3 pages'],
+                ['Single-spaced', 'About 500 words', 'About 2 pages'],
+              ].map(([spacing, figure, pages]) => (
+                <tr key={spacing}>
+                  <td className="px-4 py-3 font-semibold text-ink">{spacing}</td>
+                  <td className="px-4 py-3">{figure}</td>
+                  <td className="px-4 py-3">{pages}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Purdue OWL gives the academic setup behind the double-spaced
+          figure: standard 8.5 by 11 inch paper, double-spaced text, a
+          legible 12pt font such as Times New Roman, and 1-inch margins.
+          Change that setup and you change the page, even when every word
+          stays put.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="conversion-table-heading" heading="Convert common counts without a calculator">
+        <p>
+          Divide your word count by 250 for double-spaced pages or by 500
+          for single-spaced pages. Reverse the sum when a brief gives you
+          pages: multiply double-spaced pages by 250, or single-spaced
+          pages by 500, and you get the word target you need to plan.
+        </p>
+        <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-line bg-peri-soft/60">
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Words</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Double-spaced</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Single-spaced</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {[
                 ['500', '2 pages', '1 page'],
-                ['1,000', '4 pages', '2 pages'],
+                ['750', '3 pages', '1.5 pages'],
                 ['1,500', '6 pages', '3 pages'],
-                ['2,000', '8 pages', '4 pages'],
                 ['2,500', '10 pages', '5 pages'],
                 ['5,000', '20 pages', '10 pages'],
                 ['10,000', '40 pages', '20 pages'],
@@ -58,139 +95,119 @@ export default function GuideWordsPerPage() {
           </table>
         </div>
         <p>
-          Teachers and editors usually mean double-spaced pages when they
-          give a page count, because double spacing leaves room for
-          comments. If a brief says “5 pages” without saying which spacing,
-          ask — the word count doubles either way.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="changes-heading" heading="What changes the number?">
-        <p>
-          The 250/500 figures assume 12pt Times New Roman with 1-inch
-          margins on letter or A4 paper. Change any of those and the number
-          moves:
-        </p>
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
-            <strong>Font size:</strong> 11pt fits roughly 10% more words
-            per page than 12pt; 14pt fits roughly 15% fewer.
-          </li>
-          <li>
-            <strong>Font:</strong> a wide font like Verdana fits fewer
-            words than a narrow one like Times New Roman at the same size.
-          </li>
-          <li>
-            <strong>Margins:</strong> narrow margins fit more words;
-            wide margins fit fewer.
-          </li>
-          <li>
-            <strong>Paragraph spacing and headings:</strong> short
-            paragraphs, headings and blank lines all eat space without
-            adding words, so a page of dialogue or lists holds fewer words
-            than a page of solid prose.
-          </li>
-        </ul>
-        <p>
-          That is why the converter above lets you change the
-          words-per-page figure: if you know your formatting is different,
-          adjust it and the answer follows.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="which-heading" heading="Words or pages — which should you use?">
-        <p>
-          Word counts are the honest measure; page counts are a guess that
-          depends on formatting. That is why assignments, publishers and
-          magazines almost always give a word count, not a page count. If
-          you are given pages, convert them with the tool above — and if
-          you are given words, use the{' '}
-          <a
-            href={hrefFor('home', 'guide-words-per-page')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
-            free word counter
-          </a>{' '}
-          to check your text as you write.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="own-formatting-heading" heading="How to work out words per page for your own formatting">
-        <p>
-          The 250/500 figures assume one specific setup. If yours is
-          different, measure it instead of guessing: take one full page of
-          your document — a page of solid prose, not a page of headings
-          and lists — paste it into the{' '}
-          <a
-            href={hrefFor('home', 'guide-words-per-page')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
-            free word counter
-          </a>
-          , and read the word count. That is your words per page. Type
-          that number into the{' '}
-          <a
-            href={hrefFor('tool-words-to-pages', 'guide-words-per-page')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
+          Worked example: your brief asks for 6 double-spaced pages. You
+          multiply 6 by 250 and plan a 1,500-word draft. Your draft then
+          reaches 1,800 words, so the estimate puts you at 7.2 pages and
+          tells you to cut about 300 words before formatting surprises
+          you. Run the same sum in the{' '}
+          <a href={hrefFor('tool-words-to-pages', 'guide-words-per-page')} className={linkClass}>
             words-to-pages converter
           </a>{' '}
-          and every conversion from then on uses your formatting, not the
-          standard figures.
-        </p>
-        <p>
-          The number will move a little from page to page — dialogue,
-          lists and short paragraphs all hold fewer words than solid
-          prose — so measure two or three pages and take the middle
-          figure. For a manuscript, the honest answer is always a range,
-          not a single number.
+          when you want fractions handled for you.
         </p>
       </GuideSection>
 
-      <GuideSection id="double-spacing-heading" heading="Why teachers ask for double spacing">
+      <GuideSection id="measure-heading" heading="Measure your own page in two minutes">
         <p>
-          Double spacing is not about the words — it is about the marking.
-          A double-spaced page leaves a blank line between every line of
-          text, which is where a teacher writes comments and corrections.
-          That is why school and college essays are almost always
-          double-spaced, and why a page count without a spacing is
-          meaningless: the same essay is twice as many pages
-          double-spaced as single-spaced.
+          Your document may use a different font, narrower margins or
+          short paragraphs. Measure it instead of arguing with the
+          estimate. Copy one full page of ordinary prose, paste it into
+          the{' '}
+          <a href={hrefFor('home', 'guide-words-per-page')} className={linkClass}>
+            free word counter
+          </a>
+          , and write down the count. Repeat the check on another full
+          page, then enter the middle figure as your words per page in
+          the converter above.
         </p>
         <p>
-          It also makes long text easier to read on paper, because the eye
-          finds the next line faster when the lines are further apart.
-          Manuscripts sent to publishers are double-spaced for the same
-          reason — an editor needs room to mark the page. If a brief asks
-          for double spacing, do not single-space it to save paper: the
-          marker will notice, and the page count will be wrong.
+          Suppose your two pages hold 285 and 315 words. You plan at 300
+          words per page, so a 1,800-word section fills about 6 of your
+          pages, not the 7.2 pages predicted by the standard figure.
+          Keep that measured figure for the same template only; a new
+          font or margin setting needs a fresh measurement.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="mistakes-heading" heading="Mistakes that wreck a page estimate">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>You guess the spacing.</strong> A five-page brief
+            means about 1,250 words double-spaced or 2,500 single-spaced.
+            Ask before you write when the brief stays silent.
+          </li>
+          <li>
+            <strong>You count a title page as prose.</strong> Headings,
+            tables, captions and reference lists take room while adding
+            few body words, so your formatted total can exceed the sum.
+          </li>
+          <li>
+            <strong>You shrink the type.</strong> Smaller type and tight
+            margins hide length on screen, but a marker who set the
+            format can reject the trick and the page count still fails
+            the stated setup.
+          </li>
+          <li>
+            <strong>You treat dialogue like solid prose.</strong> Short
+            spoken lines break early and waste the rest of each line, so
+            fiction pages often hold fewer words than essay pages.
+          </li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection id="over-under-heading" heading="Fix a draft that runs over or under">
+        <p>
+          When you run over, cut whole repeated points before you squeeze
+          margins. Remove a paragraph that restates your introduction,
+          shorten block quotes, and turn a wordy list into prose only
+          when the brief allows that layout. Recheck the formatted file
+          after each cut, because one removed heading can pull text back
+          across a page break.
+        </p>
+        <p>
+          When you run under, add evidence, an example or a limitation
+          that your argument needs. Do not widen margins or enlarge type
+          beyond the required format to fake length. The{' '}
+          <a href={hrefFor('guide-essay-word-count', 'guide-words-per-page')} className={linkClass}>
+            essay word-count guide
+          </a>{' '}
+          helps you expand an assignment, while the{' '}
+          <a href={hrefFor('guide-novel-word-count', 'guide-words-per-page')} className={linkClass}>
+            novel word-count guide
+          </a>{' '}
+          places a manuscript chapter inside a book-length target. For a
+          job application, compare the page with the{' '}
+          <a href={hrefFor('guide-resume-word-count', 'guide-words-per-page')} className={linkClass}>
+            resume word-count guide
+          </a>
+          , where one readable page matters more than 500 exact words.
         </p>
       </GuideSection>
 
       <Faq
         items={PAGE_FAQS['guide-words-per-page']}
-        heading="Frequently asked questions about words per page"
+        heading="Questions about fitting words on a page"
       />
 
-      <p className="mt-8 text-sm leading-relaxed text-body">
-        Need the converter on its own? Use the{' '}
-        <a
-          href={hrefFor('tool-words-to-pages', 'guide-words-per-page')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          words-to-pages converter
-        </a>{' '}
-        — or check how long a piece takes to write in the{' '}
-        <a
-          href={hrefFor('guide-write-1000-words', 'guide-words-per-page')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          how long to write 1,000 words
-        </a>{' '}
-        guide.
-      </p>
-
-      <RelatedLinks current="guide-words-per-page" />
+      <Sources
+        verified
+        items={[
+          {
+            label:
+              'Purdue OWL, MLA general format — 8.5×11 paper, double spacing, legible 12pt font, 1-inch margins',
+            href: 'https://owl.purdue.edu/owl/research_and_citation/mla_style/mla_formatting_and_style_guide/mla_general_format.html',
+          },
+          {
+            label:
+              'Boston Public Library — standard manuscript formatting averages about 250 words per page',
+            href: 'https://guides.bpl.org/WritingFiction/publishing',
+          },
+          {
+            label:
+              'The 250/500 figures are planning conventions; measure your formatted page when a limit matters',
+          },
+        ]}
+      />
     </>
   );
 }

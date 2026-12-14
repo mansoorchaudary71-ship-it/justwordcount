@@ -2,10 +2,13 @@ import { HOWTO_STEPS, PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
 import Faq from '../components/Faq';
 import GuideSection from '../components/GuideSection';
-import RelatedLinks from '../components/RelatedLinks';
 import Reveal from '../components/Reveal';
+import Sources from '../components/Sources';
 import WordCounterTool from '../components/WordCounterTool';
 import { hrefFor } from '../components/Header';
+
+const linkClass =
+  'font-medium text-royal hover:text-navy hover:underline';
 
 export default function GuideResumePage() {
   const meta = PAGES['guide-resume-word-count'];
@@ -15,17 +18,14 @@ export default function GuideResumePage() {
 
       <div className="mt-6">
         <WordCounterTool
-          limitsHeading="Character limits for resumes and cover letters"
-          densityHeading="Keyword density in your resume"
+          limitsHeading="Character limits for application answers"
+          densityHeading="Repeated words in your application"
         />
       </div>
 
       <Reveal className="mt-12">
         <section aria-labelledby="how-to-use">
-          <h2
-            id="how-to-use"
-            className="text-2xl font-bold tracking-tight text-ink"
-          >
+          <h2 id="how-to-use" className="text-2xl font-bold tracking-tight text-ink">
             How to check your resume&apos;s word count
           </h2>
           <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
@@ -37,136 +37,171 @@ export default function GuideResumePage() {
               ))}
             </ol>
             <p>
-              The counter above counts the whole resume — bullets,
-              headings and all. That is fine for checking length,
-              because the page is what matters, not a strict number.
+              Count the formatted document as well as the pasted text.
+              Headings, dates and bullets consume page space, so a total
+              inside the range can still spill when margins or spacing
+              run large.
             </p>
           </div>
         </section>
       </Reveal>
 
-      <GuideSection id="one-page-heading" heading="How many words is a one-page resume?">
+      <GuideSection id="ranges-heading" heading="Resume and cover-letter ranges at a glance">
         <p>
-          Most one-page resumes run 400–600 words. That is the range
-          most hiring guides publish, and it follows from the page
-          itself: a single page with normal margins and a readable font
-          holds about that much text once headings, spacing and bullet
-          points are taken out. A resume much shorter than 400 words
-          can look thin; one much longer than 600 usually means the
-          font is too small or the margins are too tight.
+          CareerOneStop, sponsored by the US Department of Labor, tells
+          you to limit a resume to one or two pages and to keep a cover
+          letter normally to one page. The word ranges below translate
+          those page limits into planning figures; your formatted page
+          gives the final verdict.
         </p>
+        <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-line bg-peri-soft/60">
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Document</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Planning range</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Page guide</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {[
+                ['One-page resume', '400–600 words', 'One page'],
+                ['Two-page resume', '800–1,200 words', 'Two pages'],
+                ['Cover letter body', '250–400 words', 'One page'],
+              ].map(([doc, range, page]) => (
+                <tr key={doc}>
+                  <td className="px-4 py-3 font-semibold text-ink">{doc}</td>
+                  <td className="px-4 py-3">{range}</td>
+                  <td className="px-4 py-3">{page}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p>
-          The count is a check, not a target. No employer counts your
-          words — they skim the page in seconds and decide whether to
-          read on. If your resume is 500 words and fits one page with
-          room to breathe, it is the right length. If it is 500 words
-          and spills onto a second page, the fix is layout, not
-          cutting: widen the margins back, or drop a line of spacing.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="cover-letter-heading" heading="How many words in a cover letter?">
-        <p>
-          Usually 250–400 words — about half a page to a full page, in
-          three or four paragraphs. Shorter than 200 words can look
-          thin, as if there was nothing to say; longer than 400 starts
-          to repeat the resume, and a hiring manager will stop reading.
-          One page is the hard limit for a cover letter — never more.
-        </p>
-        <p>
-          The shape matters more than the exact number. Open with the
-          role and one line on why you fit it, use the middle
-          paragraphs for two or three concrete examples, and close with
-          the next step. A cover letter that does that in 300 words
-          beats one that wanders to 450. Paste the letter into the
-          counter above — without the address block, which is not part
-          of the cover letter word count — and compare with the range.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="one-page-rule-heading" heading="The one-page rule — and when two pages are fine">
-        <p>
-          One page is the standard for most job seekers, and hiring
-          managers expect it. It forces the hard choices — the roles
-          that matter, the results that prove them — and it respects
-          the reader&apos;s time. For a first job, a career change or
-          anything under roughly ten years of experience, one page is
-          still the expectation.
-        </p>
-        <p>
-          Two pages is fine once you have the experience to fill it:
-          roughly ten years, a senior role, or a long list of relevant
-          work. Academics and researchers are the other exception —
-          their CVs run longer by convention. But two pages of padding
-          hurt more than one tight page helps: if the second page is
-          mostly old jobs and hobbies, cut it. When in doubt, one tight
-          page beats two loose ones.
+          Worked example: your resume counts 720 words and spills onto a
+          second page with three lines. You cut 140 words of repeated
+          duties and land at 580 words, inside the one-page range, with
+          room for headings. You keep the stronger results and lose
+          nothing an employer needs.
         </p>
       </GuideSection>
 
-      <GuideSection id="cut-heading" heading="What to cut when your resume runs long">
+      <GuideSection id="one-or-two-heading" heading="Choose one page or two by evidence, not habit">
         <p>
-          Start with filler, not achievements. Cut repeated points
-          first — the same skill claimed in three bullets is one claim
-          said three times. Then cut old jobs: anything more than ten
-          years back can usually shrink to one line, or go entirely.
-          Hobbies and “references available on request” are the next to
-          go; the first wastes space and the second is assumed.
+          Choose one page when recent relevant proof fits at a readable
+          size. Choose two when a second page holds recent results that
+          match the posting, not old duties you keep from loyalty.
+          CareerOneStop allows one or two pages, so you defend the choice
+          with relevance rather than a years-of-service rule.
         </p>
         <p>
-          Then tighten what is left. Replace wordy phrases with plain
-          ones — “responsible for the management of” is just “managed”
-          — and let numbers do the work: “cut costs 20%” says more in
-          four words than a sentence of adjectives. Check your resume
-          word count again after each pass with the{' '}
-          <a
-            href={hrefFor('home', 'guide-resume-word-count')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
+          Test the second page line by line. Delete any bullet that
+          repeats a skill already proved on page one, then see whether
+          the remaining material still earns its space. A short second
+          page with strong recent work beats a cramped single page that
+          hides your best evidence in tiny type.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="cover-letter-heading" heading="Shape a cover letter inside 250–400 words">
+        <p>
+          Open with the role and your strongest match. Use the middle
+          for two concrete examples that your resume lists but cannot
+          explain. Close with the next step you want. CareerOneStop
+          tells you to customise the letter for each position and avoid
+          repeating resume information, so every paragraph should add a
+          reason, a result or a connection to the employer.
+        </p>
+        <p>
+          Count the body against 250–400 words, then check the full page
+          with addresses and sign-off included. A 390-word body can
+          still overflow when spacing runs loose, while a 260-word body
+          can look thin when it names no result. Fix the argument first
+          and the layout second.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="mistakes-heading" heading="Application-length mistakes">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>You shrink type to save a page.</strong> Tiny type
+            and narrow margins signal padding; cut weak bullets and keep
+            the document readable instead.
+          </li>
+          <li>
+            <strong>You list duties without results.</strong> Replace
+            “responsible for reports” with the report, audience and
+            outcome, and you often save words while adding proof.
+          </li>
+          <li>
+            <strong>You copy posting keywords you cannot defend.</strong>
+            Match truthful terms from the posting, because an interviewer
+            can test any skill you claim.
+          </li>
+          <li>
+            <strong>You repeat the resume in the letter.</strong> Use the
+            letter for fit and examples; leave the full chronology to
+            the resume.
+          </li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection id="cut-expand-heading" heading="Cut a long application or strengthen a short one">
+        <p>
+          Cut in passes. Remove repeated claims first, then old roles
+          that do not support the target job, then filler phrases.
+          Recount in the{' '}
+          <a href={hrefFor('home', 'guide-resume-word-count')} className={linkClass}>
             word counter
-          </a>
-          , and compare the page length with the{' '}
-          <a
-            href={hrefFor('guide-words-per-page', 'guide-resume-word-count')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
+          </a>{' '}
+          after each pass and inspect the formatted page before you cut
+          evidence you need. The{' '}
+          <a href={hrefFor('tool-word-frequency', 'guide-resume-word-count')} className={linkClass}>
+            word frequency counter
+          </a>{' '}
+          exposes crutch words you repeat across bullets.
+        </p>
+        <p>
+          Strengthen a short application with scope and outcomes: team
+          size, budget, volume, time saved or error reduced, where you
+          can state the figure truthfully. Compare page fit with the{' '}
+          <a href={hrefFor('guide-words-per-page', 'guide-resume-word-count')} className={linkClass}>
             words-per-page guide
           </a>
-          . The same cutting habit helps an essay too — the{' '}
-          <a
-            href={hrefFor('guide-essay-word-count', 'guide-resume-word-count')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
+          , and borrow the trimming discipline from the{' '}
+          <a href={hrefFor('guide-essay-word-count', 'guide-resume-word-count')} className={linkClass}>
             essay word-count guide
           </a>{' '}
-          covers it in the same way.
+          when a posting sets a strict answer limit. A tight application
+          respects the reader and keeps your strongest proof visible.
         </p>
       </GuideSection>
 
       <Faq
         items={PAGE_FAQS['guide-resume-word-count']}
-        heading="Frequently asked questions about resume word counts"
+        heading="Questions about application length"
       />
 
-      <p className="mt-8 text-sm leading-relaxed text-body">
-        Checking something else? The{' '}
-        <a
-          href={hrefFor('home', 'guide-resume-word-count')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          word counter
-        </a>{' '}
-        counts words and characters for any text, and the{' '}
-        <a
-          href={hrefFor('guide-essay-word-count', 'guide-resume-word-count')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          essay word-count guide
-        </a>{' '}
-        explains what counts as a word.
-      </p>
-
-      <RelatedLinks current="guide-resume-word-count" />
+      <Sources
+        verified
+        items={[
+          {
+            label:
+              'CareerOneStop — limit your resume to one or two pages and keep it brief',
+            href: 'https://cloudfront.careeronestop.org/JusticeImpacted/FindAJob/PrepareYourResume/your-resume.aspx?frd=true',
+          },
+          {
+            label:
+              'CareerOneStop — cover letters normally one page, customised per position, without repeating the resume',
+            href: 'https://www.careeronestop.org/Veterans/JobSearch/ResumesAndApplications/cover-letters.aspx',
+          },
+          {
+            label:
+              'Word ranges are planning translations of the page guidance; judge the formatted page',
+          },
+        ]}
+      />
     </>
   );
 }

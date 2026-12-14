@@ -1,7 +1,7 @@
 import { HOWTO_STEPS, PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
-import RelatedLinks from '../components/RelatedLinks';
 import Faq from '../components/Faq';
+import Sources from '../components/Sources';
 import GuideSection from '../components/GuideSection';
 import WordsToPagesTool from '../components/WordsToPagesTool';
 import { hrefFor } from '../components/Header';
@@ -131,6 +131,64 @@ export default function ToolWordsToPagesPage() {
         </p>
       </GuideSection>
 
+      
+      <GuideSection id="convention-heading" heading="Treat 250 and 500 as a convention">
+        <p>
+          Nobody measured your page. The 250-words double-spaced and
+          500-words single-spaced figures come from the typewriter era,
+          when a page of monospaced type held a predictable number of
+          characters, and word processors kept the rule because teachers
+          and editors already planned with it. At 12-point Times New Roman
+          with one-inch margins it still lands close enough to plan a
+          draft: 1,000 words make four double-spaced pages or two
+          single-spaced pages, and 2,500 words make ten double-spaced
+          pages.
+        </p>
+        <p>
+          Your formatting moves the real figure. A wider font, larger type
+          or broader margins fit fewer words; dialogue, headings, lists
+          and block quotes waste vertical space that prose fills. That is
+          why the converter lets you change the words-per-page figure:
+          type one full page in your own formatting, count it in the{' '}
+          <a href={hrefFor('home', 'tool-words-to-pages')} className="font-medium text-royal hover:text-navy hover:underline">
+            word counter
+          </a>
+          , and enter your measured figure here for every later estimate.
+          A measured 300 words per page turns a 10,000-word draft into
+          about 33 pages instead of 40, a difference worth knowing before
+          you promise a length.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="plan-heading" heading="Plan the draft from the page limit">
+        <p>
+          Work backwards when a brief sets pages. Four double-spaced pages
+          ask for roughly 1,000 words, so you can budget an introduction,
+          three body sections and a conclusion against that total before
+          you write a line. The reverse mode does this arithmetic for any
+          limit: enter the pages, keep the spacing honest, and read the
+          word target. Then check the target against the{' '}
+          <a href={hrefFor('guide-essay-word-count', 'tool-words-to-pages')} className="font-medium text-royal hover:text-navy hover:underline">
+            essay word-count guide
+          </a>{' '}
+          if the brief also names words, because the word limit usually
+          governs when the two disagree.
+        </p>
+        <p>
+          Fractions tell you how much room remains. A result of 4.9 pages
+          means your text nearly fills a fifth page, so a small cut can
+          pull it back to four; a result of 4.1 pages means a short spill
+          that a tighter introduction can absorb. The converter rounds
+          its display to one decimal place, so treat the last tenth as
+          guidance rather than a measurement. For the fuller table of
+          common conversions and the formatting behind them, read{' '}
+          <a href={hrefFor('guide-words-per-page', 'tool-words-to-pages')} className="font-medium text-royal hover:text-navy hover:underline">
+            how many words fit on a page
+          </a>
+          .
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['tool-words-to-pages']}
         heading="Frequently asked questions about the words-to-pages converter"
@@ -154,7 +212,13 @@ export default function ToolWordsToPagesPage() {
         .
       </p>
 
-      <RelatedLinks current="tool-words-to-pages" />
+      <Sources
+        verified={false}
+        items={[
+          { label: "250 double-spaced / 500 single-spaced words per page — a long-standing planning convention at 12pt Times New Roman with 1-inch margins, not a measurement; measure your own formatting for an exact figure" },
+        ]}
+      />
+
     </>
   );
 }

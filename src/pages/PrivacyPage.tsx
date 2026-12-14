@@ -1,5 +1,4 @@
 import { PAGES } from '../data/pages';
-import RelatedLinks from '../components/RelatedLinks';
 import { hrefFor } from '../components/Header';
 
 function PolicySection({
@@ -34,38 +33,39 @@ export default function PrivacyPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 10 December 2026.
+        Last updated: 14 December 2026.
       </p>
 
       <PolicySection id="collect-heading" heading="What we collect">
         <p>
-          Nothing about your text. The word counter, character counter and
-          case converter run entirely in your browser — the text you type or
-          paste never leaves your device and is never uploaded to a server or
-          shared by us. The word counter does save a copy of your text in
-          your own browser (auto-save), so reloading the page keeps your
-          draft; pressing Clear deletes that saved copy. No copy is ever
-          sent to us. There is no account, so there is no name, email or
-          password on file for tool users.
+          The tools run in your browser and the text you type or paste is
+          not uploaded to us. The word counter auto-saves your text and
+          your word goal in your own browser storage (localStorage), so
+          reloading the page can restore them. Pressing Clear deletes the
+          saved text; pressing Clear goal deletes the saved goal. Other
+          tools on the site do not save your text. There is no account,
+          so tool use creates no name, email or password record with us.
         </p>
         <p>
-          Files you upload (.txt or .docx) are read entirely in your browser
-          too — the file is never sent anywhere. The counter keeps only the
-          text it read, in your browser, as above.
+          Files you open in the word counter (.txt or .docx) are read in
+          your browser and the file is not sent to a server. Text read
+          from the file enters the counter, so the auto-save described
+          above then applies to that text.
         </p>
       </PolicySection>
 
       <PolicySection id="cookies-heading" heading="Cookies and tracking">
         <p>
-          This tool sets no cookies of its own and runs no analytics by
-          default. If analytics are ever added, this policy will be updated
-          first and will say so plainly.
+          The site code sets no cookies and loads no analytics or
+          advertising scripts. If that changes, this policy will be
+          updated and the date above will change with it.
         </p>
         <p>
-          The fonts on this site (Inter and Public Sans) are hosted here
-          on justwordcount.com — your browser downloads them from this
-          site, and no request goes to Google Fonts or any other font
-          service. No other third party is loaded by the tool pages.
+          The fonts on this site (Inter and Public Sans) are hosted on
+          justwordcount.com, so your browser downloads them from this
+          site rather than a font service. Loading any web page still
+          involves your browser requesting files from the site host;
+          this policy does not describe the host's own server records.
         </p>
       </PolicySection>
 
@@ -92,13 +92,10 @@ export default function PrivacyPage() {
 
       <PolicySection id="changes-heading" heading="Changes to this policy">
         <p>
-          If this policy changes, the “last updated” date above changes with
-          it. Because the tool collects nothing about your text, most changes
-          would only ever concern the contact email.
+          If this policy changes, the “last updated” date above changes
+          with it. Check this page when you want the current wording.
         </p>
       </PolicySection>
-
-      <RelatedLinks current="privacy" />
     </>
   );
 }

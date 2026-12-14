@@ -43,11 +43,12 @@ export default function Faq({
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
-                {isOpen && (
-                  <p className="px-5 pb-5 leading-relaxed text-body">
-                    {item.a}
-                  </p>
-                )}
+                <p
+                  hidden={!isOpen}
+                  className="px-5 pb-5 leading-relaxed text-body"
+                >
+                  {item.a}
+                </p>
               </div>
             );
           })}

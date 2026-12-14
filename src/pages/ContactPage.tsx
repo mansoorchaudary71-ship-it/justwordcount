@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { CONTACT_EMAIL, PAGES } from '../data/pages';
 import { buildMailto } from '../lib/contact';
-import RelatedLinks from '../components/RelatedLinks';
 
 const inputClass =
   'mt-1 w-full rounded-2xl border border-line bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-royal focus:ring-2 focus:ring-peri-soft';
@@ -162,14 +161,12 @@ export default function ContactPage() {
           question, just ask it plainly.
         </p>
         <p className="mt-2 text-sm leading-relaxed text-body">
-          Every message is read. If you leave an email address we reply
-          from {CONTACT_EMAIL}; if you don&apos;t, we can&apos;t answer
-          back, but the report still reaches us. Fixes and improvements
-          from your messages go into the next update of the site.
+          Include an email address if you want a reply; without one, we
+          cannot answer back. Sending the message is done by your own
+          email app, so keep a copy there if you need a record of what
+          you sent.
         </p>
       </div>
-
-      <RelatedLinks current="contact" />
     </>
   );
 }

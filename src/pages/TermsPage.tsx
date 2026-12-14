@@ -1,5 +1,4 @@
 import { PAGES } from '../data/pages';
-import RelatedLinks from '../components/RelatedLinks';
 import { hrefFor } from '../components/Header';
 
 function TermsSection({
@@ -34,23 +33,28 @@ export default function TermsPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 8 December 2026.
+        Last updated: 14 December 2026.
       </p>
 
       <TermsSection id="service-heading" heading="The service">
         <p>
-          JustWordCount provides free, client-side writing tools: a word
-          counter, a character counter and a case converter. The tools run in
-          your browser. There is no account, no subscription and no cost.
+          JustWordCount provides free writing tools and guides, including
+          word, character, sentence and paragraph counters, a case
+          converter, a words-to-pages converter, a reading-time calculator
+          and a word-frequency counter. The tools run in your browser.
+          There is no account and no subscription.
         </p>
       </TermsSection>
 
       <TermsSection id="asis-heading" heading="Provided as-is">
         <p>
-          The tools are provided “as is”, without any warranty. Counts follow
-          the rules stated on the site — a word is a run of characters
-          separated by spaces, hyphenated words count as one, numbers count
-          as words, and abbreviations such as “Mr.” count as sentence ends.
+          The tools are provided “as is”, without any warranty. Counts
+          follow the rules stated on the site — a word is a run of
+          characters with no whitespace in it, hyphenated words count as
+          one, numbers count as words, and abbreviations such as “Mr.”
+          count as sentence ends. The word counter auto-saves your text
+          and word goal in your own browser storage; Clear deletes the
+          saved text and Clear goal deletes the saved goal.
           Different counters and different markers count differently, so
           treat the numbers as a guide, not as a guarantee of how any
           institution will count your text.
@@ -97,8 +101,6 @@ export default function TermsPage() {
           .
         </p>
       </TermsSection>
-
-      <RelatedLinks current="terms" />
     </>
   );
 }

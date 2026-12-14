@@ -46,7 +46,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'character-counter/',
     title: 'Character Counter — Count Characters Online Free',
     description:
-      'Free character counter: count characters with and without spaces as you type. Check your text against X, LinkedIn, Instagram and meta limits.',
+      'Free character counter: count characters with and without spaces as you type, and check X, LinkedIn, Instagram and meta limits before you post anything.',
     h1: 'Character Counter',
     intro:
       'This free character counter counts characters with and without spaces as you type — plus words, sentences and paragraphs. Check your text against the character limits for X, LinkedIn, Instagram bios and captions, and meta titles and descriptions. Free, no sign-up, nothing uploaded.',
@@ -56,7 +56,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'case-converter/',
     title: 'Case Converter — Uppercase, Lowercase & Title Case',
     description:
-      'Free case converter: change text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words in one click. No sign-up, nothing stored.',
+      'Free case converter: change text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words in one click. No sign-up, and nothing is stored.',
     h1: 'Case Converter',
     intro:
       'This free case converter changes any text to UPPERCASE, lowercase, Title Case, Sentence case or Capitalized Words instantly. Paste your text, pick a case, copy the result. Free, no sign-up, nothing stored.',
@@ -69,7 +69,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'JustWordCount is a free, client-side word counter, character counter and case converter. No account, no uploads — your text never leaves your browser.',
     h1: 'About JustWordCount',
     intro:
-      'JustWordCount is a free set of writing tools — a word counter, a character counter and a case converter — built to be fast, private and free forever. No account, no uploads, no tracking.',
+      'JustWordCount is a free set of writing tools that run in your browser: word, character, sentence and paragraph counters, a case converter, and reading-time, word-frequency and words-to-pages tools. No account is needed, and your text is not uploaded.',
   },
   privacy: {
     route: 'privacy',
@@ -79,7 +79,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'JustWordCount privacy policy: your text never leaves your browser, no accounts, no cookies, no analytics. Read the short, plain policy.',
     h1: 'Privacy Policy',
     intro:
-      'Short version: we do not collect your text. Counting happens in your browser, nothing you type is uploaded or shared. The counter saves a copy only in your own browser, and Clear deletes it. The full policy is below.',
+      'Short version: counting happens in your browser and your text is not uploaded. The word counter saves your text and word goal only in your own browser; Clear deletes the saved text and Clear goal deletes the goal. The full policy is below.',
   },
   contact: {
     route: 'contact',
@@ -109,7 +109,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'How to count words for an essay: typical counts for short, standard and long essays, what counts as a word, IELTS minimums and how to hit your target.',
     h1: 'How to Count Words for an Essay',
     intro:
-      'Essays live or die by their word count — too short and the argument is thin, too long and marks can be lost. This guide explains how to count words for an essay: the typical counts, what actually counts as a word, the IELTS minimums, and how to check your essay with the free counter above.',
+      'Count your essay against the target in your brief, using the free counter on this page. For IELTS Writing, write at least 150 words for Task 1 and at least 250 words for Task 2. Below, you will find typical essay lengths, what counts as a word, and how to trim or expand a draft to fit.',
   },
   'guide-character-limits': {
     route: 'guide-character-limits',
@@ -119,7 +119,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'Character limits for X (280), LinkedIn (3,000), Instagram bio (150) and caption (2,200), YouTube, TikTok, Facebook and meta tags — with a live checker.',
     h1: 'Character Limits for X, LinkedIn, Instagram & More',
     intro:
-      'Every platform cuts you off at a different length. This guide lists the character limits for X, LinkedIn, Instagram, Facebook, YouTube, TikTok and Google meta tags — and the live checker below tells you where your text stands, as you type.',
+      'An X post allows 280 characters, a LinkedIn post 3,000, an Instagram bio 150 and a YouTube title 100. Paste your text into the checker on this page to see where it stands, then use the sourced table below for every platform limit, including which figures are official and which are only reported.',
   },
   'guide-words-per-page': {
     route: 'guide-words-per-page',
@@ -129,34 +129,34 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'How many words per page? About 250 per double-spaced page and 500 per single-spaced page (12pt Times New Roman, 1-inch margins). Use the live converter.',
     h1: 'How Many Words Per Page?',
     intro:
-      'The short answer to how many words per page: about 250 words fill one double-spaced page, and about 500 fill one single-spaced page — with 12pt Times New Roman and 1-inch margins. Use the live converter below for your exact count, then read on for the tables and what changes the number.',
+      'How many words per page? About 250 words fill a double-spaced page and about 500 fill a single-spaced page, using 12pt Times New Roman with 1-inch margins. Treat both figures as planning estimates, not measurements: font, spacing, headings and dialogue move the real total. Convert your count below, then check the tables.',
   },
   'guide-novel-word-count': {
     route: 'guide-novel-word-count',
     path: 'how-many-words-in-a-novel/',
     title: 'How Many Words in a Novel? Short Story & Book Counts',
     description:
-      'How many words in a novel? Most novels run 70,000–120,000 words, a novella 20,000–50,000, a short story 1,000–7,500 and a paragraph 100–200.',
+      'How many words in a novel? A novel starts at 40,000 words; most adult novels run 50,000–110,000. See genre, novella, short-story and chapter ranges below.',
     h1: 'How Many Words in a Novel?',
     intro:
-      'How many words in a novel? Most novels run 70,000–120,000 words, but the right length depends on the kind of book — a young-adult novel is not a fantasy epic. This guide gives the typical ranges publishers and writing guides use, for novels, novellas, short stories, paragraphs and books in general.',
+      'How many words in a novel? A novel starts at 40,000 words under the Hugo Award categories, while most adult novels run about 50,000–110,000 words. Genre moves the target: young-adult books usually sit lower, science fiction higher. Use the ranges below to place your draft, then count it in the tool.',
   },
   'guide-write-1000-words': {
     route: 'guide-write-1000-words',
     path: 'how-long-to-write-1000-words/',
     title: 'How Long to Write 1,000 Words? Time by Task & Calculator',
     description:
-      'How long to write 1,000 words? Roughly 30 minutes to 2 hours for most writers, depending on the task. See the time by task and a live calculator.',
+      'How long to write 1,000 words? Typing alone takes about 19 minutes at 52 wpm; drafting usually takes 40 minutes to 2 hours. See times by pace and task.',
     h1: 'How Long Does It Take to Write 1000 Words?',
     intro:
-      'How long does it take to write 1,000 words? For most writers, roughly 30 minutes to 2 hours — typing it out is the fast part; thinking, researching and revising are what take the time. This guide breaks it down by task, explains what slows writing down, and has a live calculator for any word count.',
+      'How long to write 1,000 words? Typing them takes about 19 minutes at the study average of 52 words per minute, but drafting usually takes 40 minutes to 2 hours once thinking and revising count. Your pace depends on the task. Pick a pace in the calculator, then plan your session.',
   },
   'tool-words-to-pages': {
     route: 'tool-words-to-pages',
     path: 'words-to-pages/',
-    title: 'Words to Pages Converter — Convert Words to Pages',
+    title: 'Words to Pages Converter — 500 & 1,000 Words to Pages',
     description:
-      'Free words-to-pages converter: turn any word count into pages, double- or single-spaced, at 250 or 500 words per page — or pages back into words.',
+      'Words to pages converter: how many pages is 500 words or 1,000 words? Convert words to pages double- or single-spaced, or pages back into words, free.',
     h1: 'Words to Pages Converter',
     intro:
       'This words-to-pages converter turns a word count into pages — or pages back into words. It uses the standard 250 words per double-spaced page and 500 per single-spaced page, and you can change the words-per-page figure if your formatting is different.',
@@ -196,7 +196,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'word-frequency-counter/',
     title: 'Word Frequency Counter — Most Common Words',
     description:
-      'Free word frequency counter: paste your text and see every word ranked by how often it appears, with counts and shares. No sign-up, nothing stored.',
+      'Free word frequency counter: paste your text and see every word ranked by how often it appears, with counts and shares. No sign-up, and nothing is stored.',
     h1: 'Word Frequency Counter',
     intro:
       'This free word frequency counter ranks every word in your text by how often it appears — with counts and shares, most common first. Paste an essay, an article or a story and spot the words you overuse. Free, no sign-up, nothing stored.',
@@ -206,10 +206,10 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'resume-word-count/',
     title: 'Resume Word Count — How Many Words in a Resume?',
     description:
-      'Resume word count: how many words in a resume and a cover letter, the one-page rule, and how to check your resume with a free word counter.',
+      'How many words in a resume? Most one-page resumes run 400–600 words and cover letters 250–400. Check yours free, then cut or expand to fit the page today.',
     h1: 'How Many Words in a Resume & Cover Letter?',
     intro:
-      'How many words in a resume? Most one-page resumes run 400–600 words, and most cover letters 250–400 — but no employer counts your words, the page is the real limit. This guide gives the typical ranges, the one-page rule, and how to check your resume with the free counter above.',
+      'Resume word count: most one-page resumes run about 400–600 words, and most cover letters about 250–400 words on one page. No employer sets a universal word count, so fit and relevance matter more than an exact total. Paste yours below, compare the range, then trim or expand.',
   },
 };
 
@@ -293,6 +293,18 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'Do quotes count in an essay word count?',
       a: 'Almost always yes, including long block quotes. Paste the full essay, quotes included, into the counter — and check whether your marker excludes the reference list and headings, because those rules vary.',
     },
+    {
+      q: 'How many words is a 1,000-word essay in pages?',
+      a: 'About four double-spaced pages or two single-spaced pages at the standard 250 and 500 words per page. Your formatting moves the real figure, so check the document itself when a page limit also applies.',
+    },
+    {
+      q: 'What if my essay is under the word count?',
+      a: 'Add substance before padding: an example, a counter-argument, or a paragraph that answers an objection. If you are far under, your argument is probably thin, so expand the weakest section rather than stretching every sentence.',
+    },
+    {
+      q: 'Does the word counter count headings and references?',
+      a: 'It counts everything you paste. If your brief excludes headings or the reference list, paste the body on its own for the official total, then paste the whole document to see the difference.',
+    },
   ],
   'guide-character-limits': [
     {
@@ -319,83 +331,131 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'How many characters can a Facebook post be?',
       a: '63,206 characters — far more than any other social platform. In practice Facebook shortens very long posts behind a "See more" link, so the first few lines still do the work.',
     },
+    {
+      q: 'How many characters is a LinkedIn post?',
+      a: 'A LinkedIn post can contain up to 3,000 characters, according to LinkedIn Help. Only the opening lines show before the see-more fold, so put your point first and let the detail follow.',
+    },
+    {
+      q: 'How many characters can an Instagram caption be?',
+      a: 'An Instagram caption can run to 2,200 characters, and a bio to 150. Instagram Help states the bio figure; Meta developer documentation states the caption figure. Hashtags and spaces count towards both.',
+    },
+    {
+      q: 'Is the Facebook post limit official?',
+      a: 'No. A limit of 63,206 characters is widely reported, but Meta publishes no official number. Treat it as a planning guide and trust the editor in the app if the two ever disagree.',
+    },
   ],
   'guide-words-per-page': [
     {
-      q: 'How many pages is 1000 words?',
-      a: 'About 4 pages double-spaced or 2 pages single-spaced, with 12pt Times New Roman and 1-inch margins. Change the font, font size or margins and the number moves — use the converter above for your exact count.',
+      q: 'How many pages is 1,000 words?',
+      a: 'About 4 pages double-spaced or 2 pages single-spaced at 250 and 500 words per page. Your formatted document can differ when headings, lists or dialogue take space, so divide your real count by your measured words per page for a closer estimate.',
     },
     {
       q: 'How many words is 5 pages?',
-      a: 'About 1,250 words double-spaced or 2,500 words single-spaced, at the standard 250/500 words per page. That is the figure most writing guides use for 12pt Times New Roman with 1-inch margins.',
-    },
-    {
-      q: 'Does font size change how many words fit on a page?',
-      a: 'Yes — a lot. A larger font fits fewer words per page, and a smaller font fits more. The 250/500 figures assume 12pt; at 11pt a page holds roughly 10% more words, at 14pt roughly 15% fewer. Margins and line spacing move the number the same way.',
+      a: 'About 1,250 words double-spaced or 2,500 words single-spaced. If your brief gives 5 pages without naming the spacing, ask which spacing applies before you draft, because the target doubles between the two answers.',
     },
     {
       q: 'Is it 250 or 500 words per page?',
-      a: 'Both — it depends on spacing. A double-spaced page holds about 250 words and a single-spaced page about 500, with the same font and margins. If your teacher asks for a page count without saying which spacing, ask — the answer doubles either way.',
+      a: 'Use 250 for double spacing and 500 for single spacing. Both figures assume 12pt type and 1-inch margins. Purdue OWL lists double spacing, a legible 12pt font and 1-inch margins for MLA papers, which is the format behind the 250-word estimate.',
+    },
+    {
+      q: 'How many words fit on a page at 1.5 spacing?',
+      a: 'About 333 words, by arithmetic: 500 single-spaced words divided by 1.5. Treat 330 as a planning figure and measure one full page of your own document when the page limit matters.',
+    },
+    {
+      q: 'Does font size change words per page?',
+      a: 'Yes. Larger type leaves room for fewer words and smaller type fits more, while a wider font fits fewer words per line than a narrow one. Do not shrink type to meet a page limit unless your brief allows that format.',
     },
     {
       q: 'How many pages is 3,000 words double-spaced?',
-      a: 'About 12 pages double-spaced, or 6 pages single-spaced, at the standard 250/500 words per page. Use the converter above if your font or margins are different.',
+      a: 'About 12 pages double-spaced, or 6 pages single-spaced, at the standard figures. A 3,000-word draft with many short paragraphs or headings can run past 12 formatted pages even though the word count stays the same.',
     },
     {
-      q: 'How many words is 20 pages double-spaced?',
-      a: 'About 5,000 words, at 250 words per double-spaced page — or 10,000 words single-spaced. That is the figure most writing guides use for 12pt Times New Roman with 1-inch margins.',
+      q: 'How do I measure my own words per page?',
+      a: 'Copy one full page of solid prose, paste it into the word counter, and note the count. Repeat with a second full page and use the middle figure in the converter, because dialogue and lists lower the average.',
+    },
+    {
+      q: 'Why does my document show more pages than the estimate?',
+      a: 'Headings, blank lines, block quotes, tables and short dialogue lines consume vertical space without adding many words. Check the formatted file itself when a marker sets a page limit, and use the estimate only for planning.',
+    },
+    {
+      q: 'Should you follow a word limit or a page limit?',
+      a: 'Follow the limit your brief states. When it states both, meet both: format the document exactly as required, count the words, and then check the page total before you submit.',
     },
   ],
   'guide-novel-word-count': [
     {
-      q: 'How many words should my first novel be?',
-      a: 'Aim for 70,000–100,000 words for a first novel in most genres. That is the range publishers are most comfortable with for a debut; very long first novels are a harder sell because they cost more to print and edit.',
+      q: 'How many words should a first novel be?',
+      a: 'Aim inside the range for your genre rather than at one universal number. Boston Public Library lists general novels at 50,000–110,000 words and young-adult novels at 50,000–80,000, so check the publishers you plan to approach before you cut or expand.',
     },
     {
       q: 'Is 50,000 words a novel?',
-      a: 'Yes — 50,000 words is a short novel, and it is exactly the NaNoWriMo target. Most commercial novels are longer, but 50,000 is past the usual 40,000-word line where a novella becomes a novel.',
+      a: 'Yes. The Hugo categories define a novel as 40,000 words or more, and 50,000 sits at the low end of the general-novel planning range. Some genres expect far more, so a 50,000-word science-fiction draft may still feel short to its market.',
     },
     {
       q: 'How many words are in a short story?',
-      a: 'Usually 1,000–7,500 words. Under 1,000 words is flash fiction, and 7,500–17,500 words is a novelette. Most literary magazines want short stories under 5,000 words — always check the magazine before you submit.',
+      a: 'Under 7,500 words in the Hugo categories. A story of 7,500 to under 17,500 words is a novelette there, while individual magazines and contests set their own submission limits that you must check separately.',
     },
     {
-      q: 'How many words should a paragraph be?',
-      a: 'Typically 100–200 words, or about 3–8 sentences. There is no rule — a paragraph is one idea, so it ends when the idea ends. Online writing tends to run shorter paragraphs than print, because short blocks are easier to read on a screen.',
+      q: 'How many words is a novella?',
+      a: 'The Hugo categories place a novella at 17,500 to under 40,000 words. Publishing guides sometimes use a broader planning range, so name the definition you mean when a contest, publisher or course sets the boundary.',
     },
     {
-      q: 'How many words is a typical chapter?',
-      a: 'There is no rule, but most chapters in commercial fiction run about 1,500–5,000 words. Short chapters under 1,000 words are common in thrillers; long ones over 5,000 are common in literary fiction and fantasy.',
+      q: 'How many words should a chapter be?',
+      a: 'No fixed chapter length applies. Divide your target by your planned chapter count for a working average: an 80,000-word novel in 20 chapters averages 4,000 words a chapter, and individual chapters can vary around that figure.',
     },
     {
-      q: 'How many pages is a 100,000-word novel?',
-      a: 'Roughly 330–400 printed pages, at about 250–300 words per printed page. The exact number depends on the book\u2019s trim size, font and margins — a large-print edition runs longer, a small paperback shorter.',
+      q: 'How many manuscript pages is an 80,000-word novel?',
+      a: 'About 320 double-spaced manuscript pages at 250 words per page. Printed pages differ because trim size, type and margins change after typesetting, so use 320 only for manuscript planning.',
+    },
+    {
+      q: 'How long does drafting a novel take at 1,000 words a day?',
+      a: 'An 80,000-word draft takes 80 writing days at 1,000 words a day, before revision. At 500 words a day it takes 160 writing days, and missed days extend the calendar time without changing the arithmetic.',
+    },
+    {
+      q: 'What should you do if your novel runs too long?',
+      a: 'Cut repeated scenes, merge characters, and remove subplots that do not change the ending before you trim sentences. Recount after each structural cut, because removing one 4,000-word chapter moves the total more than polishing dialogue.',
+    },
+    {
+      q: 'What should you do if your novel runs too short?',
+      a: 'Add pressure, consequences or a subplot that changes the main outcome, rather than stretching descriptions. If the story completes cleanly below your genre range, consider whether you have written a novella instead.',
     },
   ],
   'guide-write-1000-words': [
     {
-      q: 'How long does it take to write 1000 words?',
-      a: 'Roughly 30 minutes to 2 hours for most writers. Typing 1,000 words at 40 words per minute takes about 25 minutes on its own — the rest of the time goes to thinking, choosing words and revising. Research-heavy writing takes longer.',
+      q: 'How long does it take to write 1,000 words?',
+      a: 'Typing alone takes about 19 minutes at 52 words per minute. Drafting takes longer: 40 minutes at 25 finished words per minute, about 67 minutes at 15, and 100 minutes at 10, before a separate revision pass.',
     },
     {
-      q: 'Can I write 1000 words in 30 minutes?',
-      a: 'Yes, if you know the topic well and you are drafting, not polishing. At 40 words per minute of typing, 1,000 words is about 25 minutes of keystrokes. Most people slow down because they stop to think — an outline first makes 30 minutes realistic.',
+      q: 'Can you write 1,000 words in 30 minutes?',
+      a: 'You can when you know the material and draft at about 33 finished words per minute or faster. Outline first, keep source notes open, and leave sentence-level fixes for revision so pauses do not consume the half hour.',
     },
     {
-      q: 'How many words can I write in an hour?',
-      a: 'A steady writer produces roughly 500–1,000 words of first draft per hour; a fast writer on a familiar topic can reach 1,500. Those are drafting speeds — editing, researching or writing about an unfamiliar topic all cut the number.',
+      q: 'How many words can you write in an hour?',
+      a: 'At the calculator paces, one hour gives 600 words at 10 finished words per minute, 900 at 15, 1,500 at 25 and 2,400 at 40. Measure your own finished pace over several sessions instead of copying a typing-test score.',
     },
     {
-      q: 'What slows writing down the most?',
-      a: 'Research and indecision, not typing. Writers who stop mid-sentence to check a fact or reword a sentence lose more time than slow typists do. Outlining first and drafting without editing as you go are the two fixes that help most people.',
+      q: 'What is the average typing speed?',
+      a: 'Researchers from Aalto University and the University of Cambridge reported an average of 52 words per minute from 168,000 volunteers transcribing randomised sentences. Volunteers chose the test, so treat 52 as a study average, not a promise for every writer.',
+    },
+    {
+      q: 'Why does drafting take longer than typing?',
+      a: 'You choose claims, order paragraphs, check facts and repair sentences while you draft. Those decisions create pauses that a transcription test does not measure, which is why finished words per minute sits below raw typing speed.',
     },
     {
       q: 'How long does it take to write 2,000 words?',
-      a: 'Typing alone takes about 50 minutes at 40 words per minute. A first draft takes longer — roughly 2–4 hours for a blog post or essay, and more for research-heavy writing. The calculator above gives the time for any word count and pace.',
+      a: 'Double the 1,000-word time at the same pace: about 80 minutes at 25 finished words per minute, or about 3 hours 20 minutes at 10. Longer pieces can slow further when structure and sources need more checking.',
     },
     {
-      q: 'How many words can I write in a day?',
-      a: 'It depends on the task and the day. A steady pace is 1,000–2,000 words of first draft; a focused day on a familiar topic can reach 3,000–5,000. NaNoWriMo writers aim for about 1,667 words a day to reach 50,000 in a month.',
+      q: 'How long does it take to write 500 words?',
+      a: 'About 20 minutes at 25 finished words per minute, about 33 minutes at 15, and 50 minutes at 10. A short piece with a fixed format, such as a cover letter, can take longer per word because every sentence carries more weight.',
+    },
+    {
+      q: 'How do you measure your writing pace?',
+      a: 'Time a drafting session, count only the words that remain at the end, and divide by the minutes you worked. Repeat on three different tasks; use the slowest pace for unfamiliar or research-heavy writing.',
+    },
+    {
+      q: 'How can you write faster without lowering quality?',
+      a: 'Separate drafting from revising, outline paragraph jobs before you start, and park fact checks in a list instead of stopping mid-sentence. Then revise once with the full draft visible, which protects quality better than polishing each line as you type.',
     },
   ],
   'character-counter': [
@@ -409,7 +469,7 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     },
     {
       q: 'Do emojis count as one character or two?',
-      a: 'In this counter, an emoji counts as 2 characters, because the counter counts JavaScript string length and most emoji take two units. X counts emoji as 2 as well, so the number here matches what X will count.',
+      a: 'Most single emoji count as 2 characters here, because the counter measures the text units your browser stores. Emoji with skin tones or joined symbols count more — a thumbs-up with a skin tone counts as 4. X weights emoji as 2, so leave a small margin when you post at the limit.',
     },
     {
       q: 'Can I check an Instagram bio with this counter?',
@@ -418,6 +478,18 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     {
       q: 'Why does another tool show a different character count?',
       a: 'Mostly because of spaces and emoji. Some tools count without spaces, some count each emoji as 1, and X weights emoji and CJK characters as 2. This counter shows both with-spaces and without-spaces counts, and counts emoji as 2, so compare the same number.',
+    },
+    {
+      q: 'How many characters is a LinkedIn headline?',
+      a: 'A LinkedIn headline holds 220 characters in the profile editor. LinkedIn does not state the figure in public help, so confirm it against the counter in your own editor when you draft at the edge.',
+    },
+    {
+      q: 'Do line breaks count as characters?',
+      a: 'Yes. A line break adds to the with-spaces count, and blank lines add more. A bio drafted with line breaks can overflow even when the same words on one line would fit.',
+    },
+    {
+      q: 'Can I count characters in a title or meta description?',
+      a: 'Yes. Paste the title or description and read the with-spaces count. Google sets no fixed limit for either; roughly 60 characters of title and 160 of description display before trimming, so front-load the important words.',
     },
   ],
   'case-converter': [
@@ -441,6 +513,18 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'Does the case converter work with other languages?',
       a: 'For languages that use upper and lowercase letters — English, French, German, Spanish and others — yes. Scripts without letter case, such as Chinese or Arabic, have nothing to convert, so the text comes back unchanged.',
     },
+    {
+      q: 'Why does Title Case leave some words lowercase?',
+      a: 'Small words such as the, and, of and with stay lowercase unless they open or close the title. Style guides differ on longer prepositions, so adjust those few words to match the guide you follow.',
+    },
+    {
+      q: 'Does the converter change numbers or links?',
+      a: 'Numbers pass through unchanged. Letters inside web and email addresses are converted like any other text, which can break a case-sensitive link, so convert headings and labels rather than documents full of URLs.',
+    },
+    {
+      q: 'Which case should I use for headings?',
+      a: 'Use Title Case for book, article and page titles, Sentence case for document and interface headings, and Capitalized Words for short labels. Pick one style per document and apply it everywhere.',
+    },
   ],
   'tool-words-to-pages': [
     {
@@ -462,6 +546,18 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     {
       q: 'Why do two converters give different page counts?',
       a: 'Because they assume different words per page. Some use 250 per double-spaced page and some use 275 or 300. The figure depends on font, font size and margins — this converter shows the figure it uses, and lets you change it, so you can match your own formatting.',
+    },
+    {
+      q: 'How many pages is 500 words?',
+      a: '500 words make about two double-spaced pages or one single-spaced page at the standard figures. Dialogue, headings and lists take more space, so a formatted document can run longer.',
+    },
+    {
+      q: 'How many pages is 2,000 words?',
+      a: '2,000 words make about eight double-spaced pages or four single-spaced pages. At 1,500 words you get about six double-spaced pages, and at 3,000 words about twelve.',
+    },
+    {
+      q: 'How many words is 5 pages?',
+      a: 'Five double-spaced pages hold about 1,250 words, and five single-spaced pages about 2,500 words. Use the pages-to-words mode above and change the words-per-page figure if your formatting differs.',
     },
   ],
   'tool-sentence-counter': [
@@ -485,6 +581,18 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'Does the sentence counter show my longest sentence?',
       a: 'Yes. Below the counts, the breakdown lists every sentence with its word count, and the longest one is marked — so the run-ons are the first thing you see.',
     },
+    {
+      q: 'Why do decimals and abbreviations raise my sentence count?',
+      a: 'The counter splits on every full stop, so 3.5, Mr. and p.m. each look like a sentence end. Read the count as a ceiling when your text carries many decimals, titles or links.',
+    },
+    {
+      q: 'How many sentences is a paragraph?',
+      a: 'There is no fixed number. Many essay paragraphs run three to eight sentences, while online writing often uses fewer. Judge the paragraph by whether it holds one idea, then check its length.',
+    },
+    {
+      q: 'Does a heading count as a sentence?',
+      a: 'Text with words but no ending mark counts as one sentence here, so a pasted heading adds one. Paste body text on its own when you judge the sentence length of an essay or article.',
+    },
   ],
   'tool-paragraph-counter': [
     {
@@ -497,7 +605,7 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     },
     {
       q: 'Does a blank line between paragraphs matter?',
-      a: 'Yes — the blank line is what marks the break. Two blocks of text with no blank line between them count as one paragraph, even if they look like two. If your count looks low, check for missing blank lines first.',
+      a: 'No — every non-empty line counts as one paragraph here, so a single line break starts a new count and blank lines add nothing. If your count looks high, check for wrapped lines copied from a PDF; if it looks low, check for paragraphs separated by indentation instead of line breaks.',
     },
     {
       q: 'Can a paragraph be one sentence long?',
@@ -505,7 +613,19 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
     },
     {
       q: 'Why does another tool show a different paragraph count?',
-      a: 'Mostly because of blank lines and indentation. Some tools count indented first lines as paragraph breaks; this counter counts non-empty lines only. A document with single line breaks and no blank lines can also split differently between tools — add a blank line between paragraphs for a consistent count.',
+      a: 'Mostly because of line breaks and indentation. This counter counts non-empty lines only, so wrapped lines copied from a PDF inflate the count, while paragraphs separated by indentation instead of line breaks deflate it. Fix the line breaks in your paste and count again for a consistent result.',
+    },
+    {
+      q: 'Do headings and bullet points count as paragraphs?',
+      a: 'Yes. Any non-empty line counts, so a heading on its own line and each bullet point add one. Paste body text without headings or lists when you want the paragraph count of the prose alone.',
+    },
+    {
+      q: 'Why does text copied from a PDF count too many paragraphs?',
+      a: 'PDF copying often breaks every printed line, and each broken line counts here. Join wrapped lines back into paragraphs, then count again for a figure that matches your document.',
+    },
+    {
+      q: 'How many paragraphs is a 1,000-word essay?',
+      a: 'At 100 to 200 words per paragraph, a 1,000-word essay holds roughly five to ten paragraphs. A five-paragraph structure suits short essays; longer work needs more, smaller sections.',
     },
   ],
   'tool-reading-time': [
@@ -529,6 +649,18 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'Does the calculator count the words in my text?',
       a: "Yes, if you use the 'Paste text' tab — it counts the words in what you paste and works out the time from that. If you already know the word count, use the 'Enter word count' tab and type the number in instead.",
     },
+    {
+      q: 'How long does it take to read 1,000 words?',
+      a: 'About 4 minutes 12 seconds at the average silent reading speed of 238 words per minute. Speaking the same 1,000 words at 150 words per minute takes about 6 minutes 40 seconds.',
+    },
+    {
+      q: 'How long does it take to read 500 words?',
+      a: 'About 2 minutes 6 seconds at 238 words per minute. A 750-word script spoken at 150 words per minute runs about five minutes, which suits a five-minute speaking slot.',
+    },
+    {
+      q: 'Can I use my own reading speed?',
+      a: 'Yes. Time yourself reading a passage, divide its words by your minutes, and enter that speed as a custom rate. Your measured speed beats any average for planning your own reading.',
+    },
   ],
   'tool-word-frequency': [
     {
@@ -551,27 +683,55 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
       q: 'How many times should a word appear in an essay?',
       a: 'There is no right number — it depends on the word. A key term repeated through an essay is normal; the same ordinary word in every sentence is not. If one word tops the list by a wide margin, read those sentences back and see whether a synonym or a cut would help.',
     },
+    {
+      q: 'Why are hyphenated words split in the list?',
+      a: 'Frequency counting treats hyphens as separators, so well-known appears as well and known, even though the word counter counts it as one word. The ranking maps your vocabulary rather than recounting your words.',
+    },
+    {
+      q: 'Does the counter work for Urdu, Arabic or Chinese text?',
+      a: 'No. Only letters a to z and digits form entries, so Urdu, Arabic and Chinese text return an empty list. Use the word counter for their word or character counts instead.',
+    },
+    {
+      q: 'How do I find a word I overuse?',
+      a: 'Paste your draft and read the top entries with stopwords excluded. A crutch word near the top, ahead of your subject terms, is the one to cut or vary in revision.',
+    },
   ],
   'guide-resume-word-count': [
     {
       q: 'How many words should a resume be?',
-      a: 'Most one-page resumes run 400–600 words. The page matters more than the count: one page is the standard for most job seekers, and two pages is fine once you have roughly ten years of experience or a long list of relevant roles. No employer counts your words — they skim the page.',
+      a: 'Plan on about 400–600 words for one page and roughly double for two pages, then judge the formatted page. CareerOneStop advises limiting a resume to one or two pages, so relevance and readability decide where you land.',
     },
     {
-      q: 'How many words in a cover letter?',
-      a: 'Usually 250–400 words — about half a page to a full page, in three or four paragraphs. Shorter than 200 words can look thin; longer than 400 starts to repeat the resume. One page is the hard limit for a cover letter.',
+      q: 'How many words should a cover letter be?',
+      a: 'Plan on about 250–400 words. CareerOneStop says a cover letter should normally be one page, be customised for the position, and avoid repeating the resume, so cut any paragraph that only restates your job history.',
     },
     {
-      q: 'Is a two-page resume OK?',
-      a: 'Yes, once you have the experience to fill it — roughly ten years, or a senior role with a long record. For a first job or a career change, one page is still the expectation. Two pages of padding hurt more than one tight page helps.',
+      q: 'Should a resume be one page or two?',
+      a: 'Use one page when your relevant proof fits without crowding. Use two when recent, relevant results need the space; CareerOneStop gives one or two pages as the limit, not one page for every applicant.',
     },
     {
-      q: 'Do bullet points count towards resume word count?',
-      a: 'Yes, if you paste the whole resume into a counter — bullets, headings and all. That is fine for checking length, because the page is what matters, not a strict number. If a job post gives a word limit for a cover letter, count the letter text only, not the address block.',
+      q: 'Do headings and bullets count in a resume word count?',
+      a: 'Yes, when you paste the full resume into the counter. Count everything for a length check, because headings, dates and bullets all consume page space even though an employer judges the page rather than the total.',
     },
     {
-      q: 'Should a resume be one page?',
-      a: 'For most job seekers, yes — one page is the standard, and hiring managers expect it. The exceptions are senior candidates, academics and anyone whose relevant experience genuinely needs the second page. When in doubt, one tight page beats two loose ones.',
+      q: 'What should you cut from a long resume?',
+      a: 'Cut repeated claims, old duties that do not support the target role, and phrases that name responsibility without a result. Keep quantified outcomes and recent relevant work, then recount and inspect the page again.',
+    },
+    {
+      q: 'What should you add to a short resume?',
+      a: 'Add specific results, tools, scope and relevant projects rather than adjectives. A bullet that states what changed, for whom, and by how much adds useful words; a longer summary usually does not.',
+    },
+    {
+      q: 'Should you copy keywords from the job posting?',
+      a: "Use the posting's exact terms only where they truthfully describe your experience. CareerOneStop advises matching keywords from the posting, but invented skills create a problem at interview and can mislead screening software and readers alike.",
+    },
+    {
+      q: 'Does the address block count in a cover letter?',
+      a: 'Count it for page fit, but compare the letter body with the 250–400-word planning range. Addresses, dates and sign-offs take lines on the page, yet they do not carry your argument for the role.',
+    },
+    {
+      q: 'How do you check resume length before sending?',
+      a: 'Paste the text into the counter, note the total, then open the formatted file and check page count, margins and font size. Send the version that stays readable at normal size, not the version with the smallest type.',
     },
   ],
 };

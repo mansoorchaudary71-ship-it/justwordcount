@@ -1,10 +1,13 @@
 import { PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
 import Faq from '../components/Faq';
-import RelatedLinks from '../components/RelatedLinks';
 import GuideSection from '../components/GuideSection';
+import Sources from '../components/Sources';
 import WritingTimeTool from '../components/WritingTimeTool';
 import { hrefFor } from '../components/Header';
+
+const linkClass =
+  'font-medium text-royal hover:text-navy hover:underline';
 
 export default function GuideWrite1000Page() {
   const meta = PAGES['guide-write-1000-words'];
@@ -16,176 +19,173 @@ export default function GuideWrite1000Page() {
         <WritingTimeTool />
       </div>
 
-      <GuideSection id="by-task-heading" heading="1,000 words, by task">
+      <GuideSection id="typing-vs-drafting-heading" heading="Typing speed is not drafting speed">
         <p>
-          The task matters more than the word count. These are rough
-          estimates for a writer who knows the topic — not measurements,
-          and not deadlines:
+          Researchers from Aalto University and the University of
+          Cambridge measured 168,000 volunteers transcribing randomised
+          sentences and reported an average typing speed of 52 words per
+          minute. Divide 1,000 by 52 and you get about 19 minutes of
+          keystrokes. You still need to invent the sentences, choose the
+          order and fix weak passages, so your drafting pace falls below
+          that transcription figure.
+        </p>
+        <p>
+          Read the study average with care. Volunteers chose an online
+          typing test, so the sample favours people who already type
+          often. Your own finished pace, measured on real tasks, gives
+          you a better planning number than any population average.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="pace-table-heading" heading="Time for 1,000 words at five drafting paces">
+        <p>
+          The calculator uses finished words per minute: words that stay
+          in the draft after you pause, delete and rephrase. Pick the
+          row that matches your task, then add revision time when you
+          need a polished final version rather than a first draft.
         </p>
         <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-line bg-peri-soft/60">
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Task
-                </th>
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Rough time
-                </th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Pace</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">1,000 words</th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">Fits which job?</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {[
-                ['Typing only (40 words/min)', 'About 25 minutes'],
-                ['Blog post, first draft', '1–2 hours'],
-                ['School or college essay, light research', '2–3 hours'],
-                ['Formal or academic writing, with sources', '3–5 hours'],
-                ['Writing plus editing to a finished draft', 'Add 30–60 minutes'],
-              ].map(([task, time]) => (
-                <tr key={task}>
-                  <td className="px-4 py-3">{task}</td>
-                  <td className="px-4 py-3 font-semibold text-ink">{time}</td>
+                ['60 words/min', 'About 17 minutes', 'Typing known text'],
+                ['40 words/min', '25 minutes', 'Fast draft, familiar topic'],
+                ['25 words/min', '40 minutes', 'Steady first draft'],
+                ['15 words/min', 'About 67 minutes', 'Careful draft'],
+                ['10 words/min', '100 minutes', 'Research-heavy draft'],
+              ].map(([pace, time, job]) => (
+                <tr key={pace}>
+                  <td className="px-4 py-3 font-semibold text-ink">{pace}</td>
+                  <td className="px-4 py-3">{time}</td>
+                  <td className="px-4 py-3">{job}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p>
-          The typing itself is the fast part: at 40 words per minute,
-          1,000 words is about 25 minutes of keystrokes. Everything else
-          — deciding what to say, finding a fact, rewording a sentence —
-          is where the hours go.
-        </p>
       </GuideSection>
 
-      <GuideSection id="slows-heading" heading="What slows writing down">
+      <GuideSection id="task-heading" heading="Why the task changes your time">
         <p>
-          Research and indecision, not typing speed. Writers who stop
-          mid-sentence to check a fact or reword a sentence lose far more
-          time than slow typists do. Unfamiliar topics slow everyone down;
-          a writer who knows the subject can draft twice as fast as one
-          who is learning it as they go. Perfectionism is the other drag:
-          editing each sentence as you write it means writing every
-          sentence twice.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="faster-heading" heading="How to write 1,000 words faster">
-        <p>
-          Two habits help most people more than typing practice does.
-          First, outline before you start: five minutes of notes on what
-          each paragraph should say removes most of the mid-draft
-          stopping. Second, draft without editing — write the whole
-          1,000 words, then revise. Separating the two jobs is usually
-          faster than doing both at once. And when you are done, paste
-          the draft into the{' '}
-          <a
-            href={hrefFor('home', 'guide-write-1000-words')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
-            free word counter
+          A familiar blog draft lets you move at the steady row because
+          you already hold the examples in mind. An essay adds source
+          checks and citation decisions, so you slide toward the careful
+          row. A cover letter carries fewer words but higher stakes per
+          sentence; you may spend longer choosing 300 words than drafting
+          1,000 routine words. Use the{' '}
+          <a href={hrefFor('guide-essay-word-count', 'guide-write-1000-words')} className={linkClass}>
+            essay word-count guide
           </a>{' '}
-          to see whether you hit the count.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="other-counts-heading" heading="How long to write 500, 2,000 or 5,000 words?">
-        <p>
-          The time scales roughly with the count — but drafting time
-          grows faster than typing time, because longer pieces need more
-          thinking. These are rough figures for a writer who knows the
-          topic:
-        </p>
-        <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-line bg-peri-soft/60">
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Words
-                </th>
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  Typing only (40 words/min)
-                </th>
-                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
-                  First draft (rough)
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {[
-                ['500', 'About 13 minutes', '30–60 minutes'],
-                ['2,000', 'About 50 minutes', '2–4 hours'],
-                ['5,000', 'About 2 hours', '5–10 hours'],
-              ].map(([words, typing, draft]) => (
-                <tr key={words}>
-                  <td className="px-4 py-3 font-semibold text-ink">{words}</td>
-                  <td className="px-4 py-3">{typing}</td>
-                  <td className="px-4 py-3">{draft}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p>
-          The first-draft figures scale from the table above: a 1,000-word
-          blog post takes 1–2 hours to draft, so 2,000 words takes roughly
-          twice that. Research-heavy writing breaks the scale — a 5,000-word
-          piece that needs sources can take days, whatever the typing speed.
-          Use the calculator above for the typing time of any count, then
-          add the thinking time on top.
-        </p>
-      </GuideSection>
-
-      <GuideSection id="session-heading" heading="Planning a writing session by word count">
-        <p>
-          A session works better with a word target than with a time
-          target. Pick a number before you start — 500 words for a short
-          session, 1,000 for a long one — and stop when you hit it. The
-          calculator above tells you how long the typing will take at
-          your pace, so a 1,000-word session at a steady 25 words per
-          minute is about 40 minutes of typing, plus the thinking around
-          it.
-        </p>
-        <p>
-          Two habits make the target easier to hit. First, outline for
-          five minutes before you start: a note on what each paragraph
-          should say removes most of the mid-draft stopping. Second,
-          draft without editing — write the whole target, then revise.
-          When the session is done, paste the draft into the{' '}
-          <a
-            href={hrefFor('home', 'guide-write-1000-words')}
-            className="font-medium text-royal hover:text-navy hover:underline"
-          >
-            free word counter
+          for assignment targets and the{' '}
+          <a href={hrefFor('guide-resume-word-count', 'guide-write-1000-words')} className={linkClass}>
+            resume word-count guide
           </a>{' '}
-          to see whether you hit the count.
+          for application length, then set your pace honestly.
+        </p>
+        <p>
+          Revision sits outside every row. Budget a separate pass for
+          structure, facts and sentences, because a fast draft that needs
+          a full rewrite saves you nothing. Count the result in the{' '}
+          <a href={hrefFor('home', 'guide-write-1000-words')} className={linkClass}>
+            word counter
+          </a>{' '}
+          and set its goal to 1,000 when you want progress shown while
+          you paste sections in.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="measure-pace-heading" heading="Measure your finished pace">
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>Choose one task and note your start time.</li>
+          <li>Draft without polishing earlier paragraphs.</li>
+          <li>Stop the clock and count the words that remain.</li>
+          <li>Divide remaining words by minutes worked.</li>
+          <li>Repeat on two more tasks and keep the slowest pace for planning unfamiliar work.</li>
+        </ol>
+        <p>
+          Worked example: you keep 750 words after 30 minutes, so your
+          finished pace equals 25 words per minute. Your next 1,000-word
+          draft needs about 40 minutes at that pace. If research cuts
+          you to 300 kept words in 30 minutes, plan the next similar job
+          at 10 words per minute and allow 100 minutes.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="mistakes-heading" heading="Mistakes that make 1,000 words feel endless">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>You edit every sentence twice.</strong> Draft the
+            section, mark weak lines, and repair them in one revision
+            pass with the whole argument visible.
+          </li>
+          <li>
+            <strong>You research inside sentences.</strong> Park each
+            fact check in brackets, finish the paragraph, and verify the
+            list together so one search does not break ten thoughts.
+          </li>
+          <li>
+            <strong>You start without paragraph jobs.</strong> Write a
+            five-line outline first: claim, evidence, example, objection
+            and close. You remove mid-draft decisions that stall typing.
+          </li>
+          <li>
+            <strong>You chase a typing-test score.</strong> Faster keys
+            cannot fix a missing argument. Improve the outline and your
+            finished pace rises without new keyboard drills.
+          </li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection id="session-heading" heading="Plan a session that ends on time">
+        <p>
+          Split 1,000 words into four 250-word blocks when a long sitting
+          drains you. At 25 finished words per minute, each block takes
+          about 10 minutes, and a short break between blocks keeps the
+          total near 40 working minutes. Stop at a paragraph boundary
+          and leave the next paragraph job written down, so you restart
+          without rereading the whole draft.
+        </p>
+        <p>
+          Scale the same plan upward with care. A 5,000-word chapter at
+          25 words per minute needs 200 working minutes, while the{' '}
+          <a href={hrefFor('guide-novel-word-count', 'guide-write-1000-words')} className={linkClass}>
+            novel word-count guide
+          </a>{' '}
+          shows how daily blocks build a book. When you need reading
+          time instead of writing time, use the{' '}
+          <a href={hrefFor('tool-reading-time', 'guide-write-1000-words')} className={linkClass}>
+            reading time calculator
+          </a>
+          ; readers move far faster than writers draft.
         </p>
       </GuideSection>
 
       <Faq
         items={PAGE_FAQS['guide-write-1000-words']}
-        heading="Frequently asked questions about writing 1,000 words"
+        heading="Questions about drafting 1,000 words"
       />
 
-      <p className="mt-8 text-sm leading-relaxed text-body">
-        Writing something longer? See{' '}
-        <a
-          href={hrefFor('guide-novel-word-count', 'guide-write-1000-words')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          how many words are in a novel
-        </a>{' '}
-        or work out how long it will run with the{' '}
-        <a
-          href={hrefFor('guide-words-per-page', 'guide-write-1000-words')}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          words-per-page guide
-        </a>
-        .
-      </p>
-
-      <RelatedLinks current="guide-write-1000-words" />
+      <Sources
+        verified
+        items={[
+          {
+            label:
+              'University of Cambridge — 52 wpm average typing speed, 136 million keystrokes from 168,000 volunteers transcribing sentences',
+            href: 'https://www.cam.ac.uk/research/news/what-makes-a-faster-typist',
+          },
+          {
+            label:
+              'Drafting times are arithmetic from the calculator paces (finished words per minute), not measured writing speeds',
+          },
+        ]}
+      />
     </>
   );
 }

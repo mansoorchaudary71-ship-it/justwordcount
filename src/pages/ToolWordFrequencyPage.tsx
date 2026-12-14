@@ -1,7 +1,7 @@
 import { HOWTO_STEPS, PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
-import RelatedLinks from '../components/RelatedLinks';
 import Faq from '../components/Faq';
+import Sources from '../components/Sources';
 import GuideSection from '../components/GuideSection';
 import WordFrequencyTool from '../components/WordFrequencyTool';
 import Reveal from '../components/Reveal';
@@ -147,6 +147,67 @@ export default function ToolWordFrequencyPage() {
         </p>
       </GuideSection>
 
+      
+      <GuideSection id="token-heading" heading="See how the counter splits your words">
+        <p>
+          Frequency counting splits text differently from word counting,
+          and the difference explains odd entries. Hyphens and punctuation
+          act as separators here, so a seven-word sentence about a
+          well-known, state-of-the-art counter produces eight listed words:
+          well, known, state, of, the, art and the rest each stand alone,
+          while the word counter keeps each compound whole. Numbers split
+          at commas and points too, so 1,000 appears as 1 and 000, and a
+          web address breaks into its parts, with the domain pieces
+          ranking as if they were words you chose.
+        </p>
+        <p>
+          Case never splits an entry. The counter lowercases everything
+          first, so a word that opens three sentences and sits inside five
+          more still counts eight times under one spelling. Apostrophes
+          inside a word survive, so a contraction stays together, while
+          quotation marks around a word fall away. Share percentages use
+          your total word count as the denominator, which is why split
+          compounds can push the listed shares past what a quick glance
+          expects. Read the ranking as a map of your vocabulary, not as a
+          second word count.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="limits-use-heading" heading="Use the list where it works, skip it where it cannot">
+        <p>
+          The token rule sets a hard boundary: only letters a to z and
+          digits form entries, so Urdu, Arabic and Chinese text return an
+          empty list even though the{' '}
+          <a href={hrefFor('home', 'tool-word-frequency')} className="font-medium text-royal hover:text-navy hover:underline">
+            word counter
+          </a>{' '}
+          counts their words or characters. Accented letters split words
+          as well, so treat results on heavily accented text with care.
+          For English drafts the list earns its place in three edits:
+          finding a crutch word you repeat without noticing, checking that
+          your key term appears often enough to carry the topic, and
+          spotting a name or term you spelled two ways, which shows up as
+          two near-identical entries.
+        </p>
+        <p>
+          Resist chasing a target percentage. No rule says a keyword must
+          reach a set share, and stuffing a term to hit one makes prose
+          worse while telling a reader nothing new. Instead, compare the
+          top entries with the words you would use to describe the piece:
+          if they match, your vocabulary carries your topic; if a filler
+          word outranks your subject, cut or vary it. Then run the revised
+          draft through the{' '}
+          <a href={hrefFor('case-converter', 'tool-word-frequency')} className="font-medium text-royal hover:text-navy hover:underline">
+            case converter
+          </a>{' '}
+          only if headings need tidying, and recheck length against the{' '}
+          <a href={hrefFor('guide-essay-word-count', 'tool-word-frequency')} className="font-medium text-royal hover:text-navy hover:underline">
+            essay guide
+          </a>{' '}
+          when a limit applies.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['tool-word-frequency']}
         heading="Frequently asked questions about the word frequency counter"
@@ -163,7 +224,13 @@ export default function ToolWordFrequencyPage() {
         shows keyword density for the same text.
       </p>
 
-      <RelatedLinks current="tool-word-frequency" />
+      <Sources
+        verified={true}
+        items={[
+          { label: "Tokenisation examples — tested against this site's counter on 14 December 2026" },
+        ]}
+      />
+
     </>
   );
 }

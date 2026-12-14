@@ -1,5 +1,4 @@
 import { PAGES } from '../data/pages';
-import RelatedLinks from '../components/RelatedLinks';
 import { hrefFor } from '../components/Header';
 
 export default function AboutPage() {
@@ -18,17 +17,18 @@ export default function AboutPage() {
           What it is
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
-          JustWordCount is a set of free writing tools that run entirely in
-          your browser. Paste or type text and the counts update instantly —
-          words, characters with and without spaces, sentences, paragraphs,
-          reading time and speaking time. A case converter sits on the same
-          page, and live limit bars show how your text fits the character
-          limits of X, LinkedIn, Instagram and Google meta tags.
+          JustWordCount is a set of free writing tools that run in your
+          browser: a word counter, character counter, sentence counter,
+          paragraph counter, case converter, words-to-pages converter,
+          reading-time calculator and word-frequency counter. Guides cover
+          essay, resume, novel and page-length questions. Paste or type
+          text and the counts update as you type.
         </p>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
-          There is no account, no upload and no waiting. The page works the
-          same way on a phone, a tablet or a desktop, and once it has loaded
-          it keeps working even if your connection drops.
+          There is no account and your text is not uploaded. Once a page
+          has loaded, counting keeps working if your connection drops;
+          reloading or opening another page needs a connection again,
+          because the site has no offline cache.
         </p>
       </section>
 
@@ -93,23 +93,23 @@ export default function AboutPage() {
           How it works — and what it does not do
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
-          Every count is calculated by code already in your browser. Your
-          text is never uploaded or shared — there is no server receiving
-          it and no account to leak it from. You can also upload a .txt or
-          .docx file: it is read in your browser, never sent anywhere, and
-          the counter saves a copy of your text only in your own browser,
-          so a reload never loses a draft.
+          Every count is calculated by code already in your browser, and
+          the site code sets no cookies and loads no analytics or
+          advertising scripts. You can open a .txt or .docx file in the
+          word counter: the file is read in your browser and is not sent
+          to a server. The word counter auto-saves your text and word goal
+          in your own browser storage so a reload can restore them; Clear
+          deletes the saved text and Clear goal deletes the saved goal.
+          Other tools do not save your text.
         </p>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
           The counting rules are written on the site: a word is a run of
-          characters separated by spaces, hyphenated words count as one, and
-          numbers count as words. Abbreviations such as “Mr.” count as
-          sentence ends — the common behaviour of free counters, stated
-          plainly rather than hidden.
+          characters with no whitespace in it, hyphenated words count as
+          one, and numbers count as words. Abbreviations such as “Mr.”
+          count as sentence ends. The site states these limits plainly so
+          you can judge whether a count fits your purpose.
         </p>
       </section>
-
-      <RelatedLinks current="about" />
     </>
   );
 }

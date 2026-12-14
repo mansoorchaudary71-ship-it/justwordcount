@@ -1,7 +1,7 @@
 import { PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
 import Faq from '../components/Faq';
-import RelatedLinks from '../components/RelatedLinks';
+import Sources from '../components/Sources';
 import WordCounterTool from '../components/WordCounterTool';
 import { hrefFor } from '../components/Header';
 
@@ -55,6 +55,28 @@ export default function GuideLimitsPage() {
           densityHeading="Keyword density of the text you check"
         />
       </div>
+
+      <GuideSection id="direct-answer-heading" heading="Answer first: the limits that catch you">
+        <p>
+          An X post stops at 280 weighted characters, a LinkedIn post at
+          3,000 characters, an Instagram bio at 150 and its caption at
+          2,200, a YouTube title at 100 and its description at 5,000.
+          Paste your draft into the checker at the top of this page and
+          read the bars before you post: the with-spaces count decides,
+          because platforms count the spaces between your words. Where a
+          platform publishes no official figure, the table below says so,
+          and the editor in the app has the final word.
+        </p>
+        <p>
+          Two kinds of limit share this page, and mixing them up wastes
+          effort. A hard limit refuses or truncates your text: cross it
+          and something breaks. A display limit only hides the tail:
+          search results trim long titles and descriptions, feeds fold
+          long captions behind a more link, and your full text still
+          exists. Draft hard-limit fields to fit, and draft display-limit
+          fields so the opening carries the point before the fold.
+        </p>
+      </GuideSection>
 
       <GuideSection id="table-heading" heading="The limits, all in one place">
         <p>
@@ -167,6 +189,41 @@ export default function GuideLimitsPage() {
         </p>
       </GuideSection>
 
+      
+
+      <GuideSection id="official-heading" heading="Tell official limits from reported ones">
+        <p>
+          X publishes its counting rules for developers: most letters
+          count one, emoji and Chinese, Japanese and Korean characters
+          count two, and every link counts 23 however long the address
+          runs. LinkedIn Help states the 3,000-character post limit, while
+          its 220-character headline is enforced by the profile editor
+          rather than stated in public help. Instagram Help states the
+          150-character bio, and Meta developer documentation states the
+          2,200-character caption. YouTube Help states the 100-character
+          title and 5,000-character description.
+        </p>
+        <p>
+          Other familiar figures carry no official stamp. Facebook post
+          length is widely reported at 63,206 characters, yet Meta
+          publishes no number. TikTok documents a 2,200-unit caption for
+          posting through its developer interface, while the limit inside
+          the app goes unpublished and reports put it higher; its
+          80-character bio is likewise editor-enforced. Treat reported
+          figures as planning guides, keep a margin when a launch depends
+          on the exact ceiling, and trust the counter inside the app when
+          the two disagree. Measure a draft here, then shorten it with the{' '}
+          <a href={hrefFor('character-counter', 'guide-character-limits')} className="font-medium text-royal hover:text-navy hover:underline">
+            character counter
+          </a>{' '}
+          open beside your post, and return to the{' '}
+          <a href={hrefFor('home', 'guide-character-limits')} className="font-medium text-royal hover:text-navy hover:underline">
+            word counter
+          </a>{' '}
+          when a brief limits words instead.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['guide-character-limits']}
         heading="Frequently asked questions about character limits"
@@ -190,7 +247,18 @@ export default function GuideLimitsPage() {
         .
       </p>
 
-      <RelatedLinks current="guide-character-limits" />
+      <Sources
+        verified={false}
+        items={[
+          { label: "X developer docs — counting characters", href: "https://developer.x.com/en/docs/counting-characters" },
+          { label: "LinkedIn Help — posts up to 3,000 characters", href: "https://www.linkedin.com/help/linkedin/answer/a525301/sharing-articles-or-links?lang=en" },
+          { label: "Instagram Help — bio of up to 150 characters", href: "https://help.instagram.com/728994388226960" },
+          { label: "Instagram Help — up to 5 hashtags on a post", href: "https://help.instagram.com/351460621611097" },
+          { label: "YouTube Help — title limit 100 characters, description limit 5,000 characters", href: "https://support.google.com/youtube/answer/57404?co=GENIE.Platform%3DiOS" },
+          { label: "Facebook 63,206, TikTok in-app caption and bio, and LinkedIn headline figures are reported or editor-enforced, not published by the platforms" },
+        ]}
+      />
+
     </>
   );
 }

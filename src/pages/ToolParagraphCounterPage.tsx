@@ -1,7 +1,7 @@
 import { HOWTO_STEPS, PAGE_FAQS, PAGES } from '../data/pages';
 import Hero from '../components/Hero';
-import RelatedLinks from '../components/RelatedLinks';
 import Faq from '../components/Faq';
+import Sources from '../components/Sources';
 import GuideSection from '../components/GuideSection';
 import ParagraphCounterTool from '../components/ParagraphCounterTool';
 import Reveal from '../components/Reveal';
@@ -58,13 +58,12 @@ export default function ToolParagraphCounterPage() {
           counts paragraphs alongside words.
         </p>
         <p>
-          Watch the line break. A single line break with no blank line
-          does not start a new paragraph here — the text is one block
-          until a blank line appears. If your count looks low, check for
-          missing blank lines: pasting from a document that uses single
-          spacing can join paragraphs that were separate on the page —
-          and to count paragraphs in a document like that, add the blank
-          lines first.
+          Watch the line break. A single line break starts a new count
+          here, exactly as a blank line does, because the counter reads
+          non-empty lines. If your count looks high, check for wrapped
+          lines copied from a PDF; if it looks low, check for paragraphs
+          separated by indentation instead of line breaks, and add the
+          breaks before you count again.
         </p>
       </GuideSection>
 
@@ -159,6 +158,65 @@ export default function ToolParagraphCounterPage() {
         </p>
       </GuideSection>
 
+      
+      <GuideSection id="line-rule-heading" heading="Count lines first, then judge paragraphs">
+        <p>
+          The rule here is mechanical, and knowing it saves you a puzzling
+          recount: every non-empty line counts as one paragraph. A sample
+          with a first line, a blank line, a second line, a third line
+          straight after it, two blank lines and a fourth line counts as
+          four paragraphs, because four lines carry words. A single line
+          break starts a new count just as a blank line does; blank lines
+          themselves add nothing, however many you stack.
+        </p>
+        <p>
+          That rule matches how plain text stores paragraphs, and it
+          explains most disagreements with other tools. A document that
+          separates paragraphs with indentation instead of line breaks
+          pastes as fewer lines, so the count reads low. A document copied
+          from a PDF often breaks every printed line, so the count reads
+          high and the average words per paragraph collapses. When either
+          happens, fix the line breaks in your paste — join wrapped lines,
+          break where a new idea starts — and count again. The{' '}
+          <a href={hrefFor('home', 'tool-paragraph-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            word counter
+          </a>{' '}
+          uses the same line rule, so its paragraph figure and this page
+          always agree on the same text.
+        </p>
+      </GuideSection>
+
+      <GuideSection id="screen-print-heading" heading="Set paragraph length for screen or print">
+        <p>
+          Print tolerates longer paragraphs because the page holds still
+          and the eye tracks a column. Screens reward shorter blocks:
+          readers scan, lose their place after an interruption, and return
+          to a wall of text with no handhold. If you publish online, break
+          a paragraph when the idea turns, even if print would keep it
+          whole, and let a one-sentence paragraph carry a point you want
+          remembered. If you submit an essay, follow the shape your course
+          expects instead — markers read structure as part of the argument,
+          and the{' '}
+          <a href={hrefFor('guide-essay-word-count', 'tool-paragraph-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            essay word-count guide
+          </a>{' '}
+          shows how paragraph shape and word target interact.
+        </p>
+        <p>
+          Use the average as a smoke alarm, not a verdict. An average near
+          your target can hide one huge paragraph beside several tiny
+          ones, so open the breakdown and read the longest block first.
+          Split it where a new claim, example or objection begins. Then
+          check the{' '}
+          <a href={hrefFor('tool-sentence-counter', 'tool-paragraph-counter')} className="font-medium text-royal hover:text-navy hover:underline">
+            sentence counter
+          </a>{' '}
+          for the same passage: long paragraphs built from long sentences
+          need both cuts, while long paragraphs built from short sentences
+          usually need only a break.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['tool-paragraph-counter']}
         heading="Frequently asked questions about the paragraph counter"
@@ -175,7 +233,13 @@ export default function ToolParagraphCounterPage() {
         shows sentences and paragraphs alongside words.
       </p>
 
-      <RelatedLinks current="tool-paragraph-counter" />
+      <Sources
+        verified={true}
+        items={[
+          { label: "Paragraph line rule and examples — tested against this site's counter on 14 December 2026" },
+        ]}
+      />
+
     </>
   );
 }

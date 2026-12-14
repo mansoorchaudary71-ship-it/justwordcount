@@ -2,7 +2,7 @@ import { PAGES } from '../data/pages';
 import Hero from '../components/Hero';
 import WordCounterTool from '../components/WordCounterTool';
 import Faq from '../components/Faq';
-import RelatedLinks from '../components/RelatedLinks';
+import Sources from '../components/Sources';
 import Reveal from '../components/Reveal';
 import { hrefFor } from '../components/Header';
 
@@ -455,9 +455,117 @@ export default function HomePage() {
         </section>
       </Reveal>
 
+      
+      <Reveal className="mt-12">
+        <section aria-labelledby="examples-heading">
+          <h2 id="examples-heading" className="text-2xl font-bold tracking-tight text-ink">
+            See the counting rules on real examples
+          </h2>
+          <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+            <p>
+              You do not need to take the rules on trust — paste these lines
+              into the box and watch what you get. “A well-known,
+              state-of-the-art counter counts hyphenated words.” counts as
+              7 words and 63 characters with spaces, because each hyphenated
+              compound stays one word. “In 2026 the price rose 3.5 percent
+              to 1,000 units.” counts as 10 words: the year, the decimal and
+              the grouped number each count once, exactly as a marker or an
+              editor would treat them.
+            </p>
+            <p>
+              Links behave the same way. A web address and an email address
+              each count as one word, however long they run, so a reference
+              list full of URLs adds fewer words than its length suggests.
+              Emoji are the odd case: a party emoji typed on its own counts
+              as one word and two characters, and a thumbs-up with a skin
+              tone counts as four characters, because the counter measures
+              the underlying text units. If you are trimming a post to fit
+              X, check the{' '}
+              <a href={hrefFor('character-counter', 'home')} className="font-medium text-royal hover:text-navy hover:underline">
+                character count
+              </a>{' '}
+              rather than the word count, and remember X weights emoji as
+              two characters of its own.
+            </p>
+            <p>
+              Scripts without spaces need a different yardstick. A Chinese
+              sentence with no spaces counts here as one word, so use the
+              character count for Chinese, Japanese and Korean text. Urdu
+              written in Urdu script splits on spaces like English — a
+              two-sentence Urdu sample of nine words counts as nine words —
+              although its sentence-ending mark is not one this counter
+              splits on, so the sentence count reads one. Keyword density
+              and the readability scores are built for English words, so
+              treat those panels as English-only even when the basic counts
+              work for your language.
+            </p>
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal className="mt-12">
+        <section aria-labelledby="pick-heading">
+          <h2 id="pick-heading" className="text-2xl font-bold tracking-tight text-ink">
+            Pick the count your reader will use
+          </h2>
+          <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
+            <p>
+              Start from the limit you face, not from the biggest number on
+              the screen. An assignment brief sets a word target, so you
+              watch words and set a goal. A platform sets a character
+              ceiling, so you watch characters with spaces and keep an eye
+              on the limit bars. A speech slot sets minutes, so you watch
+              speaking time and rehearse against it. A page limit sets
+              space, so you convert with the{' '}
+              <a href={hrefFor('tool-words-to-pages', 'home')} className="font-medium text-royal hover:text-navy hover:underline">
+                words-to-pages converter
+              </a>{' '}
+              before you start drafting, not after.
+            </p>
+            <p>
+              Then use the shape counts to edit. A high average sentence
+              length points you at the{' '}
+              <a href={hrefFor('tool-sentence-counter', 'home')} className="font-medium text-royal hover:text-navy hover:underline">
+                sentence counter
+              </a>{' '}
+              breakdown, where your longest sentences stand out. A wall of
+              text points you at the{' '}
+              <a href={hrefFor('tool-paragraph-counter', 'home')} className="font-medium text-royal hover:text-navy hover:underline">
+                paragraph counter
+              </a>
+              . A word you lean on too often surfaces in the{' '}
+              <a href={hrefFor('tool-word-frequency', 'home')} className="font-medium text-royal hover:text-navy hover:underline">
+                word frequency counter
+              </a>
+              , ranked with its share of your text. Each tool answers one
+              question well; this page keeps the headline numbers together
+              so you can see which question to ask next.
+            </p>
+            <p>
+              Your draft stays on your device while you do all of this. You
+              can type, paste, or open a .txt or .docx file up to 5 MB; the
+              file is read in your browser and never sent anywhere, and a
+              .docx contributes its main text only — headers, footers and
+              footnotes stay out, so add those words back if your brief
+              counts them. Clear wipes the auto-saved copy when you finish.
+            </p>
+          </div>
+        </section>
+      </Reveal>
+
       <Faq heading="Frequently asked questions about the word counter" />
 
-      <RelatedLinks current="home" />
+      <Sources
+        verified={true}
+        items={[
+          { label: "Brysbaert (2019), reading rate meta-analysis — 238 wpm non-fiction, 260 fiction, 183 aloud", href: "https://www.sciencedirect.com/science/article/abs/pii/S0749596X19300786" },
+          { label: "Toastmasters — 150 typical words spoken per minute", href: "https://www.toastmasters.org/magazine/magazine-issues/2023/june/time-to-toast" },
+          { label: "Readability formulas (Flesch, Flesch–Kincaid) — PMC formula table", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5110326/table/T2/" },
+          { label: "British Council IELTS Writing format — Task 1 at least 150 words, Task 2 at least 250", href: "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing" },
+          { label: "Counting rules and worked examples — tested against this site's counter on 14 December 2026" },
+        ]}
+      />
+
     </>
   );
 }
