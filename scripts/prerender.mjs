@@ -92,7 +92,7 @@ function organizationJsonLd() {
     logo: `${SITE_URL}/favicon.svg`,
     email: 'support@justwordcount.com',
     telephone: '+92-340-9290101',
-    founder: { '@type': 'Person', name: 'Muhammad Mansoor Haider' },
+    founder: { '@type': 'Person', name: 'Muhammad Mansoor Haidar' },
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'H3, Johar Town',

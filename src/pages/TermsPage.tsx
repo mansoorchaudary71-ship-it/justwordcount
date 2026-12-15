@@ -79,7 +79,7 @@ export default function TermsPage() {
       <TermsSection id="ip-heading" heading="Intellectual property & governing law">
         <p>
           The guides, tool design and original content on JustWordCount
-          belong to JustWordCount (Muhammad Mansoor Haider). Your own text
+          belong to JustWordCount (Muhammad Mansoor Haidar). Your own text
           stays yours — we claim no rights over anything you type or
           paste. These terms are governed by the laws of Pakistan, with
           Lahore as the jurisdiction.

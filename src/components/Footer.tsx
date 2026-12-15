@@ -101,7 +101,7 @@ export default function Footer({ current }: { current: RouteId }) {
             only in your browser.
           </p>
           <p className="mt-2 text-white/60">
-            © 2026 JustWordCount, operated by Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan — count words and characters online, free.
+            © 2026 JustWordCount, operated by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — count words and characters online, free.
           </p>
         </div>
       </div>

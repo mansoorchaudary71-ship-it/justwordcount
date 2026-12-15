@@ -40,7 +40,7 @@ export default function DisclaimerPage() {
       <Section id="non-affiliation-heading" heading="Non-affiliation notice">
         <p>
           JustWordCount is an independent writing-tools website operated by
-          Muhammad Mansoor Haider. It is not affiliated with, endorsed by,
+          Muhammad Mansoor Haidar. It is not affiliated with, endorsed by,
           or an official service of any university, school, exam board
           (including IELTS, Cambridge or Hugo Award bodies), publisher, or
           social platform (including X, LinkedIn, Instagram, YouTube,

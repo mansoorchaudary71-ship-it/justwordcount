@@ -33,7 +33,7 @@ export interface PageMeta {
 export const CONTACT_EMAIL = 'support@justwordcount.com';
 
 /** Verified entity data, identical on every Company & Trust page. */
-export const FOUNDER_NAME = 'Muhammad Mansoor Haider';
+export const FOUNDER_NAME = 'Muhammad Mansoor Haidar';
 export const FOUNDER_ADDRESS = 'H3, Johar Town, Lahore, Pakistan';
 export const CONTACT_PHONE_DISPLAY = '03409290101';
 export const CONTACT_PHONE_TEL = 'tel:+923409290101';
@@ -77,7 +77,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'about/',
     title: 'About JustWordCount — Free Word & Character Counter',
     description:
-      'About JustWordCount: free word, character, sentence and paragraph counters plus guides, run by Muhammad Mansoor Haider. No sign-up, nothing uploaded.',
+      'About JustWordCount: free word, character, sentence and paragraph counters plus guides, run by Muhammad Mansoor Haidar. No sign-up, nothing uploaded.',
     h1: 'About JustWordCount: Free Word & Character Counting Tools',
     intro:
       'JustWordCount is a free, independent set of writing tools — word, character, sentence and paragraph counters, a case converter and practical guides — that run entirely in your browser. No account, no uploads: your text never leaves your device.',
@@ -120,7 +120,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
       'JustWordCount disclaimer: counts and guides are informational estimates. Institutions count differently — always confirm limits with your marker.',
     h1: 'Official Disclaimer — JustWordCount',
     intro:
-      'JustWordCount is an independent, free writing-tools website operated by Muhammad Mansoor Haider. Counts, converters and guides are informational estimates, not official rulings — your institution, publisher or platform has the final word on its own limits.',
+      'JustWordCount is an independent, free writing-tools website operated by Muhammad Mansoor Haidar. Counts, converters and guides are informational estimates, not official rulings — your institution, publisher or platform has the final word on its own limits.',
   },
   'cookie-policy': {
     route: 'cookie-policy',
