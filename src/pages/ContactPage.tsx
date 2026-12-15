@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CONTACT_EMAIL, PAGE_FAQS, PAGES } from '../data/pages';
 import FounderCard from '../components/FounderCard';
+import { EmailIcon } from '../components/ContactIcons';
 import Faq from '../components/Faq';
 import { buildMailto } from '../lib/contact';
 
@@ -46,8 +47,9 @@ export default function ContactPage() {
           to{' '}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="font-medium text-royal hover:text-navy hover:underline"
+            className="inline-flex items-center gap-1.5 font-medium text-royal hover:text-navy hover:underline"
           >
+            <EmailIcon />
             {CONTACT_EMAIL}
           </a>{' '}
           — nothing is sent until you press Send in your email app. Or skip
@@ -56,8 +58,9 @@ export default function ContactPage() {
         <p className="mt-3">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-block rounded-full bg-royal px-5 py-3 text-sm font-semibold text-white hover:bg-royal-dark"
+            className="inline-flex items-center gap-2 rounded-full bg-royal px-5 py-3 text-sm font-semibold text-white hover:bg-royal-dark"
           >
+            <EmailIcon />
             Email {CONTACT_EMAIL}
           </a>
         </p>
@@ -144,8 +147,9 @@ export default function ContactPage() {
           <button
             type="submit"
             disabled={!canSend}
-            className="rounded-full bg-royal px-6 py-3 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+            className="inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
           >
+            <EmailIcon />
             Open in my email app
           </button>
           {opened && (

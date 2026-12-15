@@ -7,6 +7,7 @@ import {
   FOUNDER_NAME,
   SUPPORT_HOURS,
 } from '../data/pages';
+import { EmailIcon, WhatsAppIcon } from './ContactIcons';
 
 /** Founder / operator card shared by the Company & Trust pages. */
 export default function FounderCard() {
@@ -34,8 +35,9 @@ export default function FounderCard() {
         Email:{' '}
         <a
           href={`mailto:${CONTACT_EMAIL}`}
-          className="font-medium text-royal hover:text-navy hover:underline"
+          className="inline-flex items-center gap-1.5 font-medium text-royal hover:text-navy hover:underline"
         >
+          <EmailIcon />
           {CONTACT_EMAIL}
         </a>
       </p>
@@ -50,14 +52,16 @@ export default function FounderCard() {
           href={CONTACT_WHATSAPP}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-royal hover:bg-peri-soft"
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-royal hover:bg-peri-soft"
         >
+          <WhatsAppIcon />
           WhatsApp
         </a>
         <a
           href={`mailto:${CONTACT_EMAIL}`}
-          className="inline-block rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-royal hover:bg-peri-soft"
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-royal hover:bg-peri-soft"
         >
+          <EmailIcon />
           Email us
         </a>
       </p>
