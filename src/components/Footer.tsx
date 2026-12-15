@@ -1,5 +1,6 @@
 import type { RouteId } from '../data/pages';
 import { hrefFor } from './Header';
+import Logo from './Logo';
 
 function FooterCol({
   heading,
@@ -36,6 +37,16 @@ export default function Footer({ current }: { current: RouteId }) {
     <footer className="footer-gradient text-white">
       <div className="footer-hairline" />
       <div className="mx-auto max-w-5xl px-4 py-10">
+        <a
+          href={hrefFor('home', current)}
+          className="mb-8 flex items-center gap-2"
+          aria-label="JustWordCount — home"
+        >
+          <Logo variant="dark" className="h-9 w-9 shrink-0" />
+          <span className="font-display text-lg font-extrabold tracking-tight text-white">
+            just word count<span className="text-royal">.</span>
+          </span>
+        </a>
         <div className="grid gap-8 sm:grid-cols-3">
           <FooterCol
             heading="Tools"

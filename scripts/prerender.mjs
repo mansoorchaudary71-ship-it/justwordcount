@@ -89,7 +89,12 @@ function organizationJsonLd() {
     '@type': 'Organization',
     name: 'JustWordCount',
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/logo.png`,
+      width: 512,
+      height: 512,
+    },
     email: 'support@justwordcount.com',
     telephone: '+92-340-9290101',
     founder: { '@type': 'Person', name: 'Muhammad Mansoor Haidar' },
@@ -203,6 +208,16 @@ for (const meta of routes) {
       .join('../assets/')
       .split('./favicon.svg')
       .join('../favicon.svg')
+      .split('./favicon-32x32.png')
+      .join('../favicon-32x32.png')
+      .split('./favicon-16x16.png')
+      .join('../favicon-16x16.png')
+      .split('./favicon.ico')
+      .join('../favicon.ico')
+      .split('./apple-touch-icon.png')
+      .join('../apple-touch-icon.png')
+      .split('./site.webmanifest')
+      .join('../site.webmanifest')
       .split('./fonts/')
       .join('../fonts/');
   }

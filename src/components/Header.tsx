@@ -82,9 +82,9 @@ export default function Header({ current }: { current: RouteId }) {
           className="flex shrink-0 items-center gap-2"
           aria-label="JustWordCount — home"
         >
-          <Logo className="h-9 w-9 shrink-0 rounded-xl shadow-lg shadow-ronin-navy/40 ring-1 ring-white/40" />
-          <span className="font-display text-lg font-bold tracking-tight text-ink">
-            Just<span className="text-gradient">WordCount</span>
+          <Logo className="h-9 w-9 shrink-0" />
+          <span className="font-display text-lg font-extrabold tracking-tight text-ink">
+            just word count<span className="text-royal">.</span>
           </span>
         </a>
 
