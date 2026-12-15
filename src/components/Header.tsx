@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PAGES, type RouteId } from '../data/pages';
 import Logo from './Logo';
 import SiteSearch from './SiteSearch';
@@ -74,6 +74,13 @@ function NavLinks({
 
 export default function Header({ current }: { current: RouteId }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    searchButtonRef.current?.focus();
+  };
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
@@ -92,22 +99,75 @@ export default function Header({ current }: { current: RouteId }) {
           <NavLinks current={current} />
         </div>
 
-        <button
-          type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink md:hidden"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <span aria-hidden="true" className="text-xl leading-none">
-            {menuOpen ? '✕' : '☰'}
-          </span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            ref={searchButtonRef}
+            type="button"
+            className={`flex h-11 w-11 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2563eb]/25 ${
+              searchOpen
+                ? 'border-[#f59e0b] bg-[#f59e0b] text-[#231300]'
+                : 'border-line bg-white text-ink hover:bg-sand'
+            }`}
+            aria-expanded={searchOpen}
+            aria-controls="header-search-panel"
+            aria-label={searchOpen ? 'Close search' : 'Open search'}
+            title="Search tools & guides"
+            onClick={() => {
+              setSearchOpen(!searchOpen);
+              if (!searchOpen) setMenuOpen(false);
+            }}
+          >
+            {searchOpen ? (
+              <span aria-hidden="true" className="text-xl leading-none">
+                ✕
+              </span>
+            ) : (
+              <svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink md:hidden"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => {
+              setMenuOpen(!menuOpen);
+              if (!menuOpen) setSearchOpen(false);
+            }}
+          >
+            <span aria-hidden="true" className="text-xl leading-none">
+              {menuOpen ? '✕' : '☰'}
+            </span>
+          </button>
+        </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-4 pb-3">
-        <SiteSearch current={current} />
-      </div>
+      {searchOpen && (
+        <div
+          id="header-search-panel"
+          className="border-t border-line bg-white/95"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') closeSearch();
+          }}
+        >
+          <div className="mx-auto max-w-5xl px-4 py-3">
+            <SiteSearch current={current} autoFocus onEscape={closeSearch} />
+          </div>
+        </div>
+      )}
 
       {menuOpen && (
         <div className="border-t border-line bg-white px-4 py-3 md:hidden">

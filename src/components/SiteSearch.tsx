@@ -29,7 +29,15 @@ const GUIDES: RouteId[] = [
 
 type Segment = 'all' | 'tools' | 'guides';
 
-export default function SiteSearch({ current }: { current: RouteId }) {
+export default function SiteSearch({
+  current,
+  autoFocus = false,
+  onEscape,
+}: {
+  current: RouteId;
+  autoFocus?: boolean;
+  onEscape?: () => void;
+}) {
   const [query, setQuery] = useState('');
   const [segment, setSegment] = useState<Segment>('all');
   const [open, setOpen] = useState(false);
@@ -69,6 +77,22 @@ export default function SiteSearch({ current }: { current: RouteId }) {
           value={query}
           placeholder="Search tools & guides…"
           autoComplete="off"
+          autoFocus={autoFocus}
+          aria-expanded={open && Boolean(query.trim())}
+          aria-controls="site-search-results"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              setOpen(false);
+              onEscape?.();
+            }
+            if (e.key === 'ArrowDown' && results.length > 0) {
+              e.preventDefault();
+              document
+                .querySelector<HTMLAnchorElement>('#site-search-results a')
+                ?.focus();
+            }
+          }}
           className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted"
           onChange={(e) => {
             setQuery(e.target.value);
@@ -107,7 +131,10 @@ export default function SiteSearch({ current }: { current: RouteId }) {
         </button>
       </form>
       {open && query.trim() && (
-        <div className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-3xl border border-line bg-white shadow-xl shadow-ronin-navy/10">
+        <div
+          id="site-search-results"
+          className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-3xl border border-line bg-white shadow-xl shadow-ronin-navy/10"
+        >
           {results.length === 0 ? (
             <p className="px-5 py-4 text-sm text-muted">
               No tool or guide matches “{query.trim()}”.
