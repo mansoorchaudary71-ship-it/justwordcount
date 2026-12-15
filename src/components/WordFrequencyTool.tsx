@@ -90,27 +90,45 @@ export default function WordFrequencyTool() {
         className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3"
         aria-live="polite"
       >
-        <div className="stat-highlight rounded-[20px] p-4">
+        <div className="stat-highlight min-w-0 rounded-[20px] p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-white/70">
             Total words
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-white">
+          <div className="stat-value mt-1 text-[clamp(1.4rem,7vw,1.875rem)] font-bold tabular-nums text-white">
             {stats.words.toLocaleString()}
           </div>
         </div>
-        <div className="card-lift rounded-[20px] border border-line bg-white p-4">
+        <div className="card-lift min-w-0 rounded-[20px] border border-line bg-white p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-muted">
             Unique words
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-ink">
+          <div className="stat-value mt-1 text-[clamp(1.4rem,7vw,1.875rem)] font-bold tabular-nums text-ink">
             {freq.uniqueWords.toLocaleString()}
           </div>
         </div>
-        <div className="card-lift rounded-[20px] border border-line bg-white p-4">
+        <div
+          className={
+            'card-lift min-w-0 rounded-[20px] border border-line bg-white p-4' +
+            (top && [...top.word].length > 9
+              ? ' col-span-2 sm:col-span-2'
+              : '')
+          }
+        >
           <div className="text-xs font-semibold uppercase tracking-wide text-muted">
             Most common word
           </div>
-          <div className="mt-1 truncate text-3xl font-bold tabular-nums text-ink">
+          <div
+            className={
+              'stat-value mt-1 font-bold tabular-nums text-ink ' +
+              (!top || [...top.word].length <= 6
+                ? 'text-3xl'
+                : [...top.word].length <= 9
+                  ? 'text-2xl sm:text-3xl'
+                  : [...top.word].length <= 16
+                    ? 'text-[clamp(1.4rem,7vw,1.875rem)]'
+                    : 'text-[clamp(1.05rem,5.5vw,1.5rem)]')
+            }
+          >
             {top ? top.word : '—'}
           </div>
           <div className="mt-1 text-xs text-muted">

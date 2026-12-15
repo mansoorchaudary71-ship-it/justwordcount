@@ -50,12 +50,26 @@ function StatCard({
   sub?: string;
   highlight?: boolean;
 }) {
+  // Long values (e.g. a 13-letter top keyword) get a wider card and a
+  // smaller font so the word always stays inside the card.
+  const len = [...value].length;
+  const wide = len > 9;
+  const size =
+    len <= 6
+      ? 'text-3xl'
+      : len <= 9
+        ? 'text-2xl sm:text-3xl'
+        : len <= 16
+          ? 'text-[clamp(1.4rem,7vw,1.875rem)]'
+          : 'text-[clamp(1.05rem,5.5vw,1.5rem)]';
   return (
     <div
       className={
-        highlight
+        (highlight
           ? 'stat-highlight rounded-[20px] p-4'
-          : 'card-lift rounded-[20px] border border-line bg-white p-4'
+          : 'card-lift rounded-[20px] border border-line bg-white p-4') +
+        ' min-w-0' +
+        (wide ? ' col-span-2 sm:col-span-2 lg:col-span-2' : '')
       }
     >
       <div
@@ -70,8 +84,8 @@ function StatCard({
       <div
         className={
           highlight
-            ? 'mt-1 text-3xl font-bold tabular-nums text-white'
-            : 'mt-1 text-3xl font-bold tabular-nums text-ink'
+            ? `stat-value mt-1 ${size} font-bold tabular-nums text-white`
+            : `stat-value mt-1 ${size} font-bold tabular-nums text-ink`
         }
       >
         <span key={value} className="stat-pop">

@@ -318,7 +318,8 @@ textarea {
 
 /* Count feedback: the figure pops gently each time it changes. */
 .stat-pop {
-  display: inline-block;
+  display: block;
+  max-width: 100%;
   animation: stat-pop 0.25s ease;
 }
 @keyframes stat-pop {
@@ -330,6 +331,18 @@ textarea {
     transform: none;
     opacity: 1;
   }
+}
+
+/* Stat values stay inside their card however long the word/number is:
+   cards get min-w-0 in markup and long values span wider + scale down
+   (see StatCard); anywhere-wrap is only the last resort. */
+.stat-value {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  line-height: 1.15;
 }
 
 /* Scroll reveal (JS-gated: content is fully visible without JS). */

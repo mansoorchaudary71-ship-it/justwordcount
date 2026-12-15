@@ -76,35 +76,35 @@ export default function SentenceCounterTool() {
         className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"
         aria-live="polite"
       >
-        <div className="stat-highlight rounded-[20px] p-4">
+        <div className="stat-highlight min-w-0 rounded-[20px] p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-white/70">
             Sentences
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-white">
+          <div className="stat-value mt-1 text-[clamp(1.4rem,7vw,1.875rem)] font-bold tabular-nums text-white">
             {sentences.length.toLocaleString()}
           </div>
         </div>
-        <div className="card-lift rounded-[20px] border border-line bg-white p-4">
+        <div className="card-lift min-w-0 rounded-[20px] border border-line bg-white p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-muted">
             Words
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-ink">
+          <div className="stat-value mt-1 text-[clamp(1.4rem,7vw,1.875rem)] font-bold tabular-nums text-ink">
             {words.toLocaleString()}
           </div>
         </div>
-        <div className="card-lift rounded-[20px] border border-line bg-white p-4">
+        <div className="card-lift min-w-0 rounded-[20px] border border-line bg-white p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-muted">
             Characters
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-ink">
+          <div className="stat-value mt-1 text-[clamp(1.4rem,7vw,1.875rem)] font-bold tabular-nums text-ink">
             {chars.toLocaleString()}
           </div>
         </div>
-        <div className="card-lift rounded-[20px] border border-line bg-white p-4">
+        <div className="card-lift min-w-0 rounded-[20px] border border-line bg-white p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-muted">
             Avg. words / sentence
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-ink">
+          <div className="stat-value mt-1 text-[clamp(1.4rem,7vw,1.875rem)] font-bold tabular-nums text-ink">
             {sentences.length > 0 ? avgLength.toFixed(1) : '—'}
           </div>
         </div>

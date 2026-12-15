@@ -147,13 +147,13 @@ export default function WordsToPagesTool() {
       </div>
 
       <div
-        className="mt-5 rounded-[20px] bg-peri-soft/60 px-5 py-4"
+        className="mt-5 min-w-0 rounded-[20px] bg-peri-soft/60 px-5 py-4"
         aria-live="polite"
       >
         <div className="text-xs font-semibold uppercase tracking-wide text-muted">
           {mode === 'words' ? 'Pages' : 'Words'}
         </div>
-        <div className="mt-1 text-3xl font-bold tabular-nums text-ink">
+        <div className="stat-value mt-1 text-[clamp(1.4rem,7vw,1.875rem)] font-bold tabular-nums text-ink">
           {result ?? '—'}
         </div>
         <p className="mt-1 text-sm text-body">
