@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { CONTACT_EMAIL, PAGE_FAQS, PAGES } from '../data/pages';
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, CONTACT_WHATSAPP, PAGE_FAQS, PAGES } from '../data/pages';
 import FounderCard from '../components/FounderCard';
-import { EmailIcon } from '../components/ContactIcons';
+import { ContactIconButtons, EmailIcon } from '../components/ContactIcons';
 import Faq from '../components/Faq';
 import { buildMailto } from '../lib/contact';
 
@@ -55,14 +55,8 @@ export default function ContactPage() {
           — nothing is sent until you press Send in your email app. Or skip
           the form and email us directly.
         </p>
-        <p className="mt-3">
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-flex items-center gap-2 rounded-full bg-royal px-5 py-3 text-sm font-semibold text-white hover:bg-royal-dark"
-          >
-            <EmailIcon />
-            Email {CONTACT_EMAIL}
-          </a>
+        <p className="mt-4">
+          <ContactIconButtons email={CONTACT_EMAIL} whatsapp={CONTACT_WHATSAPP} phoneTel={CONTACT_PHONE_TEL} phoneDisplay={CONTACT_PHONE_DISPLAY} />
         </p>
       </div>
 

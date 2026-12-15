@@ -7,7 +7,7 @@ import {
   FOUNDER_NAME,
   SUPPORT_HOURS,
 } from '../data/pages';
-import { EmailIcon, WhatsAppIcon } from './ContactIcons';
+import { CallIcon, ContactIconButtons, EmailIcon } from './ContactIcons';
 
 /** Founder / operator card shared by the Company & Trust pages. */
 export default function FounderCard() {
@@ -24,13 +24,13 @@ export default function FounderCard() {
         Support hours: {SUPPORT_HOURS}
       </p>
       <p className="mt-3 text-sm leading-relaxed text-body">
-        Call / WhatsApp:{' '}
-        <a
-          href={CONTACT_PHONE_TEL}
-          className="font-medium text-royal hover:text-navy hover:underline"
-        >
-          {CONTACT_PHONE_DISPLAY}
-        </a>
+        <span className="inline-flex items-center gap-1.5">
+          <CallIcon className="h-4 w-4 shrink-0 text-royal" />
+          Call / WhatsApp:{' '}
+          <a href={CONTACT_PHONE_TEL} className="font-medium text-royal hover:text-navy hover:underline">
+            {CONTACT_PHONE_DISPLAY}
+          </a>
+        </span>
         <br />
         Email:{' '}
         <a
@@ -41,29 +41,8 @@ export default function FounderCard() {
           {CONTACT_EMAIL}
         </a>
       </p>
-      <p className="mt-4 flex flex-wrap gap-3">
-        <a
-          href={CONTACT_PHONE_TEL}
-          className="inline-block rounded-full bg-royal px-5 py-3 text-sm font-semibold text-white hover:bg-royal-dark"
-        >
-          Call now
-        </a>
-        <a
-          href={CONTACT_WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-royal hover:bg-peri-soft"
-        >
-          <WhatsAppIcon />
-          WhatsApp
-        </a>
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-royal hover:bg-peri-soft"
-        >
-          <EmailIcon />
-          Email us
-        </a>
+      <p className="mt-4">
+        <ContactIconButtons email={CONTACT_EMAIL} whatsapp={CONTACT_WHATSAPP} phoneTel={CONTACT_PHONE_TEL} phoneDisplay={CONTACT_PHONE_DISPLAY} />
       </p>
     </div>
   );

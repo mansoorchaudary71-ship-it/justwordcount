@@ -1,5 +1,5 @@
 /**
- * Inline WhatsApp / email icons for contact buttons and links.
+ * Inline Email / WhatsApp / Call icons for contact buttons and links.
  * Decorative only (aria-hidden) — the visible text label stays.
  * Colour follows the surrounding text via currentColor.
  */
@@ -45,5 +45,51 @@ export function EmailIcon({ className = 'h-4 w-4 shrink-0' }: IconProps) {
       <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
       <path d="m3.5 7 8.5 6 8.5-6" />
     </svg>
+  );
+}
+
+
+export function CallIcon({ className = 'h-4 w-4 shrink-0' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" />
+    </svg>
+  );
+}
+
+/**
+ * Uniform icon-only contact buttons: Email, WhatsApp, Call.
+ * Same size/shape/colours everywhere (cards, contact page, footer).
+ * Accessible names + tooltips carry the meaning the text used to.
+ */
+export function ContactIconButtons({
+  email,
+  whatsapp,
+  phoneTel,
+  phoneDisplay,
+  className = '',
+  onDark = false,
+}: {
+  email: string;
+  whatsapp: string;
+  phoneTel: string;
+  phoneDisplay: string;
+  className?: string;
+  onDark?: boolean;
+}) {
+  const base =
+    'inline-flex h-12 w-12 items-center justify-center rounded-full shadow-sm transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ea4c89]';
+  return (
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <a href={`mailto:${email}`} aria-label={`Email ${email}`} title={`Email ${email}`} className={`${base} bg-[#ea4c89] text-white hover:bg-[#d63d7a]`}>
+        <EmailIcon className="h-6 w-6 shrink-0" />
+      </a>
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${phoneDisplay}`} title={`WhatsApp ${phoneDisplay}`} className={`${base} bg-[#25d366] text-white hover:bg-[#1eb85a]`}>
+        <WhatsAppIcon className="h-6 w-6 shrink-0" />
+      </a>
+      <a href={phoneTel} aria-label={`Call ${phoneDisplay}`} title={`Call ${phoneDisplay}`} className={`${base} ${onDark ? 'bg-white text-[#0d0c22] hover:bg-[#f3f3f4]' : 'bg-[#0d0c22] text-white hover:bg-[#2a2947]'}`}>
+        <CallIcon className="h-6 w-6 shrink-0" />
+      </a>
+    </span>
   );
 }

@@ -1,6 +1,8 @@
 import type { RouteId } from '../data/pages';
 import { hrefFor } from './Header';
 import Logo from './Logo';
+import { ContactIconButtons } from './ContactIcons';
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, CONTACT_WHATSAPP } from '../data/pages';
 
 function FooterCol({
   heading,
@@ -39,7 +41,7 @@ export default function Footer({ current }: { current: RouteId }) {
       <div className="mx-auto max-w-5xl px-4 py-10">
         <a
           href={hrefFor('home', current)}
-          className="mb-8 flex items-center gap-2"
+          className="mb-4 flex items-center gap-2"
           aria-label="JustWordCount — home"
         >
           <Logo variant="dark" className="h-9 w-9 shrink-0" />
@@ -47,6 +49,9 @@ export default function Footer({ current }: { current: RouteId }) {
             just word count<span className="text-royal">.</span>
           </span>
         </a>
+        <div className="mb-8">
+          <ContactIconButtons email={CONTACT_EMAIL} whatsapp={CONTACT_WHATSAPP} phoneTel={CONTACT_PHONE_TEL} phoneDisplay={CONTACT_PHONE_DISPLAY} onDark />
+        </div>
         <div className="grid gap-8 sm:grid-cols-3">
           <FooterCol
             heading="Tools"
