@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PAGES, type RouteId } from '../data/pages';
 import Logo from './Logo';
+import SiteSearch from './SiteSearch';
 
 export function rootFor(route: RouteId): string {
   // Relative link prefix back to the site root, for prerendered pages.
@@ -102,6 +103,10 @@ export default function Header({ current }: { current: RouteId }) {
             {menuOpen ? '✕' : '☰'}
           </span>
         </button>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-4 pb-3">
+        <SiteSearch current={current} />
       </div>
 
       {menuOpen && (

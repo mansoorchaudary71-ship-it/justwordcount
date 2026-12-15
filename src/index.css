@@ -5,6 +5,13 @@
    font service). Weights in use: Inter 400/500/600/700, Public Sans
    600/700; the variable files cover 100–900. */
 @font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/mona-sans-latin.woff2") format("woff2");
+}
+@font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 100 900;
@@ -44,35 +51,35 @@
  *   pill buttons, large-radius cards).
  */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-sans: "Mona Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Public Sans", "Inter", ui-sans-serif, system-ui,
+  --font-display: "Mona Sans", "Public Sans", "Inter", ui-sans-serif, system-ui,
     sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  --color-royal: #1e51ee;
-  --color-royal-dark: #1840c4;
-  --color-navy: #021685;
-  --color-navy-soft: #283f85;
+  --color-royal: #ea4c89;
+  --color-royal-dark: #d93d7a;
+  --color-navy: #0d0c22;
+  --color-navy-soft: #3d3d4e;
   /* v11 RONIN banner tokens (sampled from 1111.png). */
-  --color-ronin-navy: #283b79;
-  --color-ronin-deep: #1b2a5f;
-  --color-cream: #f7f4f1;
-  --color-sand: #ebe6e6;
-  --color-sand-deep: #e4dedb;
-  --color-line-warm: #e2dbd8;
-  --color-peri: #c5d3ff;
-  --color-peri-soft: #e8ecf8;
-  --color-pale: #e1edf5;
-  --color-ink: #1c1c1c;
-  --color-body: #464646;
-  --color-muted: #6d6d6d;
-  --color-mist: #f0f0f0;
-  --color-line: #e6e6e6;
+  --color-ronin-navy: #0d0c22;
+  --color-ronin-deep: #0d0c22;
+  --color-cream: #ffffff;
+  --color-sand: #f3f3f4;
+  --color-sand-deep: #e7e7e9;
+  --color-line-warm: #e7e7e9;
+  --color-peri: #c9c8d3;
+  --color-peri-soft: #f3f3f4;
+  --color-pale: #f8f7f4;
+  --color-ink: #0d0c22;
+  --color-body: #3d3d4e;
+  --color-muted: #6e6d7a;
+  --color-mist: #f3f3f4;
+  --color-line: #e7e7e9;
   --color-teal: #108474;
-  --color-royal-bright: #2f6bff;
-  --color-sky-glow: #8fb8ff;
+  --color-royal-bright: #ea4c89;
+  --color-sky-glow: #f8bbd0;
 }
 
 @layer base {
@@ -81,8 +88,10 @@
   }
 
   body {
-    /* v11: warm off-white page canvas, like RONIN's warm background. */
-    background: #f7f4f1;
+    /* Dribbble-clean (2026-12-15): white canvas, generous line-height. */
+    background: #ffffff;
+    line-height: 1.6;
+    letter-spacing: -0.011em;
     color: var(--color-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -94,6 +103,10 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     color: var(--color-ink);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -120,7 +133,7 @@ textarea {
    name is kept so every H1 and the header wordmark pick up the new
    colour from this one place. */
 .text-gradient {
-  color: #283b79;
+  color: #0d0c22;
 }
 
 /* Hero panel: warm greige like the RONIN banner (sampled #EBE6E6),
@@ -129,15 +142,9 @@ textarea {
   position: relative;
   overflow: hidden;
   border-radius: 28px;
-  border: 1px solid #ddd5d2;
-  background:
-    radial-gradient(
-      420px 200px at 92% 0%,
-      rgba(255, 255, 255, 0.65),
-      transparent 70%
-    ),
-    linear-gradient(135deg, #f2edea 0%, #ebe6e6 55%, #e6dfdc 100%);
-  box-shadow: 0 24px 48px -24px rgba(27, 42, 95, 0.3);
+  border: 1px solid #ececec;
+  background: linear-gradient(135deg, #f8f7f4 0%, #f3f3f4 100%);
+  box-shadow: 0 12px 32px -20px rgba(27, 42, 95, 0.18);
 }
 
 /* Hero emblem tile (see HeroEmblem.tsx): rounded tile with a large navy
@@ -154,7 +161,7 @@ textarea {
   overflow: hidden;
   border-radius: 24px;
   border: 1px solid #e0d9d6;
-  background: linear-gradient(160deg, #ffffff 0%, #f6f1ee 100%);
+  background: #ffffff;
   box-shadow:
     0 20px 40px -20px rgba(27, 42, 95, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -175,7 +182,7 @@ textarea {
   position: absolute;
   inset: 0;
   transform: translate(9px, 11px);
-  color: #c5d3ff;
+  color: #e7e7e9;
   opacity: 0.55;
 }
 /* The ghost is one flat tint, even for two-tone glyphs (case "aA"). */
@@ -184,7 +191,7 @@ textarea {
 }
 .hero-emblem-main {
   position: relative;
-  color: #283b79;
+  color: #0d0c22;
 }
 .hero-emblem-letter {
   font-family: var(--font-display);
@@ -228,14 +235,14 @@ textarea {
    pill, navy text, there) — inverted here so it reads on the white
    header. Was a royal gradient. */
 .gradient-pill {
-  background: #283b79;
+  background: #0d0c22;
   color: #fff;
   box-shadow: 0 8px 16px -8px rgba(40, 59, 121, 0.55);
 }
 
 /* Primary CTA: solid RONIN navy + lift on hover. Was a royal gradient. */
 .btn-primary {
-  background: #283b79;
+  background: #0d0c22;
   box-shadow: 0 10px 20px -8px rgba(40, 59, 121, 0.5);
   transition:
     transform 0.15s ease,
@@ -244,7 +251,7 @@ textarea {
 }
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #1b2a5f;
+  background: #3d3d4e;
   box-shadow: 0 14px 26px -10px rgba(27, 42, 95, 0.55);
 }
 .btn-primary:active:not(:disabled) {
@@ -280,19 +287,19 @@ textarea {
   position: absolute;
   inset: 0 0 auto 0;
   height: 4px;
-  background: linear-gradient(90deg, #283b79, #1e51ee 55%, #1b2a5f);
+  background: linear-gradient(90deg, #0d0c22, #ea4c89 55%, #0d0c22);
 }
 .tool-card:focus-within {
-  border-color: rgba(30, 81, 238, 0.55);
+  border-color: rgba(234, 76, 137, 0.55);
   box-shadow:
-    0 0 0 4px rgba(30, 81, 238, 0.12),
+    0 0 0 4px rgba(234, 76, 137, 0.12),
     0 24px 44px -24px rgba(2, 22, 133, 0.4);
 }
 
 /* Primary stat card: deep navy, white figures. Was a royal gradient. */
 .stat-highlight {
   border: 0;
-  background: linear-gradient(135deg, #283b79 0%, #1b2a5f 100%);
+  background: linear-gradient(135deg, #0d0c22 0%, #0d0c22 100%);
   box-shadow: 0 16px 30px -14px rgba(27, 42, 95, 0.5);
 }
 
@@ -306,7 +313,7 @@ textarea {
 .card-lift:hover {
   transform: translateY(-3px);
   border-color: #d8cfc9;
-  box-shadow: 0 18px 34px -18px rgba(27, 42, 95, 0.28);
+  box-shadow: 0 10px 24px -16px rgba(27, 42, 95, 0.16);
 }
 
 /* Count feedback: the figure pops gently each time it changes. */
@@ -340,7 +347,7 @@ html.js-anim .reveal.is-visible {
 
 /* Footer: deep RONIN navy gradient with a warm hairline. */
 .footer-gradient {
-  background: linear-gradient(165deg, #1b2a5f 0%, #22336f 55%, #283b79 135%);
+  background: #0d0c22;
 }
 .footer-hairline {
   height: 1px;
@@ -368,3 +375,64 @@ html.js-anim .reveal.is-visible {
     transform: none;
   }
 }
+
+/* Dribbble search bar (2026-12-15): soft pill, segment, circular accent
+   button in JWC navy brand colour. */
+.search-bar {
+  background: #f3f4f6;
+  border: 1.5px solid transparent;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.search-bar:hover { background: #eef0f3; }
+.search-bar:focus-within {
+  background: #ffffff;
+  border-color: rgba(40, 59, 121, 0.28);
+  box-shadow: 0 0 0 4px rgba(40, 59, 121, 0.10);
+}
+.search-bar-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; flex: none; border-radius: 9999px;
+  background: #ea4c89; color: #ffffff; cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.search-bar-btn:hover { background: #d93d7a; transform: scale(1.04); }
+.search-bar-btn:active { transform: scale(0.97); }
+.search-bar-btn:focus-visible { outline: 3px solid rgba(40,59,121,.4); outline-offset: 2px; }
+.search-bar-seg {
+  flex: none; max-width: 8.5rem; appearance: none; -webkit-appearance: none;
+  background: transparent; border: 0; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 600; color: #334155;
+  padding: 0.5rem 1.1rem 0.5rem 0.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right center;
+}
+.search-bar-seg:focus-visible { outline: 3px solid rgba(40,59,121,.4); outline-offset: 2px; border-radius: 9999px; }
+@media (prefers-reduced-motion: reduce) {
+  .search-bar, .search-bar-btn { transition: none; }
+  .search-bar-btn:hover, .search-bar-btn:active { transform: none; }
+}
+
+/* Dribbble buttons & bars (2026-12-15, user emphasis):
+   dark solid pill primary (like Log in), soft light pill secondary,
+   circular pink accent, wash tab/filter bars. Unlayered so these win
+   over Tailwind utilities on the same elements. */
+.btn-primary {
+  background: #0d0c22;
+  color: #fff;
+  border: 0;
+  box-shadow: none;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) { background: #3d3d4e; box-shadow: none; }
+.btn-ghost {
+  background: #f3f3f4;
+  border: 1px solid transparent;
+  color: #0d0c22;
+  font-weight: 600;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #e7e7e9;
+  border-color: transparent;
+  color: #0d0c22;
+}
+.gradient-pill { background: #0d0c22; color: #fff; box-shadow: none; }
