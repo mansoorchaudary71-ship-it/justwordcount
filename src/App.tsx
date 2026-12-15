@@ -2,6 +2,7 @@ import type { RouteId } from './data/pages';
 import Header from './components/Header';
 import Breadcrumbs from './components/Breadcrumbs';
 import Footer from './components/Footer';
+import CookieBanner from './components/CookieBanner';
 import HomePage from './pages/HomePage';
 import CharacterCounterPage from './pages/CharacterCounterPage';
 import CaseConverterPage from './pages/CaseConverterPage';
@@ -78,6 +79,7 @@ export default function App({ route }: { route: RouteId }) {
         {route === 'tool-word-frequency' && <ToolWordFrequencyPage />}
       </main>
       <Footer current={route} />
+      <CookieBanner current={route} />
     </div>
   );
 }
