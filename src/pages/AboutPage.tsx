@@ -1,5 +1,6 @@
 import { PAGES } from '../data/pages';
 import { hrefFor } from '../components/Header';
+import FounderCard from '../components/FounderCard';
 
 export default function AboutPage() {
   const meta = PAGES.about;
@@ -14,7 +15,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="what-heading" className="mt-10">
         <h2 id="what-heading" className="text-2xl font-bold tracking-tight">
-          What it is
+          Our mission &amp; what we offer
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
           JustWordCount is a set of free writing tools that run in your
@@ -109,6 +110,39 @@ export default function AboutPage() {
           count as sentence ends. The site states these limits plainly so
           you can judge whether a count fits your purpose.
         </p>
+      </section>
+      <section aria-labelledby="standards-heading" className="mt-10">
+        <h2 id="standards-heading" className="text-2xl font-bold tracking-tight">
+          Verification standards
+        </h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-body">
+          Guide figures — essay lengths, character limits, words per page —
+          are checked against primary or clearly labelled reported sources,
+          and the guides say which is which. Counting rules are stated on
+          the site itself, limits are named plainly, and corrections are
+          welcome: if a count or a figure looks wrong, tell us and we will
+          check it.
+        </p>
+        <p className="mt-3 max-w-3xl leading-relaxed text-body">
+          Start with the{' '}
+          <a href={hrefFor('home', 'about')} className="font-medium text-royal hover:text-navy hover:underline">word counter</a>,{' '}
+          <a href={hrefFor('character-counter', 'about')} className="font-medium text-royal hover:text-navy hover:underline">character counter</a>,{' '}
+          <a href={hrefFor('tool-words-to-pages', 'about')} className="font-medium text-royal hover:text-navy hover:underline">words-to-pages converter</a>{' '}
+          or the{' '}
+          <a href={hrefFor('guide-character-limits', 'about')} className="font-medium text-royal hover:text-navy hover:underline">character limits guide</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="founder-heading" className="mt-10">
+        <h2 id="founder-heading" className="text-2xl font-bold tracking-tight">
+          Founder &amp; editorial transparency
+        </h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-body">
+          JustWordCount is an independent website, built and operated by
+          its founder. It is not affiliated with any university, exam board
+          or platform whose limits the guides describe.
+        </p>
+        <FounderCard />
       </section>
     </>
   );

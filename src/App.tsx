@@ -9,6 +9,8 @@ import AboutPage from './pages/AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
 import ContactPage from './pages/ContactPage';
 import TermsPage from './pages/TermsPage';
+import DisclaimerPage from './pages/DisclaimerPage';
+import CookiePolicyPage from './pages/CookiePolicyPage';
 import GuideEssayPage from './pages/GuideEssayPage';
 import GuideLimitsPage from './pages/GuideLimitsPage';
 import GuideWordsPerPage from './pages/GuideWordsPerPage';
@@ -31,6 +33,8 @@ export function routeFromPath(pathname: string): RouteId {
   if (p.endsWith('/privacy-policy')) return 'privacy';
   if (p.endsWith('/contact')) return 'contact';
   if (p.endsWith('/terms')) return 'terms';
+  if (p.endsWith('/disclaimer')) return 'disclaimer';
+  if (p.endsWith('/cookie-policy')) return 'cookie-policy';
   if (p.endsWith('/essay-word-count')) return 'guide-essay-word-count';
   if (p.endsWith('/character-limits')) return 'guide-character-limits';
   if (p.endsWith('/how-many-words-per-page')) return 'guide-words-per-page';
@@ -59,6 +63,8 @@ export default function App({ route }: { route: RouteId }) {
         {route === 'privacy' && <PrivacyPage />}
         {route === 'contact' && <ContactPage />}
         {route === 'terms' && <TermsPage />}
+        {route === 'disclaimer' && <DisclaimerPage />}
+        {route === 'cookie-policy' && <CookiePolicyPage />}
         {route === 'guide-essay-word-count' && <GuideEssayPage />}
         {route === 'guide-character-limits' && <GuideLimitsPage />}
         {route === 'guide-words-per-page' && <GuideWordsPerPage />}

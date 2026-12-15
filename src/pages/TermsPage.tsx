@@ -33,7 +33,7 @@ export default function TermsPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 14 December 2026.
+        Last updated: 15 December 2026.
       </p>
 
       <TermsSection id="service-heading" heading="The service">
@@ -46,7 +46,7 @@ export default function TermsPage() {
         </p>
       </TermsSection>
 
-      <TermsSection id="asis-heading" heading="Provided as-is">
+      <TermsSection id="asis-heading" heading="Accuracy of counts & estimates">
         <p>
           The tools are provided “as is”, without any warranty. Counts
           follow the rules stated on the site — a word is a run of
@@ -76,6 +76,15 @@ export default function TermsPage() {
         </p>
       </TermsSection>
 
+      <TermsSection id="ip-heading" heading="Intellectual property & governing law">
+        <p>
+          The guides, tool design and original content on JustWordCount
+          belong to JustWordCount (Muhammad Mansoor Haider). Your own text
+          stays yours — we claim no rights over anything you type or
+          paste. These terms are governed by the laws of Pakistan, with
+          Lahore as the jurisdiction.
+        </p>
+      </TermsSection>
       <TermsSection id="changes-heading" heading="Changes">
         <p>
           We may change these terms or the tools at any time — for example,

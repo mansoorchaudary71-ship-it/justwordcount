@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { CONTACT_EMAIL, PAGES } from '../data/pages';
+import { CONTACT_EMAIL, PAGE_FAQS, PAGES } from '../data/pages';
+import FounderCard from '../components/FounderCard';
+import Faq from '../components/Faq';
 import { buildMailto } from '../lib/contact';
 
 const inputClass =
@@ -9,7 +11,7 @@ export default function ContactPage() {
   const meta = PAGES.contact;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
+  const [subject, setSubject] = useState('General inquiry');
   const [message, setMessage] = useState('');
   const [opened, setOpened] = useState(false);
 
@@ -30,6 +32,8 @@ export default function ContactPage() {
       <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
         {meta.intro}
       </p>
+
+      <FounderCard />
 
       <div className="mt-6 rounded-[20px] border border-line bg-white p-5 shadow-sm sm:p-6">
         <h2 className="font-display text-lg font-bold">
@@ -104,16 +108,20 @@ export default function ContactPage() {
             htmlFor="contact-subject"
             className="block text-sm font-semibold text-ink"
           >
-            Subject <span className="font-normal text-muted">(optional)</span>
+            Subject
           </label>
-          <input
+          <select
             id="contact-subject"
-            type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="Bug report, feature idea, question…"
             className={inputClass}
-          />
+          >
+            <option>Counting issue</option>
+            <option>Broken link or page</option>
+            <option>Guide or limit correction</option>
+            <option>Feature idea</option>
+            <option>General inquiry</option>
+          </select>
         </div>
         <div className="mt-4">
           <label
@@ -167,6 +175,7 @@ export default function ContactPage() {
           you sent.
         </p>
       </div>
+      <Faq items={PAGE_FAQS.contact} heading="Contact questions" />
     </>
   );
 }

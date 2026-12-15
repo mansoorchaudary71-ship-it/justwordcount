@@ -85,10 +85,12 @@ export default function Footer({ current }: { current: RouteId }) {
             heading="Company"
             current={current}
             links={[
-              { route: 'about', label: 'About' },
+              { route: 'about', label: 'About JustWordCount' },
               { route: 'contact', label: 'Contact' },
               { route: 'privacy', label: 'Privacy Policy' },
-              { route: 'terms', label: 'Terms of Service' },
+              { route: 'terms', label: 'Terms of Use' },
+              { route: 'disclaimer', label: 'Disclaimer' },
+              { route: 'cookie-policy', label: 'Cookie Policy' },
             ]}
           />
         </div>
@@ -99,7 +101,7 @@ export default function Footer({ current }: { current: RouteId }) {
             only in your browser.
           </p>
           <p className="mt-2 text-white/60">
-            © 2026 JustWordCount — count words and characters online, free.
+            © 2026 JustWordCount, operated by Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan — count words and characters online, free.
           </p>
         </div>
       </div>

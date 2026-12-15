@@ -26,6 +26,8 @@ const files = {
   privacy: 'privacy-policy/index.html',
   contact: 'contact/index.html',
   terms: 'terms/index.html',
+  disclaimer: 'disclaimer/index.html',
+  'cookie-policy': 'cookie-policy/index.html',
   'guide-essay-word-count': 'essay-word-count/index.html',
   'guide-character-limits': 'character-limits/index.html',
   'guide-words-per-page': 'how-many-words-per-page/index.html',
@@ -241,9 +243,9 @@ for (const meta of routes) {
 // --- site-wide ---
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-check(sitemapUrls.length === 18, `sitemap has ${sitemapUrls.length} URLs (want 18)`);
+check(sitemapUrls.length === 20, `sitemap has ${sitemapUrls.length} URLs (want 20)`);
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-check(lastmods.length === 18, `sitemap has ${lastmods.length} lastmod entries (want 18)`);
+check(lastmods.length === 20, `sitemap has ${lastmods.length} lastmod entries (want 20)`);
 for (const meta of routes) {
   check(sitemapUrls.includes(`${SITE}/${meta.path}`), `sitemap missing ${SITE}/${meta.path}`);
 }

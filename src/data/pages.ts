@@ -6,6 +6,8 @@ export type RouteId =
   | 'privacy'
   | 'contact'
   | 'terms'
+  | 'disclaimer'
+  | 'cookie-policy'
   | 'guide-essay-word-count'
   | 'guide-character-limits'
   | 'guide-words-per-page'
@@ -29,6 +31,15 @@ export interface PageMeta {
 }
 
 export const CONTACT_EMAIL = 'support@justwordcount.com';
+
+/** Verified entity data, identical on every Company & Trust page. */
+export const FOUNDER_NAME = 'Muhammad Mansoor Haider';
+export const FOUNDER_ADDRESS = 'H3, Johar Town, Lahore, Pakistan';
+export const CONTACT_PHONE_DISPLAY = '03409290101';
+export const CONTACT_PHONE_TEL = 'tel:+923409290101';
+export const CONTACT_WHATSAPP = 'https://wa.me/923409290101';
+export const SUPPORT_HOURS = 'Monday – Saturday, 9:00 AM – 6:00 PM PKT';
+export const TRUST_UPDATED = '15 December 2026';
 
 export const PAGES: Record<RouteId, PageMeta> = {
   home: {
@@ -64,42 +75,62 @@ export const PAGES: Record<RouteId, PageMeta> = {
   about: {
     route: 'about',
     path: 'about/',
-    title: 'About JustWordCount — Free Word Counter, No Sign-Up',
+    title: 'About JustWordCount — Free Word & Character Counter',
     description:
-      'JustWordCount is a free, client-side word counter, character counter and case converter. No account, no uploads — your text never leaves your browser.',
-    h1: 'About JustWordCount',
+      'About JustWordCount: free word, character, sentence and paragraph counters plus guides, run by Muhammad Mansoor Haider. No sign-up, nothing uploaded.',
+    h1: 'About JustWordCount: Free Word & Character Counting Tools',
     intro:
-      'JustWordCount is a free set of writing tools that run in your browser: word, character, sentence and paragraph counters, a case converter, and reading-time, word-frequency and words-to-pages tools. No account is needed, and your text is not uploaded.',
+      'JustWordCount is a free, independent set of writing tools — word, character, sentence and paragraph counters, a case converter and practical guides — that run entirely in your browser. No account, no uploads: your text never leaves your device.',
   },
   privacy: {
     route: 'privacy',
     path: 'privacy-policy/',
     title: 'Privacy Policy — JustWordCount (Nothing Uploaded)',
     description:
-      'JustWordCount privacy policy: your text never leaves your browser, no accounts, no cookies, no analytics. Read the short, plain policy.',
-    h1: 'Privacy Policy',
+      'JustWordCount privacy policy: text is counted in your browser and never uploaded. No accounts, no cookies, no analytics, no ads. Plain, short policy.',
+    h1: 'Privacy Policy — JustWordCount',
     intro:
-      'Short version: counting happens in your browser and your text is not uploaded. The word counter saves your text and word goal only in your own browser; Clear deletes the saved text and Clear goal deletes the goal. The full policy is below.',
+      'Short version: counting happens in your browser and your text is not uploaded to any server. The word counter saves your text and word goal only in your own browser; Clear deletes the saved text and Clear goal deletes the goal. The full policy is below.',
   },
   contact: {
     route: 'contact',
     path: 'contact/',
-    title: 'Contact JustWordCount — support@justwordcount.com',
+    title: 'Contact JustWordCount — Support & Corrections',
     description:
-      'Contact JustWordCount: report a bug, suggest a feature or ask a question. Email support@justwordcount.com or use the form — it opens your own email app.',
-    h1: 'Contact Us',
+      'Contact JustWordCount: call or WhatsApp 03409290101, email support@justwordcount.com, or use the form. Support Mon–Sat, 9 AM–6 PM PKT, from Lahore.',
+    h1: 'Contact JustWordCount – Support, Corrections & Questions',
     intro:
-      'Found a bug, want a feature, or just have a question? Email us at support@justwordcount.com — or fill in the form below and it will open your own email app with the message ready to send.',
+      'Found a bug, want a feature, or have a question about a count? Call or WhatsApp us, email support@justwordcount.com, or use the form below — it opens your own email app with the message ready to send.',
   },
   terms: {
     route: 'terms',
     path: 'terms/',
-    title: 'Terms of Service — JustWordCount',
+    title: 'Terms of Use — JustWordCount Free Tools',
     description:
-      'JustWordCount terms of service: a free client-side tool, provided as-is, no account required. Read the short, plain terms.',
-    h1: 'Terms of Service',
+      'JustWordCount terms of use: free browser-based counting tools provided as-is, no account required. Personal use welcome; automated scraping is not.',
+    h1: 'Terms of Use — JustWordCount',
     intro:
-      'Plain-language terms for a free tool. JustWordCount is provided as-is, with no account and no cost — the terms below say what you can expect from us and what we expect from you.',
+      'Plain-language terms for free tools. JustWordCount is provided as-is, with no account and no cost — the terms below say what you can expect from us and what we expect from you.',
+  },
+  disclaimer: {
+    route: 'disclaimer',
+    path: 'disclaimer/',
+    title: 'Disclaimer — JustWordCount Counts & Guides',
+    description:
+      'JustWordCount disclaimer: counts and guides are informational estimates. Institutions count differently — always confirm limits with your marker.',
+    h1: 'Official Disclaimer — JustWordCount',
+    intro:
+      'JustWordCount is an independent, free writing-tools website operated by Muhammad Mansoor Haider. Counts, converters and guides are informational estimates, not official rulings — your institution, publisher or platform has the final word on its own limits.',
+  },
+  'cookie-policy': {
+    route: 'cookie-policy',
+    path: 'cookie-policy/',
+    title: 'Cookie Policy — JustWordCount (No Cookies Set)',
+    description:
+      'JustWordCount cookie policy: the site sets no cookies and runs no analytics or ads. Only your browser localStorage saves text and goal, on your device.',
+    h1: 'Cookie Policy — JustWordCount',
+    intro:
+      'JustWordCount sets no cookies. The only storage the site uses is your own browser localStorage, which keeps your counter text and word goal on your device so a reload can restore them.',
   },
   'guide-essay-word-count': {
     route: 'guide-essay-word-count',
@@ -268,6 +299,24 @@ export const HOME_FAQS: FaqItem[] = [
 /** FAQs that get FAQPage schema — one set per page that shows an FAQ. */
 export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
   home: HOME_FAQS,
+  contact: [
+    {
+      q: 'How do I report a wrong count?',
+      a: 'Email support@justwordcount.com or WhatsApp 03409290101 with a short example of the text, the count you expected, and your browser name. Counting rules are stated on the site — a word is a run of characters with no whitespace, hyphenated words count as one, and abbreviations such as “Mr.” count as sentence ends.',
+    },
+    {
+      q: 'Is my text uploaded when I use the counter?',
+      a: 'No. Counting runs in your browser. The word counter auto-saves your text and word goal in your own browser storage only; Clear deletes the saved text and Clear goal deletes the goal.',
+    },
+    {
+      q: 'Can JustWordCount change my essay or document?',
+      a: 'No. The tools only count and convert text you paste; they cannot edit your document, submit work, or change any institution record. Your text stays yours.',
+    },
+    {
+      q: 'When will I get a reply?',
+      a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Include an email address if you want a reply — without one, we cannot answer back.',
+    },
+  ],
   'guide-essay-word-count': [
     {
       q: 'What is the minimum word count for IELTS Writing Task 2?',

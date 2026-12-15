@@ -12,6 +12,8 @@ const ROUTE_HEADINGS: Record<RouteId, string> = {
   privacy: 'The free tools, still private',
   contact: 'More tools to explore',
   terms: 'The tools these terms cover',
+  disclaimer: 'The tools this disclaimer covers',
+  'cookie-policy': 'The free tools, still cookie-free',
   'guide-essay-word-count': 'More essay and counting help',
   'guide-character-limits': 'More character and word help',
   'guide-words-per-page': 'More pages, words and guides',

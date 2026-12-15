@@ -40,9 +40,15 @@ const TOOL_ROUTES = new Set([
 ]);
 
 function webPageJsonLd(meta, canonical) {
+  const type =
+    meta.route === 'about'
+      ? 'AboutPage'
+      : meta.route === 'contact'
+        ? 'ContactPage'
+        : 'WebPage';
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': type,
     name: meta.title,
     url: canonical,
     description: meta.description,
@@ -84,6 +90,23 @@ function organizationJsonLd() {
     name: 'JustWordCount',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/favicon.svg`,
+    email: 'support@justwordcount.com',
+    telephone: '+92-340-9290101',
+    founder: { '@type': 'Person', name: 'Muhammad Mansoor Haider' },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'H3, Johar Town',
+      addressLocality: 'Lahore',
+      addressCountry: 'PK',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'support@justwordcount.com',
+      telephone: '+92-340-9290101',
+      areaServed: 'PK',
+      availableLanguage: ['en', 'ur'],
+    },
   };
 }
 
@@ -132,7 +155,10 @@ function buildHead(meta) {
   const ogImageAlt = 'JustWordCount — free word counter, character counter and case converter';
   const schemas = [webPageJsonLd(meta, canonical)];
   if (TOOL_ROUTES.has(meta.route)) schemas.push(webAppJsonLd(meta, canonical));
-  if (meta.route === 'home') schemas.push(organizationJsonLd());
+  if (
+    ['home', 'about', 'contact', 'privacy', 'terms', 'disclaimer', 'cookie-policy'].includes(meta.route)
+  )
+    schemas.push(organizationJsonLd());
   const breadcrumb = breadcrumbJsonLd(meta);
   if (breadcrumb) schemas.push(breadcrumb);
   const howTo = howToJsonLd(meta.route);

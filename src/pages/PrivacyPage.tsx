@@ -1,5 +1,6 @@
 import { PAGES } from '../data/pages';
 import { hrefFor } from '../components/Header';
+import FounderCard from '../components/FounderCard';
 
 function PolicySection({
   id,
@@ -33,7 +34,7 @@ export default function PrivacyPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 14 December 2026.
+        Last updated: 15 December 2026.
       </p>
 
       <PolicySection id="collect-heading" heading="What we collect">
@@ -57,8 +58,12 @@ export default function PrivacyPage() {
       <PolicySection id="cookies-heading" heading="Cookies and tracking">
         <p>
           The site code sets no cookies and loads no analytics or
-          advertising scripts. If that changes, this policy will be
-          updated and the date above will change with it.
+          advertising scripts, so there are no advertising cookies —
+          including Google AdSense or DoubleClick DART cookies — on this
+          site today. If advertising or analytics is ever added, this
+          policy and the cookie policy will be updated first, with the
+          opt-out controls that apply, and the date above will change
+          with it.
         </p>
         <p>
           The fonts on this site (Inter and Public Sans) are hosted on
@@ -95,6 +100,16 @@ export default function PrivacyPage() {
           If this policy changes, the “last updated” date above changes
           with it. Check this page when you want the current wording.
         </p>
+      </PolicySection>
+      <PolicySection id="privacy-contact-heading" heading="Data privacy contact">
+        <p>
+          Questions about this policy, or about anything stored in your
+          browser, go to the site operator below. Because your text is
+          never uploaded, there is no server copy for us to delete — Clear
+          in the counter, or clearing site data in your browser, removes
+          the local copy.
+        </p>
+        <FounderCard />
       </PolicySection>
     </>
   );
