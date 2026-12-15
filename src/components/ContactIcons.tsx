@@ -78,10 +78,10 @@ export function ContactIconButtons({
   onDark?: boolean;
 }) {
   const base =
-    'inline-flex h-12 w-12 items-center justify-center rounded-full shadow-sm transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ea4c89]';
+    'inline-flex h-12 w-12 items-center justify-center rounded-full shadow-sm transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]';
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <a href={`mailto:${email}`} aria-label={`Email ${email}`} title={`Email ${email}`} className={`${base} bg-[#ea4c89] text-white hover:bg-[#d63d7a]`}>
+      <a href={`mailto:${email}`} aria-label={`Email ${email}`} title={`Email ${email}`} className={`${base} bg-[#2563eb] text-white hover:bg-[#1d4ed8]`}>
         <EmailIcon className="h-6 w-6 shrink-0" />
       </a>
       <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${phoneDisplay}`} title={`WhatsApp ${phoneDisplay}`} className={`${base} bg-[#25d366] text-white hover:bg-[#1eb85a]`}>

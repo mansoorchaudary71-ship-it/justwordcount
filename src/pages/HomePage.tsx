@@ -1,5 +1,5 @@
 import { PAGES } from '../data/pages';
-import Hero from '../components/Hero';
+import HomeHero from '../components/HomeHero';
 import WordCounterTool from '../components/WordCounterTool';
 import Faq from '../components/Faq';
 import Sources from '../components/Sources';
@@ -10,7 +10,7 @@ export default function HomePage() {
   const meta = PAGES.home;
   return (
     <>
-      <Hero h1={meta.h1} intro={meta.intro} emblem="w" />
+      <HomeHero intro={meta.intro} />
 
       <div className="mt-6">
         <WordCounterTool

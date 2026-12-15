@@ -58,9 +58,9 @@
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  --color-royal: #ea4c89;
-  --color-royal-dark: #d93d7a;
-  --color-navy: #0d0c22;
+  --color-royal: #2563eb;
+  --color-royal-dark: #1d4ed8;
+  --color-navy: #071b3a;
   --color-navy-soft: #3d3d4e;
   /* v11 RONIN banner tokens (sampled from 1111.png). */
   --color-ronin-navy: #0d0c22;
@@ -78,8 +78,8 @@
   --color-mist: #f3f3f4;
   --color-line: #e7e7e9;
   --color-teal: #108474;
-  --color-royal-bright: #ea4c89;
-  --color-sky-glow: #f8bbd0;
+  --color-royal-bright: #2563eb;
+  --color-sky-glow: #bfdbfe;
 }
 
 @layer base {
@@ -287,19 +287,19 @@ textarea {
   position: absolute;
   inset: 0 0 auto 0;
   height: 4px;
-  background: linear-gradient(90deg, #0d0c22, #ea4c89 55%, #0d0c22);
+  background: linear-gradient(90deg, #071b3a, #f59e0b 55%, #2563eb);
 }
 .tool-card:focus-within {
-  border-color: rgba(234, 76, 137, 0.55);
+  border-color: rgba(37, 99, 235, 0.55);
   box-shadow:
-    0 0 0 4px rgba(234, 76, 137, 0.12),
+    0 0 0 4px rgba(37, 99, 235, 0.12),
     0 24px 44px -24px rgba(2, 22, 133, 0.4);
 }
 
 /* Primary stat card: deep navy, white figures. Was a royal gradient. */
 .stat-highlight {
   border: 0;
-  background: linear-gradient(135deg, #0d0c22 0%, #0d0c22 100%);
+  background: linear-gradient(135deg, #071b3a 0%, #1d4ed8 100%);
   box-shadow: 0 16px 30px -14px rgba(27, 42, 95, 0.5);
 }
 
@@ -360,7 +360,7 @@ html.js-anim .reveal.is-visible {
 
 /* Footer: deep RONIN navy gradient with a warm hairline. */
 .footer-gradient {
-  background: #0d0c22;
+  background: #071b3a;
 }
 .footer-hairline {
   height: 1px;
@@ -405,10 +405,10 @@ html.js-anim .reveal.is-visible {
 .search-bar-btn {
   display: inline-flex; align-items: center; justify-content: center;
   width: 48px; height: 48px; flex: none; border-radius: 9999px;
-  background: #ea4c89; color: #ffffff; cursor: pointer;
+  background: #f59e0b; color: #231300; cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-.search-bar-btn:hover { background: #d93d7a; transform: scale(1.04); }
+.search-bar-btn:hover { background: #d97706; color: #ffffff; transform: scale(1.04); }
 .search-bar-btn:active { transform: scale(0.97); }
 .search-bar-btn:focus-visible { outline: 3px solid rgba(40,59,121,.4); outline-offset: 2px; }
 .search-bar-seg {
@@ -427,7 +427,7 @@ html.js-anim .reveal.is-visible {
 
 /* Dribbble buttons & bars (2026-12-15, user emphasis):
    dark solid pill primary (like Log in), soft light pill secondary,
-   circular pink accent, wash tab/filter bars. Unlayered so these win
+   circular amber accent, wash tab/filter bars. Unlayered so these win
    over Tailwind utilities on the same elements. */
 .btn-primary {
   background: #0d0c22;
@@ -449,3 +449,97 @@ html.js-anim .reveal.is-visible {
   color: #0d0c22;
 }
 .gradient-pill { background: #0d0c22; color: #fff; box-shadow: none; }
+
+/* Deep blue + amber recolor (2026-12-15): primary pills navy. */
+.btn-primary { background: #071b3a; }
+.btn-primary:hover:not(:disabled) { background: #0b2a5c; }
+.gradient-pill { background: #071b3a; }
+
+/* Home hero 4C-D Goal Podium Tower (2026-12-15): light blue/amber
+   stage, copy left, centred stacked blocks + progress ring right.
+   Fixed scene heights (zero CLS), CSS only. */
+.hero4 {
+  position: relative; overflow: hidden; border-radius: 26px;
+  border: 1px solid #dbeafe;
+  background:
+    radial-gradient(700px 430px at 82% 0%, rgba(37,99,235,.20), transparent 58%),
+    linear-gradient(125deg, #ffffff, #eef4ff 58%, #fdf3e0);
+  box-shadow: 0 24px 60px -28px rgba(7,27,58,.35);
+  min-height: 472px;
+}
+.hero4-copy { position: relative; z-index: 6; padding: 40px 20px 0; max-width: 480px; }
+.hero4-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #2563eb; }
+.hero4-h1 { font-size: 40px; line-height: 1.04; letter-spacing: -.03em; font-weight: 850; margin: 12px 0 14px; color: #0d0c22; }
+.hero4-sub { font-size: 16.5px; line-height: 1.5; color: #3d3d4e; max-width: 420px; }
+.hero4-cta { display: flex; gap: 14px; margin-top: 24px; align-items: center; flex-wrap: wrap; }
+.hero4-btn {
+  padding: 14px 26px; border: 0; border-radius: 999px; font-weight: 800; font-size: 15px;
+  color: #231300; background: linear-gradient(90deg, #f59e0b, #f97316);
+  box-shadow: 0 14px 30px rgba(245,158,11,.45); cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.hero4-btn:hover { transform: translateY(-1px); box-shadow: 0 18px 34px rgba(245,158,11,.5); }
+.hero4-btn:focus-visible, .hero4-ghost:focus-visible { outline: 3px solid rgba(37,99,235,.5); outline-offset: 3px; }
+.hero4-ghost { font-weight: 700; font-size: 14.5px; color: #0d0c22; text-decoration: underline; text-underline-offset: 4px; }
+.hero4-note { font-size: 12px; color: #6e6d7a; margin-top: 10px; }
+.hero4-trust {
+  position: relative; z-index: 6; display: flex; flex-wrap: wrap; gap: 10px 26px;
+  padding: 22px 20px 26px; font-size: 13.5px; font-weight: 700; color: #3d3d4e;
+}
+.hero4-trust b { font-size: 17px; color: #071b3a; }
+.hero4-tower { position: relative; height: 316px; margin-top: 2px; }
+.hero4-block {
+  position: absolute; left: 50%; border-radius: 16px; padding: 12px 20px 12px 84px;
+  color: #fff; box-shadow: -18px 26px 42px rgba(7,27,58,.30);
+  transform: translateX(-50%) rotateY(-12deg) rotateX(5deg);
+}
+.hero4-block::before {
+  content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.34), transparent 46%);
+}
+.hero4-block small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.hero4-block b { font-size: 23px; letter-spacing: -.02em; line-height: 1.15; }
+.hero4-line { height: 7px; border-radius: 5px; background: rgba(255,255,255,.55); margin: 5px 0; }
+.hero4-t1 { bottom: 0; width: min(390px, 92%); background: linear-gradient(140deg, #3b82f6, #2563eb); z-index: 2; }
+.hero4-t2 { bottom: 74px; width: min(330px, 80%); background: linear-gradient(140deg, #2563eb, #1d4ed8); z-index: 3; }
+.hero4-t3 { bottom: 148px; width: min(270px, 68%); background: linear-gradient(140deg, #071b3a, #0b2a5c); z-index: 4; }
+.hero4-t4 { bottom: 222px; width: min(230px, 58%); padding-left: 20px; text-align: center; background: linear-gradient(140deg, #fbbf24, #d97706); z-index: 5; }
+.hero4-t4 .hero4-line { margin-inline: auto; }
+.hero4-ring {
+  position: absolute; left: 76%; top: -6px; transform: translateX(-50%); z-index: 7;
+  width: 96px; height: 96px; border-radius: 50%;
+  background: conic-gradient(#f59e0b 0 26%, #dbeafe 26% 100%);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 18px 36px rgba(7,27,58,.30);
+}
+.hero4-ring span {
+  width: 72px; height: 72px; border-radius: 50%; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.hero4-ring b { font-size: 21px; color: #071b3a; line-height: 1.1; }
+.hero4-ring small { font-size: 9.5px; font-weight: 800; letter-spacing: .12em; color: #b45309; }
+@media (min-width: 900px) {
+  .hero4 { min-height: 472px; }
+  .hero4-copy { position: absolute; left: 44px; top: 64px; padding: 0; width: 440px; }
+  .hero4-h1 { font-size: 47px; }
+  .hero4-tower { position: absolute; right: 64px; top: 54px; width: 430px; height: 396px; margin: 0; }
+  .hero4-t1 { bottom: 0; } .hero4-t2 { bottom: 92px; }
+  .hero4-t3 { bottom: 184px; } .hero4-t4 { bottom: 276px; }
+  .hero4-ring { left: 78%; top: -30px; width: 118px; height: 118px; }
+  .hero4-ring span { width: 88px; height: 88px; }
+  .hero4-ring b { font-size: 23px; }
+  .hero4-trust { position: absolute; left: 44px; bottom: 26px; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero4-btn { transition: none; }
+  .hero4-btn:hover { transform: none; }
+}
+@media (max-width: 899px) {
+  .hero4-tower { transform: scale(.88); transform-origin: top center; height: 282px; }
+  .hero4-copy { padding-top: 32px; }
+}
+@media (max-width: 899px) {
+  .hero4-tower { margin-top: 20px; }
+  .hero4-ring { left: 84%; top: 2px; }
+  .hero4-note { position: relative; z-index: 6; }
+}

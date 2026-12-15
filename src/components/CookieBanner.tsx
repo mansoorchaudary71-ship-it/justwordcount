@@ -56,7 +56,7 @@ export default function CookieBanner({ current }: { current: RouteId }) {
         saved text and goal.{' '}
         <a
           href={hrefFor('cookie-policy', current)}
-          className="font-semibold text-[#0d0c22] underline decoration-[#ea4c89] decoration-2 underline-offset-2 hover:text-[#ea4c89]"
+          className="font-semibold text-[#0d0c22] underline decoration-[#f59e0b] decoration-2 underline-offset-2 hover:text-[#2563eb]"
         >
           Cookie Policy
         </a>
@@ -65,14 +65,14 @@ export default function CookieBanner({ current }: { current: RouteId }) {
         <button
           type="button"
           onClick={() => choose('accepted')}
-          className="btn-primary min-h-11 flex-1 rounded-full px-6 py-2.5 text-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#ea4c89] sm:flex-none"
+          className="btn-primary min-h-11 flex-1 rounded-full px-6 py-2.5 text-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] sm:flex-none"
         >
           Accept
         </button>
         <button
           type="button"
           onClick={() => choose('declined')}
-          className="btn-ghost min-h-11 flex-1 rounded-full px-6 py-2.5 text-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#ea4c89] sm:flex-none"
+          className="btn-ghost min-h-11 flex-1 rounded-full px-6 py-2.5 text-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] sm:flex-none"
         >
           Decline
         </button>

@@ -84,7 +84,7 @@ export default function Header({ current }: { current: RouteId }) {
         >
           <Logo className="h-9 w-9 shrink-0" />
           <span className="font-display text-lg font-extrabold tracking-tight text-ink">
-            just word count<span className="text-royal">.</span>
+            just word count<span className="text-[#f59e0b]">.</span>
           </span>
         </a>
 

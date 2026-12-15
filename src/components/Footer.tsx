@@ -36,7 +36,7 @@ function FooterCol({
 
 export default function Footer({ current }: { current: RouteId }) {
   return (
-    <footer className="footer-gradient text-white">
+    <footer id="site-tools" className="footer-gradient text-white">
       <div className="footer-hairline" />
       <div className="mx-auto max-w-5xl px-4 py-10">
         <a
@@ -46,7 +46,7 @@ export default function Footer({ current }: { current: RouteId }) {
         >
           <Logo variant="dark" className="h-9 w-9 shrink-0" />
           <span className="font-display text-lg font-extrabold tracking-tight text-white">
-            just word count<span className="text-royal">.</span>
+            just word count<span className="text-[#f59e0b]">.</span>
           </span>
         </a>
         <div className="mb-8">
