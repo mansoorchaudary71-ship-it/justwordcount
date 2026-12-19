@@ -33,6 +33,9 @@ export default function ContactPage() {
       <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
         {meta.intro}
       </p>
+      <p className="mt-3 max-w-3xl text-sm text-muted">
+        Last updated: 15 December 2026.
+      </p>
 
       <FounderCard />
 

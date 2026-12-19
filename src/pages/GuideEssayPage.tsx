@@ -278,7 +278,7 @@ export default function GuideEssayPage() {
       </p>
 
       <Sources
-        verified={false}
+        updated="14 December 2026"
         items={[
           { label: "British Council IELTS Writing format — 60 minutes, Task 1 at least 150 words, Task 2 at least 250 words", href: "https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/writing" },
           { label: "Typical essay ranges are planning guides; your assignment brief sets the target and the counting rules" },

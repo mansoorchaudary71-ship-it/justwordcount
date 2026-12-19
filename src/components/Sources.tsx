@@ -6,9 +6,11 @@
 export default function Sources({
   items,
   verified,
+  updated,
 }: {
   items: { label: string; href?: string }[];
   verified?: boolean;
+  updated?: string;
 }) {
   return (
     <section aria-labelledby="sources-heading" className="mt-12">
@@ -18,6 +20,11 @@ export default function Sources({
       {verified && (
         <p className="mt-2 text-sm text-muted">
           Last verified 14 December 2026.
+        </p>
+      )}
+      {!verified && updated && (
+        <p className="mt-2 text-sm text-muted">
+          {`Last updated: ${updated}.`}
         </p>
       )}
       <ul className="mt-3 max-w-3xl list-disc space-y-1 pl-5 text-sm leading-relaxed text-body">

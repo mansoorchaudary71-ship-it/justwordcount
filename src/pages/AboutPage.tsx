@@ -12,6 +12,9 @@ export default function AboutPage() {
       <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body">
         {meta.intro}
       </p>
+      <p className="mt-3 max-w-3xl text-sm text-muted">
+        Last updated: 15 December 2026.
+      </p>
 
       <section aria-labelledby="what-heading" className="mt-10">
         <h2 id="what-heading" className="text-2xl font-bold tracking-tight">

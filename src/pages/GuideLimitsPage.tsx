@@ -248,7 +248,7 @@ export default function GuideLimitsPage() {
       </p>
 
       <Sources
-        verified={false}
+        updated="14 December 2026"
         items={[
           { label: "X developer docs — counting characters", href: "https://developer.x.com/en/docs/counting-characters" },
           { label: "LinkedIn Help — posts up to 3,000 characters", href: "https://www.linkedin.com/help/linkedin/answer/a525301/sharing-articles-or-links?lang=en" },

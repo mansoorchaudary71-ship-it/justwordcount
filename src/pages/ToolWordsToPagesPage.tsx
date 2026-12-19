@@ -213,7 +213,7 @@ export default function ToolWordsToPagesPage() {
       </p>
 
       <Sources
-        verified={false}
+        updated="14 December 2026"
         items={[
           { label: "250 double-spaced / 500 single-spaced words per page — a long-standing planning convention at 12pt Times New Roman with 1-inch margins, not a measurement; measure your own formatting for an exact figure" },
         ]}

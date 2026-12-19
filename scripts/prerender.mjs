@@ -39,7 +39,23 @@ const TOOL_ROUTES = new Set([
   'tool-word-frequency',
 ]);
 
+// Honest page dates matching public/sitemap.xml lastmod: content pages
+// were last changed 2026-12-14, the six trust/legal pages 2026-12-15.
+// Move a date only when that page's content actually changes, and keep
+// the sitemap lastmod in step.
+const LEGAL_ROUTES = new Set([
+  'about',
+  'privacy',
+  'contact',
+  'terms',
+  'disclaimer',
+  'cookie-policy',
+]);
+
 function webPageJsonLd(meta, canonical) {
+  const pageDate = LEGAL_ROUTES.has(meta.route)
+    ? '2026-12-15'
+    : '2026-12-14';
   const type =
     meta.route === 'about'
       ? 'AboutPage'
@@ -52,6 +68,8 @@ function webPageJsonLd(meta, canonical) {
     name: meta.title,
     url: canonical,
     description: meta.description,
+    datePublished: pageDate,
+    dateModified: pageDate,
     isPartOf: { '@type': 'WebSite', name: 'JustWordCount', url: `${SITE_URL}/` },
   };
 }
