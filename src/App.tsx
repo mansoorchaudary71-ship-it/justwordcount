@@ -54,8 +54,9 @@ export function routeFromPath(pathname: string): RouteId {
 export default function App({ route }: { route: RouteId }) {
   return (
     <div className="flex min-h-screen flex-col">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-royal focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white">Skip to main content</a>
       <Header current={route} />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-10">
+      <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-10">
         <Breadcrumbs current={route} />
         {route === 'home' && <HomePage />}
         {route === 'character-counter' && <CharacterCounterPage />}

@@ -15,12 +15,17 @@ export default function ContactPage() {
   const [subject, setSubject] = useState('General inquiry');
   const [message, setMessage] = useState('');
   const [opened, setOpened] = useState(false);
+  const [error, setError] = useState('');
 
   const canSend = message.trim() !== '';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSend) return;
+    if (!canSend) {
+      setError('Please write a message first — the message box is empty.');
+      return;
+    }
+    setError('');
     window.location.href = buildMailto({ name, email, subject, message });
     setOpened(true);
   };
@@ -65,6 +70,7 @@ export default function ContactPage() {
 
       <form
         onSubmit={handleSubmit}
+        noValidate
         className="mt-6 rounded-[20px] border border-line bg-white p-5 shadow-sm sm:p-6"
       >
         <div className="grid gap-4 sm:grid-cols-2">
@@ -133,26 +139,36 @@ export default function ContactPage() {
           <textarea
             id="contact-message"
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              if (error) setError('');
+            }}
             placeholder="Tell us what happened, or what you would like the tool to do…"
             rows={6}
             required
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'contact-message-error' : undefined}
             className={inputClass}
           />
+          {error && (
+            <p id="contact-message-error" role="alert" className="mt-2 text-sm font-medium text-red-700">
+              {error}
+            </p>
+          )}
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            disabled={!canSend}
-            className="inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-semibold text-white hover:bg-royal-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+            className="inline-flex items-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-semibold text-white hover:bg-royal-dark"
           >
             <EmailIcon />
             Open in my email app
           </button>
           {opened && (
             <p role="status" className="text-sm text-body">
-              Your email app should have opened with the message ready to
-              send.
+              Thank you — your email app should have opened with the message
+              ready to send. Press Send there and we will reply to the
+              address you gave.
             </p>
           )}
         </div>
