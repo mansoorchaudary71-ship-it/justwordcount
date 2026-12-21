@@ -34,7 +34,7 @@ export default function DisclaimerPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 15 December 2026.
+        Last updated: 21 December 2026.
       </p>
 
       <Section id="non-affiliation-heading" heading="Non-affiliation notice">
@@ -44,7 +44,58 @@ export default function DisclaimerPage() {
           or an official service of any university, school, exam board
           (including IELTS, Cambridge or Hugo Award bodies), publisher, or
           social platform (including X, LinkedIn, Instagram, YouTube,
-          TikTok or Facebook) mentioned in its guides.
+          TikTok or Facebook) mentioned in its guides. Those names are
+          used only so you can tell which service a limit or rule belongs
+          to; each name and trademark remains the property of its owner,
+          and naming a service here does not mean that service approves
+          of, sponsors, or has checked anything on this site.
+        </p>
+      </Section>
+
+      <Section
+        id="exact-estimate-heading"
+        heading="Which numbers are exact, and which are estimates"
+      >
+        <p>
+          The counters themselves are exact, but only under the counting
+          rules stated above: paste the same text twice and you get the
+          same figure both times. The estimate lies in whether those
+          rules match the rules of whoever will judge your work. A marker
+          who excludes the reference list, or a form that ignores spaces,
+          will produce a different total from identical words, and
+          neither total is wrong — they are answers to different
+          questions.
+        </p>
+        <p>
+          Converters and timers involve a second layer of approximation.
+          The words-to-pages converter assumes 250 words on a
+          double-spaced page and 500 on a single-spaced page, which is
+          why it lets you change that figure: a page of dialogue, a page
+          of dense argument and a page with a large table hold very
+          different amounts of writing. Reading time assumes 238 words
+          per minute and speaking time 150, both averages across many
+          readers and speakers. Your own pace, the difficulty of the
+          material and how much you pause will move the real time either
+          way, so treat those outputs as planning figures rather than
+          promises about a particular performance or deadline.
+        </p>
+      </Section>
+
+      <Section
+        id="uploaded-heading"
+        heading="Uploaded documents can count differently"
+      >
+        <p>
+          If you open a file in the counter instead of pasting, only part
+          of the document may reach the counting box. Plain-text (.txt)
+          files are read as they are. Word (.docx) files contribute
+          their main body text only: headers, footers, footnotes,
+          comments and text boxes are left out, files over 5 MB are
+          refused, and PDFs are not supported at all. So if your
+          document keeps words in a footnote or a running header, the
+          figure here will be lower than a total that includes them.
+          When a submission rule cares about those parts, count them
+          separately and add them yourself.
         </p>
       </Section>
 
@@ -87,6 +138,36 @@ export default function DisclaimerPage() {
             privacy policy
           </a>
           .
+        </p>
+      </Section>
+
+      <Section
+        id="before-submit-heading"
+        heading="Before you submit, and reporting a wrong count"
+      >
+        <p>
+          Three checks prevent most surprises. First, read your brief or
+          the platform&apos;s own help for what is included in its count
+          and whether its limit is a minimum, a maximum or a target with
+          a tolerance. Second, leave a small margin instead of landing
+          exactly on the boundary, because a recount under slightly
+          different rules can tip an exact figure over. Third, where the
+          receiving system shows its own count — a submission portal, a
+          post editor, an application form — that display is the one
+          that decides, whatever any outside counter said.
+        </p>
+        <p>
+          If a count here still looks wrong, tell us through the{' '}
+          <a
+            href={hrefFor('contact', 'disclaimer')}
+            className="font-medium text-royal hover:text-navy hover:underline"
+          >
+            contact page
+          </a>
+          . A short sample that reproduces the problem, the figure you
+          expected and the figure shown are enough; please do not email a
+          full manuscript, coursework or anything confidential. Reports
+          with a reproducible sample are how counting rules get fixed.
         </p>
       </Section>
 

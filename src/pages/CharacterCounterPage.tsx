@@ -57,10 +57,10 @@ export default function CharacterCounterPage() {
               Why limits matter
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
-              X cuts posts at 280 characters, Instagram bios at 150, and
-              Google shows about 60 characters of a page title and 160 of a
-              description. The live limit bars above tell you exactly where
-              your text stands.
+              A post that runs long simply will not publish, a bio gets
+              clipped mid-sentence, and a search listing shows only the
+              opening of a title or description. The bars above place
+              your draft against each ceiling before any of that happens.
             </p>
           </div>
         </div>
@@ -149,8 +149,9 @@ export default function CharacterCounterPage() {
         </h2>
         <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-body">
           <p>
-            These are the limits people check most often — the full list,
-            with bios, headlines and video limits, is in the{' '}
+            Below are the ceilings people run into most. For the longer
+            list — bios, headlines, captions and video fields — open
+            the{' '}
             <a
               href={hrefFor('guide-character-limits', 'character-counter')}
               className="font-medium text-royal hover:text-navy hover:underline"
@@ -312,6 +313,44 @@ export default function CharacterCounterPage() {
         </p>
       </GuideSection>
 
+      <GuideSection id="worked-examples-heading" heading="Worked examples: accents, other scripts and links">
+        <p>
+          Accented letters hide a trap. Typed normally, “café” measures
+          four characters here. The same-looking word can also arrive as
+          “cafe” plus a separate combining accent mark — text copied out
+          of some PDFs and older apps turns up in that form — and then
+          it measures five, although nothing on screen looks different.
+          If a count is one higher than you can explain and the text
+          contains accents, a decomposed letter is the first suspect;
+          retyping the word usually settles it.
+        </p>
+        <p>
+          Scripts without spaces behave differently again. The five
+          Chinese characters in “我喜欢写作” count as five characters
+          here, one each, and as a single word, because no whitespace
+          separates them. “Hello 世界” reads as eight characters with
+          spaces and seven without. X, by contrast, weights each of
+          those Chinese characters as two, so the same greeting costs
+          ten of its 280 there. A draft that mixes English with Chinese,
+          Japanese or Korean therefore needs the weighted figure, not
+          the raw one, before it is posted.
+        </p>
+        <p>
+          Links are the mirror image. In “Read more at
+          https://example.com/a-very-long-article-title today” this
+          counter reports 64 characters with spaces, because the
+          address alone is 45 characters long and every one of them is
+          counted. X charges a flat 23 for any link, however long the
+          address runs, so that sentence is cheaper there than it looks
+          here. Joined emoji run the other way: a flag such as 🇵🇰 is
+          built from two symbols and measures four characters, and a
+          family emoji joined with invisible connectors measures eight,
+          although each displays as one picture. Paste your exact draft
+          above rather than estimating from how it looks — appearance
+          and length part company precisely in these cases.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['character-counter']}
         heading="Frequently asked questions about the character counter"
@@ -323,7 +362,7 @@ export default function CharacterCounterPage() {
           { label: "X developer docs — counting characters, 280 weighted, emoji/CJK count 2, links count 23", href: "https://developer.x.com/en/docs/counting-characters" },
           { label: "Instagram Help — bio of up to 150 characters", href: "https://help.instagram.com/728994388226960" },
           { label: "LinkedIn Help — posts up to 3,000 characters", href: "https://www.linkedin.com/help/linkedin/answer/a525301/sharing-articles-or-links?lang=en" },
-          { label: "Character examples — tested against this site's counter on 14 December 2026" },
+          { label: "Character examples — tested against this site's counter on 21 December 2026" },
         ]}
       />
 

@@ -39,23 +39,24 @@ const TOOL_ROUTES = new Set([
   'tool-word-frequency',
 ]);
 
-// Honest page dates matching public/sitemap.xml lastmod: content pages
-// were last changed 2026-12-14, the six trust/legal pages 2026-12-15.
-// Move a date only when that page's content actually changes, and keep
-// the sitemap lastmod in step.
-const LEGAL_ROUTES = new Set([
-  'about',
-  'privacy',
-  'contact',
-  'terms',
-  'disclaimer',
-  'cookie-policy',
-]);
+// Honest page dates matching public/sitemap.xml lastmod: most content
+// pages were last changed 2026-12-14, about/contact 2026-12-15, and the
+// pages expanded on 2026-12-21 (four legal pages, character counter,
+// character limits) carry that date. Move a date only when that page's
+// content actually changes, and keep the sitemap lastmod in step.
+const PAGE_DATES = {
+  about: '2026-12-15',
+  contact: '2026-12-15',
+  privacy: '2026-12-21',
+  terms: '2026-12-21',
+  disclaimer: '2026-12-21',
+  'cookie-policy': '2026-12-21',
+  'character-counter': '2026-12-21',
+  'guide-character-limits': '2026-12-21',
+};
 
 function webPageJsonLd(meta, canonical) {
-  const pageDate = LEGAL_ROUTES.has(meta.route)
-    ? '2026-12-15'
-    : '2026-12-14';
+  const pageDate = PAGE_DATES[meta.route] ?? '2026-12-14';
   const type =
     meta.route === 'about'
       ? 'AboutPage'

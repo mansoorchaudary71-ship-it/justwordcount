@@ -224,6 +224,46 @@ export default function GuideLimitsPage() {
         </p>
       </GuideSection>
 
+      <GuideSection id="trim-examples-heading" heading="Trimming worked examples: two bios and a title">
+        <p>
+          A TikTok bio shows how little cutting a tight limit usually
+          needs. “Writer, teacher and mum of two. I post short stories
+          every Friday. Commissions open!” runs to 84 characters, four
+          over the 80 the editor allows. Swapping “and” for an
+          ampersand, dropping the family detail and tightening the
+          middle sentence gives “Writer &amp; teacher. Short stories
+          every Friday. Commissions open!” at 63 — inside the limit
+          with room to spare, and nothing a visitor needed has been
+          lost. Notice that the spaces and full stops were counted at
+          every step; trimming words while forgetting punctuation is
+          how drafts end up a character or two over.
+        </p>
+        <p>
+          Separators cost characters too. An Instagram bio written as
+          “Lahore-based writer | Essays, short stories and book reviews
+          | New post every Sunday | DM for commissions and
+          collaborations” measures 124 characters, so it fits the
+          150-character bio with 26 to spare — but the three vertical
+          bars and the spaces around them account for nine of that
+          total. Replacing “ | ” with a line break keeps the same tidy
+          separation for one character instead of three, which is often
+          the difference between fitting a location or a link and
+          leaving it out.
+        </p>
+        <p>
+          Video titles fail in the opposite direction: they fit, yet
+          still get cut. “How to Count Words in an Essay: A Complete
+          Step-by-Step Guide for Students” is 74 characters, comfortably
+          inside YouTube&apos;s 100, but only about the first 60 show in
+          search results, which slices this one off mid-word at “Guid”.
+          Moving the audience forward — “Essay Word Count for Students:
+          A Complete Step-by-Step Guide” — puts the deciding words
+          inside the visible portion and lets the tail be the part that
+          disappears. Draft to the display length first, then check the
+          hard limit, not the other way round.
+        </p>
+      </GuideSection>
+
       <Faq
         items={PAGE_FAQS['guide-character-limits']}
         heading="Frequently asked questions about character limits"
@@ -248,7 +288,7 @@ export default function GuideLimitsPage() {
       </p>
 
       <Sources
-        updated="14 December 2026"
+        updated="21 December 2026"
         items={[
           { label: "X developer docs — counting characters", href: "https://developer.x.com/en/docs/counting-characters" },
           { label: "LinkedIn Help — posts up to 3,000 characters", href: "https://www.linkedin.com/help/linkedin/answer/a525301/sharing-articles-or-links?lang=en" },

@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 15 December 2026.
+        Last updated: 21 December 2026.
       </p>
 
       <PolicySection id="collect-heading" heading="What we collect">
@@ -92,6 +92,28 @@ export default function PrivacyPage() {
             contact page
           </a>{' '}
           for the details.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="shared-heading" heading="On a shared or borrowed computer">
+        <p>
+          Browser-local saving has one consequence worth knowing. Anyone
+          who later opens this site in the same browser profile on the
+          same device will see the restored counter text, because the
+          restore cannot tell one person from another — there is no
+          account or password standing in between. On a library, school
+          or family machine, press Clear before you walk away, and treat
+          the goal figure the same way. The same caution covers files:
+          a .txt or .docx document you open here (up to 5 MB; PDFs are
+          not accepted) is read on the device and its words enter the
+          counter box, so the saving described earlier then applies to
+          them until you clear it.
+        </p>
+        <p>
+          Your answer to the storage banner is also kept in the browser,
+          purely so the banner is not shown on every visit. It records
+          only that you accepted or declined; it is not an identifier
+          and it is not sent anywhere.
         </p>
       </PolicySection>
 

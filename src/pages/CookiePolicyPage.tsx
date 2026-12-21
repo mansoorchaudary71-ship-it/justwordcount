@@ -34,7 +34,7 @@ export default function CookiePolicyPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 15 December 2026.
+        Last updated: 21 December 2026.
       </p>
 
       <Section id="what-heading" heading="What cookies and local storage are">
@@ -47,14 +47,62 @@ export default function CookiePolicyPage() {
       </Section>
 
       <Section id="exact-heading" heading="Exact storage used on JustWordCount">
+        <p>
+          Three entries, all in localStorage, are the whole list. Unlike
+          a cookie, a localStorage entry is never attached to requests
+          your browser sends; it sits on your device until something
+          deletes it, and none of the three has an expiry date of its
+          own.
+        </p>
+        <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-line bg-peri-soft/60">
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
+                  Storage key
+                </th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
+                  What it holds
+                </th>
+                <th scope="col" className="px-4 py-3 font-display font-bold text-ink">
+                  When it is removed
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              <tr>
+                <td className="px-4 py-3 font-mono text-[13px]">jwc:counter-text-v1</td>
+                <td className="px-4 py-3">
+                  The text in the main counter box, auto-saved as you type
+                  so a reload can restore it
+                </td>
+                <td className="px-4 py-3">
+                  Pressing Clear, emptying the box, declining the storage
+                  banner, or clearing site data
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[13px]">jwc:word-goal-v1</td>
+                <td className="px-4 py-3">
+                  Your word goal, as a plain number
+                </td>
+                <td className="px-4 py-3">
+                  Pressing Clear goal, declining the banner, or clearing
+                  site data
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-[13px]">jwc:cookie-consent-v1</td>
+                <td className="px-4 py-3">
+                  Whether you accepted or declined the storage banner, so
+                  it is shown only once
+                </td>
+                <td className="px-4 py-3">Clearing site data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <ul className="list-disc space-y-2 pl-5">
-          <li>
-            <strong>Essential / functional (localStorage):</strong> the word
-            counter auto-saves your text and your word goal in your own
-            browser so a reload can restore them. Clear deletes the saved
-            text; Clear goal deletes the saved goal. Other tools do not
-            save your text.
-          </li>
           <li>
             <strong>Analytics cookies:</strong> none. The site loads no
             analytics scripts.
@@ -76,6 +124,41 @@ export default function CookiePolicyPage() {
             privacy policy
           </a>{' '}
           for the full picture.
+        </p>
+      </Section>
+
+      <Section
+        id="which-pages-heading"
+        heading="Which pages save, and what declining does"
+      >
+        <p>
+          Auto-save belongs to the main counter box, so it applies on
+          every page that carries that box: the home page, the character
+          counter, the character-limits checker and the essay, novel and
+          resume guides. The sentence counter, paragraph counter, case
+          converter, word-frequency counter, reading-time calculator and
+          words-to-pages converter keep nothing between visits — reload
+          one of those and its box starts empty.
+        </p>
+        <p>
+          The banner shown on a first visit is about this storage, not
+          about cookies. Choosing Decline deletes the saved text and
+          goal at that moment and records the choice so the banner does
+          not return. It does not switch auto-save off: if you then type
+          in the counter box, the new text is saved again, exactly as
+          the note under the box describes. To leave nothing behind,
+          press Clear when you finish, or clear site data as described
+          below. In a private or incognito window the browser may also
+          discard this storage when the window closes, and if storage is
+          unavailable altogether the counters still count — only the
+          restore-after-reload behaviour is lost.
+        </p>
+        <p>
+          You do not have to take this list on trust. In Chrome or Edge,
+          open the developer tools, choose Application, then Local
+          Storage, then this site&apos;s address: the entries above are
+          the ones you should see, and deleting them there has the same
+          effect as clearing site data.
         </p>
       </Section>
 
