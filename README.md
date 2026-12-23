@@ -1,7 +1,8 @@
 # Word Counter — free online word, character & case tools
 
 Free, pure client-side word counter, character counter and case converter.
-No sign-up, no backend, no analytics. Your text never leaves the browser.
+No sign-up, no backend, no ads. Google Analytics loads only after a visitor
+accepts the consent banner. Your counted text never leaves the browser.
 
 ## Pages (v2 — Ronin-style redesign, 2026-12-08)
 

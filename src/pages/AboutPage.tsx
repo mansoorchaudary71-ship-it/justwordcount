@@ -97,9 +97,11 @@ export default function AboutPage() {
           How it works — and what it does not do
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-body">
-          Every count is calculated by code already in your browser, and
-          the site code sets no cookies and loads no analytics or
-          advertising scripts. You can open a .txt or .docx file in the
+          Every count is calculated by code already in your browser. The
+          site runs no advertising, and Google Analytics loads only if
+          you accept the consent banner — decline, and it never loads.
+          Your counted text is not sent to analytics either way. You can
+          open a .txt or .docx file in the
           word counter: the file is read in your browser and is not sent
           to a server. The word counter auto-saves your text and word goal
           in your own browser storage so a reload can restore them; Clear

@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 21 December 2026.
+        Last updated: 23 December 2026.
       </p>
 
       <PolicySection id="collect-heading" heading="What we collect">
@@ -57,13 +57,23 @@ export default function PrivacyPage() {
 
       <PolicySection id="cookies-heading" heading="Cookies and tracking">
         <p>
-          The site code sets no cookies and loads no analytics or
-          advertising scripts, so there are no advertising cookies —
-          including Google AdSense or DoubleClick DART cookies — on this
-          site today. If advertising or analytics is ever added, this
-          policy and the cookie policy will be updated first, with the
-          opt-out controls that apply, and the date above will change
-          with it.
+          Google Analytics 4 loads only after you accept the consent
+          banner. Until you accept — and if you decline — the analytics
+          script is not loaded at all. After you accept, Google
+          Analytics sets analytics cookies (such as _ga) and measures
+          visits: pages viewed, approximate location, and browser and
+          device information. The text you count is never sent to
+          Google Analytics. To withdraw consent, clear this site&rsquo;s
+          data in your browser; the banner will then ask again, and
+          declining keeps analytics off.
+        </p>
+        <p>
+          The site runs no advertising, so there are no advertising
+          cookies — including Google AdSense or DoubleClick DART
+          cookies — on this site today. If advertising is ever added,
+          this policy and the cookie policy will be updated first, with
+          the opt-out controls that apply, and the date above will
+          change with it.
         </p>
         <p>
           The fonts on this site (Inter and Public Sans) are hosted on
@@ -110,10 +120,10 @@ export default function PrivacyPage() {
           them until you clear it.
         </p>
         <p>
-          Your answer to the storage banner is also kept in the browser,
-          purely so the banner is not shown on every visit. It records
-          only that you accepted or declined; it is not an identifier
-          and it is not sent anywhere.
+          Your answer to the consent banner is also kept in the browser,
+          so the banner is not shown on every visit and your analytics
+          choice is remembered. It records only that you accepted or
+          declined; the stored answer itself is not an identifier.
         </p>
       </PolicySection>
 

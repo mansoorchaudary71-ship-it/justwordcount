@@ -34,7 +34,7 @@ export default function CookiePolicyPage() {
         {meta.intro}
       </p>
       <p className="mt-3 max-w-3xl text-sm text-muted">
-        Last updated: 21 December 2026.
+        Last updated: 23 December 2026.
       </p>
 
       <Section id="what-heading" heading="What cookies and local storage are">
@@ -42,17 +42,20 @@ export default function CookiePolicyPage() {
           Cookies are small files a website asks your browser to store and
           send back on later visits. HTML5 localStorage is similar storage
           that stays in your browser and is read only by code on the same
-          site. JustWordCount uses localStorage only — it sets no cookies.
+          site. JustWordCount uses localStorage for the counter, and sets
+          Google Analytics cookies only after you accept the consent
+          banner.
         </p>
       </Section>
 
       <Section id="exact-heading" heading="Exact storage used on JustWordCount">
         <p>
-          Three entries, all in localStorage, are the whole list. Unlike
-          a cookie, a localStorage entry is never attached to requests
-          your browser sends; it sits on your device until something
-          deletes it, and none of the three has an expiry date of its
-          own.
+          Three localStorage entries are listed below. Unlike a cookie,
+          a localStorage entry is never attached to requests your
+          browser sends; it sits on your device until something deletes
+          it, and none of the three has an expiry date of its own.
+          Analytics cookies, which exist only after you accept the
+          consent banner, are described under the table.
         </p>
         <div className="overflow-x-auto rounded-[20px] border border-line bg-white shadow-sm">
           <table className="w-full text-left text-sm">
@@ -94,8 +97,9 @@ export default function CookiePolicyPage() {
               <tr>
                 <td className="px-4 py-3 font-mono text-[13px]">jwc:cookie-consent-v1</td>
                 <td className="px-4 py-3">
-                  Whether you accepted or declined the storage banner, so
-                  it is shown only once
+                  Whether you accepted or declined the consent banner, so
+                  it is shown only once and your analytics choice is
+                  remembered
                 </td>
                 <td className="px-4 py-3">Clearing site data</td>
               </tr>
@@ -104,8 +108,11 @@ export default function CookiePolicyPage() {
         </div>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>Analytics cookies:</strong> none. The site loads no
-            analytics scripts.
+            <strong>Analytics cookies:</strong> Google Analytics 4
+            cookies (such as _ga and _ga_&lt;measurement-id&gt;), set only
+            after you accept the consent banner, to measure visits. If
+            you decline, or have not chosen yet, the analytics script
+            does not load and these cookies are not set.
           </li>
           <li>
             <strong>Advertising cookies:</strong> none. The site runs no
@@ -141,10 +148,10 @@ export default function CookiePolicyPage() {
           one of those and its box starts empty.
         </p>
         <p>
-          The banner shown on a first visit is about this storage, not
-          about cookies. Choosing Decline deletes the saved text and
-          goal at that moment and records the choice so the banner does
-          not return. It does not switch auto-save off: if you then type
+          The banner shown on a first visit covers this storage and
+          Google Analytics. Choosing Decline keeps analytics off,
+          deletes the saved text and goal at that moment, and records
+          the choice so the banner does not return. It does not switch auto-save off: if you then type
           in the counter box, the new text is saved again, exactly as
           the note under the box describes. To leave nothing behind,
           press Clear when you finish, or clear site data as described
@@ -182,9 +189,11 @@ export default function CookiePolicyPage() {
           </li>
         </ul>
         <p>
-          Clearing site data removes the saved counter text and goal from
-          that browser. The tools keep working afterwards; there is no
-          account to lose.
+          Clearing site data removes the saved counter text and goal,
+          any Google Analytics cookies, and your stored consent choice
+          from that browser, so the banner asks again on your next
+          visit. The tools keep working afterwards; there is no account
+          to lose.
         </p>
       </Section>
 

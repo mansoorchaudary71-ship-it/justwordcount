@@ -2,23 +2,27 @@ import { useEffect, useState } from 'react';
 import type { RouteId } from '../data/pages';
 import { hrefFor } from './Header';
 import { TEXT_STORAGE_KEY, GOAL_STORAGE_KEY } from '../lib/goals';
+import { loadGoogleAnalytics } from '../lib/analytics';
 
 const CONSENT_KEY = 'jwc:cookie-consent-v1';
 
 /**
- * Dribbble-style consent banner (2026-12-15). Honest wording: the site
- * sets no cookies and runs no analytics or ads — the only storage is
- * browser localStorage (counter text + word goal, on the device).
- * Shown once; the choice itself is kept in localStorage. Declining
- * clears the saved counter text and goal. Renders nothing during
- * prerender/hydration until the stored choice has been checked.
+ * Consent banner. Google Analytics loads only after the visitor
+ * accepts: a stored "accepted" choice loads it on later visits, and
+ * pressing Accept loads it immediately. Declining (or not choosing
+ * yet) means analytics is never loaded; declining also clears the
+ * saved counter text and goal. The choice itself is kept in
+ * localStorage. Renders nothing during prerender/hydration until the
+ * stored choice has been checked.
  */
 export default function CookieBanner({ current }: { current: RouteId }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(CONSENT_KEY)) setVisible(true);
+      const stored = localStorage.getItem(CONSENT_KEY);
+      if (stored === 'accepted') loadGoogleAnalytics();
+      else if (!stored) setVisible(true);
     } catch {
       /* storage unavailable — stay hidden rather than nag every load */
     }
@@ -36,6 +40,7 @@ export default function CookieBanner({ current }: { current: RouteId }) {
     } catch {
       /* ignore — banner still dismisses for this visit */
     }
+    if (choice === 'accepted') loadGoogleAnalytics();
     setVisible(false);
   };
 
@@ -47,13 +52,14 @@ export default function CookieBanner({ current }: { current: RouteId }) {
       style={{ fontFamily: 'var(--font-sans)' }}
     >
       <p className="text-base font-bold text-[#0d0c22]">
-        Local storage, not cookies
+        Analytics and local storage
       </p>
       <p className="mt-1.5 text-sm leading-relaxed text-[#3d3d4e]">
-        JustWordCount sets no cookies and runs no analytics or ads. Your
-        browser&rsquo;s local storage keeps your counter text and word goal
-        on your device so a reload can restore them. Declining clears that
-        saved text and goal.{' '}
+        JustWordCount runs no ads. If you accept, Google Analytics loads
+        and sets analytics cookies to measure visits; if you decline, it
+        never loads. Your browser&rsquo;s local storage also keeps your
+        counter text and word goal on your device so a reload can restore
+        them — declining clears that saved text and goal.{' '}
         <a
           href={hrefFor('cookie-policy', current)}
           className="font-semibold text-[#0d0c22] underline decoration-[#f59e0b] decoration-2 underline-offset-2 hover:text-[#2563eb]"

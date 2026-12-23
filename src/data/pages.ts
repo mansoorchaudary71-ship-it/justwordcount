@@ -87,7 +87,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'privacy-policy/',
     title: 'Privacy Policy — JustWordCount (Nothing Uploaded)',
     description:
-      'JustWordCount privacy policy: text is counted in your browser and never uploaded. No accounts, no cookies, no analytics, no ads. Plain, short policy.',
+      'JustWordCount privacy policy: text is counted in your browser and never uploaded. No accounts, no ads; Google Analytics only with your consent.',
     h1: 'Privacy Policy — JustWordCount',
     intro:
       'Short version: counting happens in your browser and your text is not uploaded to any server. The word counter saves your text and word goal only in your own browser; Clear deletes the saved text and Clear goal deletes the goal. The full policy is below.',
@@ -125,12 +125,12 @@ export const PAGES: Record<RouteId, PageMeta> = {
   'cookie-policy': {
     route: 'cookie-policy',
     path: 'cookie-policy/',
-    title: 'Cookie Policy — JustWordCount (No Cookies Set)',
+    title: 'Cookie Policy — JustWordCount (Consent-Based Analytics)',
     description:
-      'JustWordCount cookie policy: the site sets no cookies and runs no analytics or ads. Only your browser localStorage saves text and goal, on your device.',
+      'JustWordCount cookie policy: Google Analytics cookies only after you accept; no ads. Browser localStorage saves your text and goal on your device.',
     h1: 'Cookie Policy — JustWordCount',
     intro:
-      'JustWordCount sets no cookies. The only storage the site uses is your own browser localStorage, which keeps your counter text and word goal on your device so a reload can restore them.',
+      'JustWordCount sets Google Analytics cookies only after you accept the consent banner. Your own browser localStorage keeps your counter text and word goal on your device so a reload can restore them.',
   },
   'guide-essay-word-count': {
     route: 'guide-essay-word-count',
