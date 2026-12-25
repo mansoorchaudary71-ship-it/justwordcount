@@ -35,9 +35,9 @@ export const CONTACT_EMAIL = 'support@justwordcount.com';
 /** Verified entity data, identical on every Company & Trust page. */
 export const FOUNDER_NAME = 'Muhammad Mansoor Haidar';
 export const FOUNDER_ADDRESS = 'H3, Johar Town, Lahore, Pakistan';
-export const CONTACT_PHONE_DISPLAY = '03409290101';
-export const CONTACT_PHONE_TEL = 'tel:+923409290101';
-export const CONTACT_WHATSAPP = 'https://wa.me/923409290101';
+export const CONTACT_PHONE_DISPLAY = '03055728945';
+export const CONTACT_PHONE_TEL = 'tel:+923055728945';
+export const CONTACT_WHATSAPP = 'https://wa.me/923055728945';
 export const SUPPORT_HOURS = 'Monday – Saturday, 9:00 AM – 6:00 PM PKT';
 export const TRUST_UPDATED = '15 December 2026';
 
@@ -97,7 +97,7 @@ export const PAGES: Record<RouteId, PageMeta> = {
     path: 'contact/',
     title: 'Contact JustWordCount — Support & Corrections',
     description:
-      'Contact JustWordCount: call or WhatsApp 03409290101, email support@justwordcount.com, or use the form. Support Mon–Sat, 9 AM–6 PM PKT, from Lahore.',
+      'Contact JustWordCount: call or WhatsApp 03055728945, email support@justwordcount.com, or use the form. Support Mon–Sat, 9 AM–6 PM PKT, from Lahore.',
     h1: 'Contact JustWordCount – Support, Corrections & Questions',
     intro:
       'Found a bug, want a feature, or have a question about a count? Call or WhatsApp us, email support@justwordcount.com, or use the form below — it opens your own email app with the message ready to send.',
@@ -302,7 +302,7 @@ export const PAGE_FAQS: Partial<Record<RouteId, FaqItem[]>> = {
   contact: [
     {
       q: 'How do I report a wrong count?',
-      a: 'Email support@justwordcount.com or WhatsApp 03409290101 with a short example of the text, the count you expected, and your browser name. Counting rules are stated on the site — a word is a run of characters with no whitespace, hyphenated words count as one, and abbreviations such as “Mr.” count as sentence ends.',
+      a: 'Email support@justwordcount.com or WhatsApp 03055728945 with a short example of the text, the count you expected, and your browser name. Counting rules are stated on the site — a word is a run of characters with no whitespace, hyphenated words count as one, and abbreviations such as “Mr.” count as sentence ends.',
     },
     {
       q: 'Is my text uploaded when I use the counter?',

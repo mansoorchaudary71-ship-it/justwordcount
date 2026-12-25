@@ -115,7 +115,7 @@ function organizationJsonLd() {
       height: 512,
     },
     email: 'support@justwordcount.com',
-    telephone: '+92-340-9290101',
+    telephone: '+92-305-5728945',
     founder: { '@type': 'Person', name: 'Muhammad Mansoor Haidar' },
     address: {
       '@type': 'PostalAddress',
@@ -127,7 +127,7 @@ function organizationJsonLd() {
       '@type': 'ContactPoint',
       contactType: 'customer support',
       email: 'support@justwordcount.com',
-      telephone: '+92-340-9290101',
+      telephone: '+92-305-5728945',
       areaServed: 'PK',
       availableLanguage: ['en', 'ur'],
     },
