@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { PAGES, type RouteId } from '../data/pages';
 import { hrefFor } from './Header';
 
@@ -43,8 +43,11 @@ export default function SiteSearch({
   const [open, setOpen] = useState(false);
 
   const pool = segment === 'tools' ? TOOLS : segment === 'guides' ? GUIDES : [...TOOLS, ...GUIDES];
+  // Deferred query: typing stays responsive while the (small, local)
+  // filter runs at lower priority — no artificial delay, no network.
+  const deferredQuery = useDeferredValue(query);
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return [];
     return pool
       .filter((r) => {
@@ -52,7 +55,7 @@ export default function SiteSearch({
         return `${p.title} ${p.h1} ${p.path}`.toLowerCase().includes(q);
       })
       .slice(0, 6);
-  }, [query, segment]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [deferredQuery, segment]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const goFirst = () => {
     if (results[0]) window.location.href = hrefFor(results[0], current);
@@ -130,14 +133,14 @@ export default function SiteSearch({
           </svg>
         </button>
       </form>
-      {open && query.trim() && (
+      {open && deferredQuery.trim() && (
         <div
           id="site-search-results"
           className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-3xl border border-line bg-white shadow-xl shadow-ronin-navy/10"
         >
           {results.length === 0 ? (
             <p className="px-5 py-4 text-sm text-muted">
-              No tool or guide matches “{query.trim()}”.
+              No tool or guide matches “{deferredQuery.trim()}”.
             </p>
           ) : (
             <ul>

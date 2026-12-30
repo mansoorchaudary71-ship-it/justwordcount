@@ -214,6 +214,7 @@ export default function WordCounterTool({
     kind: 'ok' | 'error';
     text: string;
   } | null>(null);
+  const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const skipFirstSave = useRef(true);
   const skipFirstGoalSave = useRef(true);
@@ -283,6 +284,7 @@ export default function WordCounterTool({
     // Reset so the same file can be picked again.
     e.target.value = '';
     if (!file) return;
+    setUploading(true);
     try {
       const loaded = await extractTextFromFile(file);
       setText(loaded);
@@ -298,6 +300,8 @@ export default function WordCounterTool({
             ? err.message
             : 'Could not read that file.',
       });
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -384,9 +388,11 @@ export default function WordCounterTool({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body"
+                disabled={uploading}
+                aria-busy={uploading}
+                className="btn-ghost rounded-full border border-line bg-white px-5 py-3 text-sm font-medium text-body disabled:cursor-not-allowed disabled:text-line"
               >
-                Upload file
+                {uploading ? 'Reading file…' : 'Upload file'}
               </button>
               <input
                 ref={fileInputRef}
